@@ -9,51 +9,61 @@
   },
   "rules": [
     {
-      "id": "rule-equipment",
+      "id": "rule-clock",
       "sort_order": 1,
-      "title": "Equipment & Court Setup",
-      "badge_text": "Essentials",
-      "summary": "3rd–4th graders play with an intermediate 28.5\" basketball on a regulation 10' hoop.",
+      "title": "Game Clock & Halves",
+      "badge_text": "Clock",
+      "summary": "Games are divided into two 10-minute halves with a brief halftime break.",
       "bullets": [
-        "Basketball Size: 28.5\" (Size 6 / Intermediate) — easier for youth hands to control than an adult 29.5\" ball.",
-        "Hoop Height: 10 feet (standard regulation rim height).",
-        "Game Day Gear: Clean, non-marking athletic sneakers and a labeled water bottle."
+        "Two 10-Minute Halves: Each game consists of two 10-minute halves.",
+        "Out of Bounds: When the ball touches or crosses the boundary line, the opposing team passes it in from that spot."
       ]
     },
     {
-      "id": "rule-dribbling",
+      "id": "rule-procedures",
       "sort_order": 2,
-      "title": "Dribbling & Moving with the Ball",
-      "badge_text": "Offense",
-      "summary": "Players must bounce the ball while moving and keep one hand on top of the ball.",
+      "title": "Game Procedures & Substitutions",
+      "badge_text": "Procedures",
+      "summary": "How check-ins, substitutions, and game-day transitions work on the court.",
       "bullets": [
-        "Traveling: Taking more than 1–2 steps without dribbling the ball.",
-        "Double Dribble: Dribbling with both hands at the same time, or stopping a dribble and starting again.",
-        "Pivot Foot: Once a player picks up their dribble, one foot stays planted like a hinge while they look to pass or shoot."
+        "Scorer's Table Check-In: Substitutes must walk to the Scorer's Table at half court and wait for the referee to wave them onto the floor during a stoppage.",
+        "Balanced Playing Time: Regular substitution breaks ensure every player gets fair court time throughout both halves.",
+        "Game-Day Prep: Arrive 10–15 minutes early in clean, non-marking sneakers with a labeled water bottle."
       ]
     },
     {
       "id": "rule-defense",
       "sort_order": 3,
-      "title": "Defense & Positive Sidelines",
+      "title": "Defense & Fouls",
       "badge_text": "Defense",
-      "summary": "Youth basketball teaches man-to-man defense, active feet, and encouraging teammates.",
+      "summary": "Defenders guard only in the half court with hands up and feet moving.",
       "bullets": [
-        "Man-to-Man Defense: Each player guards one matched opponent rather than standing in a zone.",
-        "Hands Up, Feet Moving: Defenders stay between their player and the basket without reaching in or slapping.",
-        "Sideline Culture: Parents cheer for effort and good sportsmanship from both teams—let the referees make the calls and coaches coach."
+        "Half-Court Defense Only: Teams play defense only once the offense crosses into the half court (the opponent's side)—no full-court pressing.",
+        "What Is a Foul?: A foul is illegal physical contact with an opponent, such as reaching in, slapping a shooter's arm, pushing, or blocking a player's path.",
+        "Hands Up, Feet Moving: Defenders stay between their player and the basket with hands straight up rather than reaching or slapping."
       ]
     },
     {
-      "id": "rule-gameflow",
+      "id": "rule-foulshots",
       "sort_order": 4,
-      "title": "Game Flow & Playing Time",
-      "badge_text": "Game Day",
-      "summary": "Games are structured so every player gets balanced court time and learns every position.",
+      "title": "Foul Shots (Free Throws)",
+      "badge_text": "Free Throws",
+      "summary": "Strict lane positioning applies whenever a player shoots free throws.",
       "bullets": [
-        "Balanced Substitutions: Regular substitution breaks give every player equal opportunity on the court.",
-        "Out of Bounds: When the ball touches or crosses the boundary line, the other team passes it in from that spot.",
-        "Triple Threat Stance: Encourage your child to catch balanced with knees bent—ready to Pass, Dribble, or Shoot."
+        "Hold Positions Until Rim Contact: Players lined up along the lane—and the free-throw shooter—cannot move or enter the lane until the ball hits the rim.",
+        "Uncontested Shot: The shooter takes an unguarded shot from the free-throw line while both teams hold their spots."
+      ]
+    },
+    {
+      "id": "rule-dribbling",
+      "sort_order": 5,
+      "title": "Dribbling & Moving with the Ball",
+      "badge_text": "Offense",
+      "summary": "Players must bounce the ball while moving and keep one hand on top of the ball.",
+      "bullets": [
+        "Traveling: Taking more than 1–2 steps without dribbling the ball.",
+        "Double Dribble: Dribbling with both hands at once, or stopping a dribble and starting again.",
+        "Pivot Foot: Once a player stops dribbling, one foot stays planted like a hinge while they look to pass or shoot."
       ]
     }
   ],
@@ -119,7 +129,7 @@
       "equipment": "28.5\" Basketball",
       "summary": "Helps players protect the ball and avoid traveling calls after picking up their dribble.",
       "steps": [
-        "Have your child toss the ball lightly in front of themselves, catch it with a two-foot jump stop, and drop into a low Triple Threat stance (ball tucked near hip).",
+        "Have your child toss the ball lightly in front of themselves, catch it with a two-foot jump stop, and drop into a low athletic stance (ball tucked near hip).",
         "Call out \"Forward Pivot!\" or \"Reverse Pivot!\" while they keep their left foot glued to the floor like a nail.",
         "Act as a passive defender waving hands for 3 seconds while they protect the ball using their elbows and body.",
         "Repeat 5 times on each pivot foot."
@@ -156,7 +166,7 @@
       "summary": "Turns speed control and change-of-pace dribbling into a fast-paced game.",
       "steps": [
         "Line up 20–30 feet away from your child while they dribble in place.",
-        "Call \"Green Light\" (dribble forward under control), \"Yellow Light\" (low, slow protective dribble), and \"Red Light\" (jump stop and hold triple threat without traveling).",
+        "Call \"Green Light\" (dribble forward under control), \"Yellow Light\" (low, slow protective dribble), and \"Red Light\" (jump stop and hold the ball without traveling).",
         "If they lose control of the ball or take extra steps on Red Light, they take 2 steps back.",
         "Switch roles so your child gets to call the lights while you dribble!"
       ],
