@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0f172a" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090e1a" />
   <title>Winter 2026 Basketball Team Info | 3rd–4th Grade</title>
 
   <!-- Supabase JS v2 & Lightweight QR Generator -->
@@ -11,38 +13,92 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
 
   <style>
+    /* ================= COLOR SYSTEM: DAY MODE (DEFAULT) ================= */
     :root {
-      --navy-950: #090e1a;
-      --navy-900: #0f172a;
-      --navy-800: #1e293b;
-      --navy-700: #334155;
-      --slate-600: #475569;
-      --slate-500: #64748b;
-      --slate-400: #94a3b8;
-      --slate-300: #cbd5e1;
-      --slate-200: #e2e8f0;
-      --slate-100: #f1f5f9;
-      --slate-50: #f8fafc;
-      --white: #ffffff;
-      --orange-700: #c2410c;
-      --orange-600: #ea580c;
-      --orange-500: #f97316;
-      --orange-100: #ffedd5;
-      --orange-50: #fff7ed;
-      --blue-700: #1d4ed8;
-      --blue-600: #2563eb;
-      --blue-50: #eff6ff;
-      --green-700: #15803d;
-      --green-600: #16a34a;
-      --green-50: #f0fdf4;
+      --bg-canvas: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f8fafc;
+      --bg-elevated: #e2e8f0;
+      --bg-nav: rgba(255, 255, 255, 0.94);
+
+      --hero-bg: linear-gradient(135deg, #090e1a 0%, #0f172a 60%, #1b2840 100%);
+      --equip-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --text-inverse: #ffffff;
+
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent-orange: #ea580c;
+      --accent-orange-hover: #c2410c;
+      --accent-orange-text: #c2410c;
+      --accent-orange-soft: #fff7ed;
+      --accent-orange-border: #fed7aa;
+      --accent-orange-badge: #ffedd5;
+
+      --accent-blue: #2563eb;
+      --accent-blue-text: #1d4ed8;
+      --accent-blue-soft: #eff6ff;
+
+      --accent-green-text: #15803d;
+      --accent-green-soft: #f0fdf4;
+
+      --news-bg: linear-gradient(to right, #fff7ed, #ffffff);
+
       --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
       --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 16px 32px rgba(15, 23, 42, 0.16);
-      --radius-xl: 20px;
+      --shadow-lg: 0 16px 32px rgba(15, 23, 42, 0.18);
+
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
+    }
+
+    /* ================= COLOR SYSTEM: NIGHT MODE (DEVICE AUTO) ================= */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-canvas: #0b1120;
+        --bg-surface: #131c2e;
+        --bg-surface-alt: #182338;
+        --bg-elevated: #22304a;
+        --bg-nav: rgba(19, 28, 46, 0.92);
+
+        --hero-bg: linear-gradient(135deg, #060911 0%, #0d1526 60%, #162238 100%);
+        --equip-bg: linear-gradient(135deg, #162238 0%, #1d2c47 100%);
+
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --text-inverse: #ffffff;
+
+        --border-subtle: #24324d;
+        --border-strong: #334669;
+
+        --accent-orange: #ea580c;
+        --accent-orange-hover: #f97316;
+        --accent-orange-text: #fdba74;
+        --accent-orange-soft: rgba(249, 115, 22, 0.13);
+        --accent-orange-border: rgba(251, 146, 60, 0.35);
+        --accent-orange-badge: rgba(249, 115, 22, 0.22);
+
+        --accent-blue: #2563eb;
+        --accent-blue-text: #60a5fa;
+        --accent-blue-soft: rgba(59, 130, 246, 0.16);
+
+        --accent-green-text: #4ade80;
+        --accent-green-soft: rgba(34, 197, 94, 0.15);
+
+        --news-bg: linear-gradient(to right, rgba(249, 115, 22, 0.16), #131c2e);
+
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+        --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.45);
+        --shadow-lg: 0 18px 36px rgba(0, 0, 0, 0.65);
+      }
     }
 
     * {
@@ -58,17 +114,18 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--slate-100);
-      color: var(--navy-900);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
       line-height: 1.55;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       padding-bottom: env(safe-area-inset-bottom, 24px);
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     a {
-      color: var(--blue-600);
+      color: var(--accent-blue-text);
       text-decoration: none;
     }
 
@@ -86,11 +143,11 @@
     /* ================= HERO HEADER ================= */
     .hero {
       position: relative;
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, #1b2840 100%);
-      color: var(--white);
+      background: var(--hero-bg);
+      color: var(--text-inverse);
       padding: 24px 0 26px;
       overflow: hidden;
-      border-bottom: 3px solid var(--orange-500);
+      border-bottom: 3px solid #f97316;
     }
 
     .hero-court-bg {
@@ -123,7 +180,7 @@
       width: 50px;
       height: 50px;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--orange-500), var(--orange-600));
+      background: linear-gradient(135deg, #f97316, #ea580c);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -142,13 +199,7 @@
       margin-top: 4px;
       font-size: 0.92rem;
       font-weight: 600;
-      color: var(--orange-100);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      color: #ffedd5;
     }
 
     /* Buttons */
@@ -164,7 +215,7 @@
       font-weight: 600;
       border: none;
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
       text-decoration: none !important;
       white-space: nowrap;
     }
@@ -174,19 +225,18 @@
     }
 
     .btn-primary {
-      background-color: var(--orange-600);
-      color: var(--white);
-      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
+      background-color: var(--accent-orange);
+      color: var(--text-inverse);
     }
 
     .btn-primary:hover {
-      background-color: var(--orange-700);
+      background-color: var(--accent-orange-hover);
     }
 
     .btn-glass {
       background-color: rgba(255, 255, 255, 0.12);
-      color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--text-inverse);
+      border: 1px solid rgba(255, 255, 255, 0.24);
     }
 
     .btn-glass:hover {
@@ -194,19 +244,41 @@
     }
 
     .btn-outline {
-      background-color: var(--white);
-      color: var(--navy-800);
-      border: 1px solid var(--slate-300);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
     }
 
     .btn-outline:hover {
-      background-color: var(--slate-50);
+      background-color: var(--bg-surface-alt);
     }
 
     .btn-sm {
-      min-height: 38px;
-      padding: 7px 12px;
-      font-size: 0.84rem;
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-panel-export {
+      min-height: 32px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 7px;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-panel-export:hover {
+      background-color: var(--accent-orange-soft);
+      border-color: var(--accent-orange);
+      color: var(--accent-orange-text);
     }
 
     /* ================= PRIMARY PAGE NAVIGATION ================= */
@@ -214,9 +286,9 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
+      background: var(--bg-nav);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-xs);
     }
 
@@ -244,8 +316,8 @@
       border-radius: 999px;
       border: 1px solid transparent;
       background: transparent;
-      color: var(--slate-600);
-      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -253,13 +325,13 @@
     }
 
     .page-tab:hover {
-      background: var(--slate-100);
-      color: var(--navy-900);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
     }
 
     .page-tab.active {
-      background: var(--navy-900);
-      color: var(--white);
+      background: var(--accent-orange);
+      color: var(--text-inverse);
       box-shadow: var(--shadow-xs);
     }
 
@@ -268,13 +340,13 @@
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.22);
       color: inherit;
     }
 
     .page-tab:not(.active) .tab-count {
-      background: var(--slate-200);
-      color: var(--slate-600);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
     }
 
     /* ================= PAGE VIEWS ================= */
@@ -297,11 +369,11 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ================= LATEST NEWS FROM THE COACH ================= */
+    /* ================= LATEST NEWS BANNER ================= */
     .coach-news-card {
-      background: linear-gradient(to right, #fff7ed, #ffffff);
-      border: 1px solid #fed7aa;
-      border-left: 5px solid var(--orange-600);
+      background: var(--news-bg);
+      border: 1px solid var(--accent-orange-border);
+      border-left: 5px solid var(--accent-orange);
       border-radius: var(--radius-lg);
       padding: 16px 20px;
       margin-bottom: 22px;
@@ -312,11 +384,11 @@
     }
 
     .news-icon-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--orange-100);
-      color: var(--orange-600);
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--accent-orange-badge);
+      color: var(--accent-orange-text);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -324,23 +396,45 @@
       margin-top: 2px;
     }
 
+    .news-content-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .news-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
     .news-eyebrow {
       font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--orange-700);
-      margin-bottom: 3px;
+      color: var(--accent-orange-text);
+    }
+
+    .news-date-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-orange-text);
+      background: var(--accent-orange-badge);
+      padding: 2px 9px;
+      border-radius: 999px;
     }
 
     .news-message {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 600;
-      color: var(--navy-900);
+      color: var(--text-primary);
       line-height: 1.5;
     }
 
-    /* ================= MAIN PAGE: 3-COLUMN SCHEDULE & CONTACTS ================= */
+    /* ================= MAIN PAGE: 3-COLUMN SCHEDULE & PAST NEWS ================= */
     .primary-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -350,22 +444,22 @@
 
     @media (min-width: 980px) {
       .primary-grid {
-        grid-template-columns: 1fr 1.25fr 0.9fr;
+        grid-template-columns: 1fr 1.2fr 0.95fr;
       }
     }
 
     .panel {
-      background: var(--white);
+      background: var(--bg-surface);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-md);
-      border: 1px solid var(--slate-200);
+      border: 1px solid var(--border-subtle);
       overflow: hidden;
     }
 
     .panel-header {
-      padding: 15px 18px;
-      background: var(--slate-50);
-      border-bottom: 1px solid var(--slate-200);
+      padding: 14px 18px;
+      background: var(--bg-surface-alt);
+      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -373,9 +467,9 @@
     }
 
     .panel-title {
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      color: var(--navy-900);
+      color: var(--text-primary);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -389,11 +483,11 @@
     .segmented-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: var(--slate-100);
+      background: var(--bg-surface-alt);
       padding: 4px;
       border-radius: var(--radius-sm);
       margin-bottom: 16px;
-      border: 1px solid var(--slate-200);
+      border: 1px solid var(--border-subtle);
     }
 
     .seg-btn {
@@ -403,18 +497,18 @@
       border-radius: 6px;
       font-size: 0.88rem;
       font-weight: 700;
-      color: var(--slate-600);
+      color: var(--text-muted);
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .seg-btn.active {
-      background: var(--blue-600);
-      color: var(--white);
+      background: var(--accent-blue);
+      color: var(--text-inverse);
       box-shadow: var(--shadow-xs);
     }
 
-    /* Un-squished Event Cards */
+    /* Event Cards */
     .event-list {
       display: flex;
       flex-direction: column;
@@ -433,29 +527,29 @@
       flex-shrink: 0;
       display: flex;
       align-items: stretch;
-      border: 1px solid var(--slate-200);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      background: var(--white);
+      background: var(--bg-surface);
       overflow: hidden;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .event-card:hover {
-      border-color: var(--slate-400);
+      border-color: var(--border-strong);
       box-shadow: var(--shadow-sm);
     }
 
     .event-card.next-up {
-      border-color: var(--orange-500);
-      background: var(--orange-50);
+      border-color: var(--accent-orange);
+      background: var(--accent-orange-soft);
     }
 
     .date-box {
       width: 76px;
       min-height: 86px;
       flex-shrink: 0;
-      background: var(--slate-50);
-      border-right: 1px solid var(--slate-200);
+      background: var(--bg-surface-alt);
+      border-right: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -466,9 +560,9 @@
     }
 
     .event-card.next-up .date-box {
-      background: var(--orange-600);
-      color: var(--white);
-      border-right-color: var(--orange-600);
+      background: var(--accent-orange);
+      color: var(--text-inverse);
+      border-right-color: var(--accent-orange);
     }
 
     .date-month {
@@ -476,7 +570,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--slate-500);
+      color: var(--text-muted);
       line-height: 1.2;
     }
 
@@ -485,20 +579,20 @@
       font-weight: 800;
       line-height: 1.15;
       margin: 2px 0;
-      color: var(--navy-900);
+      color: var(--text-primary);
     }
 
     .date-dow {
       font-size: 0.74rem;
       font-weight: 700;
-      color: var(--slate-500);
+      color: var(--text-muted);
       line-height: 1.2;
     }
 
     .event-card.next-up .date-month,
     .event-card.next-up .date-day,
     .event-card.next-up .date-dow {
-      color: var(--white);
+      color: var(--text-inverse);
     }
 
     .event-details {
@@ -522,7 +616,7 @@
     .event-title {
       font-weight: 800;
       font-size: 0.98rem;
-      color: var(--navy-900);
+      color: var(--text-primary);
       line-height: 1.3;
     }
 
@@ -531,8 +625,8 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      background: var(--orange-600);
-      color: var(--white);
+      background: var(--accent-orange);
+      color: var(--text-inverse);
       padding: 3px 8px;
       border-radius: 999px;
     }
@@ -540,7 +634,7 @@
     .event-time {
       font-size: 0.9rem;
       font-weight: 700;
-      color: var(--navy-800);
+      color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
     }
 
@@ -558,15 +652,15 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      color: var(--blue-600);
+      color: var(--accent-blue-text);
       font-weight: 600;
       line-height: 1.35;
     }
 
     .ics-mini-btn {
-      background: var(--slate-100);
-      border: 1px solid var(--slate-200);
-      color: var(--navy-800);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
       font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
@@ -576,71 +670,54 @@
     }
 
     .ics-mini-btn:hover {
-      background: var(--slate-200);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
     }
 
     .empty-state {
-      background: var(--slate-50);
-      border: 1px dashed var(--slate-300);
+      background: var(--bg-surface-alt);
+      border: 1px dashed var(--border-strong);
       border-radius: var(--radius-md);
       padding: 24px 16px;
       text-align: center;
-      color: var(--slate-600);
+      color: var(--text-muted);
       font-size: 0.92rem;
     }
 
-    /* Contact Cards */
-    .contact-group {
+    /* Stacked Past Coach News Items */
+    .past-news-stack {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-    }
-
-    .contact-item {
-      display: flex;
       gap: 12px;
-      align-items: flex-start;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--slate-200);
     }
 
-    .contact-item:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
+    @media (min-width: 980px) {
+      .past-news-stack {
+        max-height: 640px;
+        overflow-y: auto;
+        padding-right: 4px;
+      }
     }
 
-    .contact-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--slate-100);
-      color: var(--navy-800);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    .past-news-item {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
     }
 
-    .contact-role {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--slate-500);
-    }
-
-    .contact-name {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--navy-900);
+    .past-news-date {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
       margin-bottom: 4px;
     }
 
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.88rem;
+    .past-news-body {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      line-height: 1.48;
     }
 
     /* Quick Resource Callout Cards on Main Page */
@@ -651,22 +728,22 @@
       margin-top: 24px;
     }
 
-    @media (min-width: 720px) {
+    @media (min-width: 820px) {
       .resource-jump-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(3, 1fr);
       }
     }
 
     .jump-card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 18px 20px;
+      padding: 18px;
       box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       cursor: pointer;
       text-align: left;
       transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
@@ -674,37 +751,38 @@
 
     .jump-card:hover {
       transform: translateY(-2px);
-      border-color: var(--orange-500);
+      border-color: var(--accent-orange);
       box-shadow: var(--shadow-md);
     }
 
     .jump-card-eyebrow {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--orange-600);
+      color: var(--accent-orange-text);
       margin-bottom: 3px;
     }
 
     .jump-card-title {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 800;
-      color: var(--navy-900);
+      color: var(--text-primary);
     }
 
     .jump-card-desc {
-      font-size: 0.86rem;
-      color: var(--slate-600);
+      font-size: 0.84rem;
+      color: var(--text-muted);
       margin-top: 3px;
     }
 
     .jump-arrow {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: var(--slate-100);
-      color: var(--navy-900);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -714,8 +792,8 @@
 
     /* ================= SUB-PAGE HEADERS & FILTERS ================= */
     .subpage-header {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 20px 22px;
       margin-bottom: 20px;
@@ -732,20 +810,20 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--orange-600);
+      color: var(--accent-orange-text);
       margin-bottom: 3px;
     }
 
     .subpage-title {
       font-size: clamp(1.3rem, 2.5vw, 1.65rem);
       font-weight: 800;
-      color: var(--navy-900);
+      color: var(--text-primary);
       line-height: 1.2;
     }
 
     .subpage-desc {
       font-size: 0.92rem;
-      color: var(--slate-600);
+      color: var(--text-muted);
       margin-top: 4px;
       max-width: 680px;
     }
@@ -762,18 +840,18 @@
       min-height: 36px;
       padding: 6px 14px;
       border-radius: 999px;
-      border: 1px solid var(--slate-300);
-      background: var(--white);
-      color: var(--slate-600);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .filter-pill.active {
-      background: var(--orange-600);
-      border-color: var(--orange-600);
-      color: var(--white);
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
+      color: var(--text-inverse);
     }
 
     /* Activities Grid */
@@ -790,8 +868,8 @@
     }
 
     .activity-card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 20px;
       box-shadow: var(--shadow-sm);
@@ -825,47 +903,47 @@
     }
 
     .tag-category {
-      background: var(--blue-50);
-      color: var(--blue-700);
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue-text);
     }
 
     .tag-duration {
-      background: var(--green-50);
-      color: var(--green-700);
+      background: var(--accent-green-soft);
+      color: var(--accent-green-text);
     }
 
     .tag-new {
-      background: var(--orange-600);
-      color: var(--white);
+      background: var(--accent-orange);
+      color: var(--text-inverse);
     }
 
     .added-date {
       font-size: 0.78rem;
-      color: var(--slate-500);
+      color: var(--text-muted);
       font-weight: 600;
     }
 
     .activity-title {
       font-size: 1.1rem;
       font-weight: 800;
-      color: var(--navy-900);
+      color: var(--text-primary);
       margin-bottom: 6px;
     }
 
     .activity-summary {
       font-size: 0.92rem;
-      color: var(--slate-600);
+      color: var(--text-secondary);
     }
 
     .activity-equip {
       margin-top: 8px;
       font-size: 0.82rem;
-      color: var(--slate-500);
+      color: var(--text-muted);
     }
 
     details.steps-drawer {
-      background: var(--slate-50);
-      border: 1px solid var(--slate-200);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 11px 14px;
       margin-top: 12px;
@@ -874,7 +952,7 @@
     details.steps-drawer summary {
       font-size: 0.86rem;
       font-weight: 700;
-      color: var(--navy-800);
+      color: var(--text-primary);
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -889,7 +967,7 @@
     details.steps-drawer[open] summary {
       margin-bottom: 10px;
       padding-bottom: 8px;
-      border-bottom: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .steps-list {
@@ -898,20 +976,20 @@
       flex-direction: column;
       gap: 6px;
       font-size: 0.88rem;
-      color: var(--navy-800);
+      color: var(--text-secondary);
     }
 
     .coach-cue-box {
       margin-top: 10px;
-      background: var(--orange-50);
-      border-left: 3px solid var(--orange-500);
+      background: var(--accent-orange-soft);
+      border-left: 3px solid var(--accent-orange);
       padding: 8px 10px;
       border-radius: 6px;
       font-size: 0.84rem;
-      color: var(--navy-900);
+      color: var(--text-primary);
     }
 
-    /* ================= RULE BASICS PAGE: EQUIPMENT HERO + RULES ================= */
+    /* ================= RULE BASICS & GAME PROCEDURES PAGE ================= */
     .equipment-showcase {
       display: grid;
       grid-template-columns: 1fr;
@@ -926,15 +1004,16 @@
     }
 
     .equip-stat-card {
-      background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
-      color: var(--white);
+      background: var(--equip-bg);
+      color: var(--text-inverse);
       border-radius: var(--radius-lg);
       padding: 20px 22px;
       display: flex;
       align-items: center;
       gap: 16px;
       box-shadow: var(--shadow-md);
-      border-bottom: 4px solid var(--orange-500);
+      border: 1px solid var(--border-subtle);
+      border-bottom: 4px solid #f97316;
     }
 
     .equip-stat-number {
@@ -943,7 +1022,7 @@
       color: #fdba74;
       line-height: 1;
       flex-shrink: 0;
-      min-width: 78px;
+      min-width: 82px;
       text-align: center;
       background: rgba(255, 255, 255, 0.08);
       padding: 14px 10px;
@@ -953,11 +1032,11 @@
     .equip-stat-title {
       font-size: 1.05rem;
       font-weight: 800;
-      color: var(--white);
+      color: #ffffff;
     }
 
     .equip-stat-sub {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -967,7 +1046,7 @@
 
     .equip-stat-desc {
       font-size: 0.85rem;
-      color: var(--slate-200);
+      color: #cbd5e1;
       margin-top: 6px;
     }
 
@@ -984,8 +1063,8 @@
     }
 
     .rule-card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 20px;
       box-shadow: var(--shadow-sm);
@@ -1002,12 +1081,12 @@
     .rule-title {
       font-size: 1.05rem;
       font-weight: 800;
-      color: var(--navy-900);
+      color: var(--text-primary);
     }
 
     .rule-summary {
       font-size: 0.9rem;
-      color: var(--slate-600);
+      color: var(--text-muted);
       margin-bottom: 12px;
     }
 
@@ -1015,49 +1094,106 @@
       padding-left: 18px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      font-size: 0.88rem;
-      color: var(--navy-800);
+      gap: 8px;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
     }
 
-    /* ================= FOOTER & STATUS ================= */
+    /* ================= CONTACTS PAGE ================= */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 740px) {
+      .contacts-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .contact-profile-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .contact-profile-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .contact-avatar-lg {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--accent-orange-soft);
+      border: 1px solid var(--accent-orange-border);
+      color: var(--accent-orange-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-role {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-orange-text);
+    }
+
+    .contact-name-lg {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .contact-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .contact-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ================= FOOTER ================= */
     footer {
       margin-top: 40px;
       padding: 20px 16px;
       text-align: center;
       font-size: 0.82rem;
-      color: var(--slate-500);
-      border-top: 1px solid var(--slate-200);
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--slate-500);
-    }
-
-    .dot-live {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green-600);
-    }
-
-    .dot-offline {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--orange-500);
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
     }
 
     /* ================= MODALS ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(6, 10, 20, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1070,7 +1206,9 @@
     }
 
     .modal-card {
-      background: var(--white);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
       border-radius: var(--radius-lg);
       max-width: 420px;
       width: 100%;
@@ -1087,9 +1225,9 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: none;
-      background: var(--slate-100);
-      color: var(--navy-800);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
       font-size: 1.25rem;
       cursor: pointer;
     }
@@ -1097,19 +1235,19 @@
     .qr-wrapper {
       margin: 16px auto;
       padding: 14px;
-      background: var(--white);
-      border: 1px solid var(--slate-200);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       display: inline-block;
     }
 
     .url-box {
-      background: var(--slate-100);
-      border: 1px solid var(--slate-200);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 8px 10px;
       font-size: 0.8rem;
-      color: var(--slate-600);
+      color: var(--text-muted);
       word-break: break-all;
       margin-bottom: 14px;
     }
@@ -1150,17 +1288,7 @@
         </div>
       </div>
 
-      <div class="hero-actions">
-        <button type="button" class="btn btn-primary" id="openIcsModalBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-          </svg>
-          Export Calendar (.ics)
-        </button>
-
+      <div>
         <button type="button" class="btn btn-glass" id="openQrModalBtn">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="7" height="7"></rect>
@@ -1178,14 +1306,17 @@
   <nav class="page-nav-bar" aria-label="Team pages">
     <div class="page-nav-inner">
       <button type="button" class="page-tab active" data-page="home">
-        Schedule &amp; Contacts
+        Schedule &amp; News
       </button>
       <button type="button" class="page-tab" data-page="activities">
-        Parent &amp; Player 5–10 Min Activities
+        5–10 Min Activities
         <span class="tab-count" id="activitiesCountBadge">4</span>
       </button>
       <button type="button" class="page-tab" data-page="rules">
-        Rule Basics
+        Rule Basics &amp; Procedures
+      </button>
+      <button type="button" class="page-tab" data-page="contacts">
+        Contacts
       </button>
     </div>
   </nav>
@@ -1194,11 +1325,11 @@
   <main class="container">
 
     <!-- ===================================================================
-         PAGE 1: SCHEDULE, LATEST NEWS & CONTACTS
+         PAGE 1: SCHEDULE, LATEST NEWS BANNER & STACKED PAST NEWS
          =================================================================== -->
-    <section id="page-home" class="page-view active" aria-label="Schedule and Team Info">
+    <section id="page-home" class="page-view active" aria-label="Schedule and News">
 
-      <!-- Latest News From the Coach -->
+      <!-- Latest News From the Coach (Top Banner with Date) -->
       <div class="coach-news-card" id="coachNewsCard" role="region" aria-label="Latest News From the Coach">
         <div class="news-icon-badge" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1206,15 +1337,18 @@
             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
           </svg>
         </div>
-        <div>
-          <div class="news-eyebrow">Latest News From the Coach</div>
-          <div class="news-message" id="coachNewsText">
+        <div class="news-content-wrap">
+          <div class="news-header-row">
+            <span class="news-eyebrow">Latest News From the Coach</span>
+            <span class="news-date-pill" id="latestNewsDate">Dec 2, 2026</span>
+          </div>
+          <div class="news-message" id="latestNewsBody">
             There will be no practice in the last two weeks of December.
           </div>
         </div>
       </div>
 
-      <!-- 3-Column Schedule & Contacts Grid -->
+      <!-- 3-Column Grid: Games | Practices | Past Coach News -->
       <div class="primary-grid">
 
         <!-- Games Column -->
@@ -1231,9 +1365,9 @@
               </svg>
               Games
             </h2>
-            <span class="status-pill" id="syncStatus">
-              <span class="dot-live"></span> Synced
-            </span>
+            <button type="button" class="btn-panel-export" data-ics-scope="game" title="Download all games as an .ics calendar file">
+              Export All (.ics)
+            </button>
           </div>
           <div class="panel-body">
             <div class="segmented-tabs" role="tablist">
@@ -1254,6 +1388,9 @@
               </svg>
               Practices
             </h2>
+            <button type="button" class="btn-panel-export" data-ics-scope="practice" title="Download all practices as an .ics calendar file">
+              Export All (.ics)
+            </button>
           </div>
           <div class="panel-body">
             <div class="segmented-tabs" role="tablist">
@@ -1264,78 +1401,51 @@
           </div>
         </div>
 
-        <!-- Contact Information Column -->
+        <!-- Past Coach News Column (Swapped in for Contact Info) -->
         <div class="panel">
           <div class="panel-header">
             <h2 class="panel-title">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
               </svg>
-              Contact Information
+              Past Coach News
             </h2>
           </div>
           <div class="panel-body">
-            <div class="contact-group">
-              <div class="contact-item">
-                <div class="contact-avatar" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="12" cy="7" r="4"></circle>
-                  </svg>
-                </div>
-                <div>
-                  <div class="contact-role" id="coachRole">Head Coach</div>
-                  <div class="contact-name" id="coachName">Dan Schuler</div>
-                  <div class="contact-links">
-                    <a id="coachEmailLink" href="mailto:Schuler314@gmail.com">Schuler314@gmail.com</a>
-                    <a id="coachPhoneLink" href="tel:8642930732">(864) 293-0732 (mobile)</a>
-                  </div>
-                </div>
-              </div>
-
-              <div class="contact-item">
-                <div class="contact-avatar" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
-                </div>
-                <div>
-                  <div class="contact-role" id="leagueRole">League Information</div>
-                  <div class="contact-name" id="leagueName">Tripp Melton</div>
-                  <div class="contact-links">
-                    <span id="leagueVenue" style="font-weight: 700; color: var(--navy-800);">Holly Springs Baptist Church</span>
-                    <a id="leagueAddressLink" href="https://www.google.com/maps/search/?api=1&query=251+Hannon+Rd,+Inman,+SC+29349" target="_blank" rel="noopener noreferrer">
-                      251 Hannon Rd, Inman, SC 29349
-                    </a>
-                    <a id="leaguePhoneLink" href="tel:8644739953">(864) 473-9953</a>
-                    <a id="leagueEmailLink" href="mailto:trippmelton55@gmail.com">trippmelton55@gmail.com</a>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <div id="pastNewsList" class="past-news-stack"></div>
           </div>
         </div>
 
       </div>
 
-      <!-- Inviting Navigation Cards to Separate Resource Pages -->
+      <!-- Quick Jump Cards to Dedicated Pages -->
       <div class="resource-jump-grid">
         <button type="button" class="jump-card" data-jump-page="activities">
           <div>
             <div class="jump-card-eyebrow">Optional Home Practice</div>
-            <div class="jump-card-title">Parent &amp; Player 5–10 Minute Activities</div>
-            <div class="jump-card-desc">Quick, fun driveway drills with step-by-step guides and short video demos.</div>
+            <div class="jump-card-title">5–10 Minute Activities</div>
+            <div class="jump-card-desc">Quick driveway drills with step-by-step guides &amp; demo videos.</div>
           </div>
           <span class="jump-arrow" aria-hidden="true">&rarr;</span>
         </button>
 
         <button type="button" class="jump-card" data-jump-page="rules">
           <div>
-            <div class="jump-card-eyebrow">Equipment &amp; Game Day</div>
-            <div class="jump-card-title">3rd &amp; 4th Grade Rule Basics</div>
-            <div class="jump-card-desc">Check ball size (28.5"), hoop height (10'), dribbling rules, and game flow.</div>
+            <div class="jump-card-eyebrow">Game Day Guide</div>
+            <div class="jump-card-title">Rule Basics &amp; Procedures</div>
+            <div class="jump-card-desc">28.5" ball, 10' hoop, scorer's table check-ins, halves &amp; fouls.</div>
+          </div>
+          <span class="jump-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <button type="button" class="jump-card" data-jump-page="contacts">
+          <div>
+            <div class="jump-card-eyebrow">Team Directory</div>
+            <div class="jump-card-title">Coach &amp; League Contacts</div>
+            <div class="jump-card-desc">Call, email, or get Google Maps directions to the gym.</div>
           </div>
           <span class="jump-arrow" aria-hidden="true">&rarr;</span>
         </button>
@@ -1351,7 +1461,7 @@
           <div class="subpage-eyebrow">Optional At-Home Practice</div>
           <h2 class="subpage-title">Parent &amp; Player 5–10 Minute Activities</h2>
           <p class="subpage-desc">
-            Short, low-pressure activities to build confidence between practices. Newly posted drills appear first.
+            Short, low-pressure activities to build confidence between practices. Newly posted drills appear at the top.
           </p>
         </div>
         <button type="button" class="btn btn-outline btn-sm" data-jump-page="home">&larr; Back to Schedule</button>
@@ -1362,21 +1472,21 @@
     </section>
 
     <!-- ===================================================================
-         PAGE 3: RULE BASICS (INCLUDING BALL SIZE & HOOP HEIGHT)
+         PAGE 3: RULE BASICS & GAME PROCEDURES
          =================================================================== -->
-    <section id="page-rules" class="page-view" aria-label="Rule Basics">
+    <section id="page-rules" class="page-view" aria-label="Rule Basics and Game Procedures">
       <div class="subpage-header">
         <div>
           <div class="subpage-eyebrow">Quick Reference</div>
-          <h2 class="subpage-title">3rd &amp; 4th Grade Rule Basics</h2>
+          <h2 class="subpage-title">Rule Basics &amp; Game Procedures</h2>
           <p class="subpage-desc">
-            Official equipment specifications and simple sideline rules for our division.
+            Official equipment specs, court procedures, and simple rules for 3rd &amp; 4th grade games.
           </p>
         </div>
         <button type="button" class="btn btn-outline btn-sm" data-jump-page="home">&larr; Back to Schedule</button>
       </div>
 
-      <!-- Equipment Highlight Cards -->
+      <!-- Equipment Showcase (Only place ball size & hoop height appear) -->
       <div class="equipment-showcase">
         <div class="equip-stat-card">
           <div class="equip-stat-number" id="specBallSize">28.5"</div>
@@ -1404,6 +1514,104 @@
       <div id="rulesGrid" class="rules-grid"></div>
     </section>
 
+    <!-- ===================================================================
+         PAGE 4: CONTACT INFORMATION (SEPARATE PAGE)
+         =================================================================== -->
+    <section id="page-contacts" class="page-view" aria-label="Contact Information">
+      <div class="subpage-header">
+        <div>
+          <div class="subpage-eyebrow">Team Directory</div>
+          <h2 class="subpage-title">Coach &amp; League Contact Information</h2>
+          <p class="subpage-desc">
+            Reach out directly with schedule questions or tap the gym address for turn-by-turn directions.
+          </p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" data-jump-page="home">&larr; Back to Schedule</button>
+      </div>
+
+      <div class="contacts-grid">
+        <!-- Head Coach Card -->
+        <article class="contact-profile-card">
+          <div>
+            <div class="contact-profile-top">
+              <div class="contact-avatar-lg" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-role" id="coachRole">Head Coach</div>
+                <h3 class="contact-name-lg" id="coachName">Dan Schuler</h3>
+              </div>
+            </div>
+
+            <div class="contact-detail-list" style="margin-top: 16px;">
+              <div class="contact-detail-row">
+                <strong>Mobile:</strong>
+                <a id="coachPhoneLink" href="tel:8642930732">(864) 293-0732</a>
+              </div>
+              <div class="contact-detail-row">
+                <strong>Email:</strong>
+                <a id="coachEmailLink" href="mailto:Schuler314@gmail.com">Schuler314@gmail.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-action-row">
+            <a id="coachCallBtn" href="tel:8642930732" class="btn btn-primary btn-sm">Call / Text Coach</a>
+            <a id="coachEmailBtn" href="mailto:Schuler314@gmail.com" class="btn btn-outline btn-sm">Send Email</a>
+          </div>
+        </article>
+
+        <!-- League Contact Card -->
+        <article class="contact-profile-card">
+          <div>
+            <div class="contact-profile-top">
+              <div class="contact-avatar-lg" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-role" id="leagueRole">League Information</div>
+                <h3 class="contact-name-lg" id="leagueName">Tripp Melton</h3>
+              </div>
+            </div>
+
+            <div class="contact-detail-list" style="margin-top: 16px;">
+              <div class="contact-detail-row">
+                <strong>Location:</strong>
+                <span id="leagueVenue">Holly Springs Baptist Church</span>
+              </div>
+              <div class="contact-detail-row">
+                <strong>Address:</strong>
+                <a id="leagueAddressLink" href="https://www.google.com/maps/search/?api=1&query=251+Hannon+Rd,+Inman,+SC+29349" target="_blank" rel="noopener noreferrer">
+                  251 Hannon Rd, Inman, SC 29349
+                </a>
+              </div>
+              <div class="contact-detail-row">
+                <strong>Phone:</strong>
+                <a id="leaguePhoneLink" href="tel:8644739953">(864) 473-9953</a>
+              </div>
+              <div class="contact-detail-row">
+                <strong>Email:</strong>
+                <a id="leagueEmailLink" href="mailto:trippmelton55@gmail.com">trippmelton55@gmail.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-action-row">
+            <a id="leagueMapsBtn" href="https://www.google.com/maps/search/?api=1&query=251+Hannon+Rd,+Inman,+SC+29349" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Open in Google Maps
+            </a>
+            <a id="leagueCallBtn" href="tel:8644739953" class="btn btn-outline btn-sm">Call League</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
   </main>
 
   <footer>
@@ -1417,7 +1625,7 @@
     <div class="modal-card">
       <button type="button" class="modal-close" id="closeQrModalBtn" aria-label="Close modal">&times;</button>
       <h3 id="qrModalTitle" style="font-size: 1.2rem; font-weight: 800;">Share Team Hub</h3>
-      <p style="font-size: 0.88rem; color: var(--slate-600); margin-top: 4px;">
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;">
         Scan with any phone camera to open the team schedule, drills, and rules.
       </p>
       <div class="qr-wrapper">
@@ -1427,22 +1635,6 @@
       <div class="modal-actions">
         <button type="button" class="btn btn-primary" id="copyLinkBtn">Copy Page Link</button>
         <button type="button" class="btn btn-outline" id="nativeShareBtn" style="display: none;">Share via Text / Apps</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= EXPORT CALENDAR (.ICS) MODAL ================= -->
-  <div class="modal-backdrop" id="icsModal" role="dialog" aria-modal="true" aria-labelledby="icsModalTitle">
-    <div class="modal-card">
-      <button type="button" class="modal-close" id="closeIcsModalBtn" aria-label="Close modal">&times;</button>
-      <h3 id="icsModalTitle" style="font-size: 1.2rem; font-weight: 800;">Export Team Calendar (.ics)</h3>
-      <p style="font-size: 0.88rem; color: var(--slate-600); margin: 6px 0 16px;">
-        Import directly into Apple Calendar, Google Calendar, or Outlook.
-      </p>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-primary" data-ics-scope="all">Download Full Schedule (Practices &amp; Games)</button>
-        <button type="button" class="btn btn-outline" data-ics-scope="practice">Download Practices Only</button>
-        <button type="button" class="btn btn-outline" data-ics-scope="game">Download Games Only</button>
       </div>
     </div>
   </div>
@@ -1475,8 +1667,7 @@
       league_phone: '(864) 473-9953',
       league_email: 'trippmelton55@gmail.com',
       ball_size: '28.5"',
-      hoop_height: "10'",
-      coach_announcement: 'There will be no practice in the last two weeks of December.'
+      hoop_height: "10'"
     };
 
     const DEFAULT_PRACTICE_DATES = [
@@ -1496,6 +1687,13 @@
         hoop_height_label: 'Regulation Rim Height',
         hoop_height_detail: 'Standard full-height hoop—focus on leg power, high arc, and close-range bank shots.'
       },
+      news: [
+        {
+          id: 'default-news-1',
+          body: 'There will be no practice in the last two weeks of December.',
+          created_at: '2026-12-02T17:00:00Z'
+        }
+      ],
       events: DEFAULT_PRACTICE_DATES.map((d, idx) => ({
         id: `default-p-${idx}`,
         event_type: 'practice',
@@ -1550,7 +1748,7 @@
       return `${h}:${m} ${ampm}`;
     }
 
-    function formatAddedDate(isoStr) {
+    function formatDisplayDate(isoStr) {
       if (!isoStr) return '';
       const dt = new Date(isoStr);
       if (Number.isNaN(dt.getTime())) return '';
@@ -1575,10 +1773,10 @@
     }
 
     // =========================================================================
-    // 4. PAGE ROUTING (HOME | ACTIVITIES | RULES)
+    // 4. PAGE ROUTING (HOME | ACTIVITIES | RULES | CONTACTS)
     // =========================================================================
     function switchPage(pageName, updateHash = true) {
-      const validPages = ['home', 'activities', 'rules'];
+      const validPages = ['home', 'activities', 'rules', 'contacts'];
       const target = validPages.includes(pageName) ? pageName : 'home';
       state.currentPage = target;
 
@@ -1609,14 +1807,6 @@
       document.getElementById('teamTitle').textContent = displayTitle;
       document.getElementById('divisionLabel').textContent = `${t.division_label} Division`;
 
-      // Latest News From the Coach
-      const newsCard = document.getElementById('coachNewsCard');
-      const newsMsg = (t.coach_announcement && t.coach_announcement.trim())
-        ? t.coach_announcement.trim()
-        : 'There will be no practice in the last two weeks of December.';
-      newsCard.style.display = 'flex';
-      document.getElementById('coachNewsText').textContent = newsMsg;
-
       // Equipment specs on Rule Basics page
       document.getElementById('specBallSize').textContent = t.ball_size || state.specs.ball_size;
       document.getElementById('specHoopHeight').textContent = t.hoop_height || state.specs.hoop_height;
@@ -1625,33 +1815,73 @@
       document.getElementById('specHoopLabel').textContent = state.specs.hoop_height_label;
       document.getElementById('specHoopDetail').textContent = state.specs.hoop_height_detail;
 
-      // Contacts
+      // Contacts page
       document.getElementById('coachRole').textContent = t.coach_role;
       document.getElementById('coachName').textContent = t.coach_name;
 
       const cEmail = document.getElementById('coachEmailLink');
       cEmail.textContent = t.coach_email;
       cEmail.href = `mailto:${t.coach_email}`;
+      document.getElementById('coachEmailBtn').href = `mailto:${t.coach_email}`;
 
       const cPhone = document.getElementById('coachPhoneLink');
       cPhone.textContent = `${t.coach_phone} (mobile)`;
       cPhone.href = cleanPhoneHref(t.coach_phone);
+      document.getElementById('coachCallBtn').href = cleanPhoneHref(t.coach_phone);
 
       document.getElementById('leagueRole').textContent = t.league_contact_role;
       document.getElementById('leagueName').textContent = t.league_contact_name;
       document.getElementById('leagueVenue').textContent = t.league_venue;
 
+      const mapsUrl = buildGoogleMapsUrl(t.league_address);
       const lAddr = document.getElementById('leagueAddressLink');
       lAddr.textContent = t.league_address;
-      lAddr.href = buildGoogleMapsUrl(t.league_address);
+      lAddr.href = mapsUrl;
+      document.getElementById('leagueMapsBtn').href = mapsUrl;
 
       const lPhone = document.getElementById('leaguePhoneLink');
       lPhone.textContent = t.league_phone;
       lPhone.href = cleanPhoneHref(t.league_phone);
+      document.getElementById('leagueCallBtn').href = cleanPhoneHref(t.league_phone);
 
       const lEmail = document.getElementById('leagueEmailLink');
       lEmail.textContent = t.league_email;
       lEmail.href = `mailto:${t.league_email}`;
+    }
+
+    function renderCoachNews() {
+      const sortedNews = [...state.news].sort(
+        (a, b) => new Date(b.created_at) - new Date(a.created_at)
+      );
+
+      const latest = sortedNews[0];
+      const bannerCard = document.getElementById('coachNewsCard');
+
+      if (latest) {
+        bannerCard.style.display = 'flex';
+        document.getElementById('latestNewsDate').textContent = formatDisplayDate(latest.created_at);
+        document.getElementById('latestNewsBody').textContent = latest.body;
+      } else {
+        bannerCard.style.display = 'none';
+      }
+
+      const pastNewsContainer = document.getElementById('pastNewsList');
+      const pastItems = sortedNews.slice(1);
+
+      if (pastItems.length === 0) {
+        pastNewsContainer.innerHTML = `
+          <div class="empty-state">
+            No earlier announcements yet. Previous coach updates will stack here automatically whenever new news is posted.
+          </div>`;
+        return;
+      }
+
+      pastNewsContainer.innerHTML = pastItems.map(item => `
+        <article class="past-news-item">
+          <span class="past-news-date">${escapeHtml(formatDisplayDate(item.created_at))}</span>
+          <p class="past-news-body">${escapeHtml(item.body)}</p>
+        </article>
+      `).join('');
     }
 
     function renderEventList(type, filter, containerId) {
@@ -1696,7 +1926,7 @@
           : escapeHtml(ev.court_or_venue || 'Court 2');
 
         const subVenue = ev.event_type === 'game' && ev.court_or_venue
-          ? `<span style="color: var(--slate-600); font-weight: 700;">• ${escapeHtml(ev.court_or_venue)}</span>`
+          ? `<span style="color: var(--text-muted); font-weight: 700;">• ${escapeHtml(ev.court_or_venue)}</span>`
           : '';
 
         const timeLabel = `${formatTime12(ev.start_time)} – ${formatTime12(ev.end_time)}`;
@@ -1741,7 +1971,6 @@
 
       countBadge.textContent = state.activities.length;
 
-      // Build category pills
       const categories = ['All', ...new Set(state.activities.map(a => a.category).filter(Boolean))];
       if (!categories.includes(state.selectedCategory)) {
         state.selectedCategory = 'All';
@@ -1767,7 +1996,7 @@
 
       grid.innerHTML = visible.map(act => {
         const postedStamp = act.published_at || act.created_at;
-        const addedLabel = formatAddedDate(postedStamp);
+        const addedLabel = formatDisplayDate(postedStamp);
         const recent = isRecent(postedStamp, 7);
         const steps = Array.isArray(act.steps) ? act.steps : [];
 
@@ -1841,6 +2070,7 @@
 
     function renderAll() {
       renderTeamInfo();
+      renderCoachNews();
       renderEventList('game', state.gameFilter, 'gamesList');
       renderEventList('practice', state.practiceFilter, 'practicesList');
       renderActivities();
@@ -1851,9 +2081,7 @@
     // 6. LOAD LOCAL data.json + LIVE SUPABASE ("BasketballComm")
     // =========================================================================
     async function loadData() {
-      const statusEl = document.getElementById('syncStatus');
-
-      // Step A: Load local ./data.json for fast baseline activities & rules
+      // Step A: Load local ./data.json for baseline activities & rules
       try {
         const jsonRes = await fetch('./data.json', { cache: 'no-cache' });
         if (jsonRes.ok) {
@@ -1873,8 +2101,9 @@
 
       // Step B: Overlay live data from Supabase ("BasketballComm")
       try {
-        const [teamRes, eventsRes, activitiesRes, rulesRes] = await Promise.all([
+        const [teamRes, newsRes, eventsRes, activitiesRes, rulesRes] = await Promise.all([
           db.from('team_info').select('*').eq('id', 1).maybeSingle(),
+          db.from('coach_news').select('*').order('created_at', { ascending: false }),
           db.from('events').select('*').order('event_date', { ascending: true }).order('start_time', { ascending: true }),
           db.from('activities')
             .select('*')
@@ -1884,32 +2113,23 @@
           db.from('rules_guide').select('*').order('sort_order', { ascending: true })
         ]);
 
-        if (teamRes.error) throw teamRes.error;
-        if (eventsRes.error) throw eventsRes.error;
-        if (activitiesRes.error) throw activitiesRes.error;
-        if (rulesRes.error) throw rulesRes.error;
-
-        if (teamRes.data) {
-          // Keep old seeded announcement from overriding the updated holiday message unless coach explicitly changed it
-          const dbAnn = (teamRes.data.coach_announcement || '').trim();
-          const isOldDefaultAnn = dbAnn.startsWith('Practices are Mondays from 5:00');
-          state.team = {
-            ...state.team,
-            ...teamRes.data,
-            coach_announcement: (!dbAnn || isOldDefaultAnn)
-              ? 'There will be no practice in the last two weeks of December.'
-              : dbAnn
-          };
+        if (teamRes.data) state.team = { ...state.team, ...teamRes.data };
+        if (!newsRes.error && newsRes.data && newsRes.data.length > 0) {
+          state.news = newsRes.data;
         }
-        if (eventsRes.data && eventsRes.data.length > 0) state.events = eventsRes.data;
-        if (activitiesRes.data && activitiesRes.data.length > 0) state.activities = activitiesRes.data;
-        if (rulesRes.data && rulesRes.data.length > 0) state.rules = rulesRes.data;
+        if (!eventsRes.error && eventsRes.data && eventsRes.data.length > 0) {
+          state.events = eventsRes.data;
+        }
+        if (!activitiesRes.error && activitiesRes.data && activitiesRes.data.length > 0) {
+          state.activities = activitiesRes.data;
+        }
+        if (!rulesRes.error && rulesRes.data && rulesRes.data.length > 0) {
+          state.rules = rulesRes.data;
+        }
 
-        statusEl.innerHTML = `<span class="dot-live"></span> Live`;
         renderAll();
       } catch (err) {
         console.warn('Supabase sync unavailable, using local data:', err);
-        statusEl.innerHTML = `<span class="dot-offline"></span> Local Cache`;
         renderAll();
       }
     }
@@ -1936,7 +2156,7 @@
 
     function downloadIcsEvents(eventsToExport, filename) {
       if (!eventsToExport || eventsToExport.length === 0) {
-        alert('There are no scheduled events in that category yet.');
+        alert('There are no scheduled events in that category to export yet.');
         return;
       }
 
@@ -2044,28 +2264,13 @@
         return;
       }
 
-      // Bulk .ics Modal buttons
-      const bulkIcsBtn = e.target.closest('[data-ics-scope]');
-      if (bulkIcsBtn) {
-        const scope = bulkIcsBtn.dataset.icsScope;
-        const list = scope === 'all'
-          ? state.events
-          : state.events.filter(ev => ev.event_type === scope);
-        downloadIcsEvents(list, `basketball-${scope}-schedule.ics`);
-        document.getElementById('icsModal').classList.remove('open');
+      // Panel Header Export All (.ics) buttons
+      const panelExportBtn = e.target.closest('[data-ics-scope]');
+      if (panelExportBtn) {
+        const scope = panelExportBtn.dataset.icsScope;
+        const list = state.events.filter(ev => ev.event_type === scope);
+        downloadIcsEvents(list, `basketball-${scope}s-all.ics`);
       }
-    });
-
-    // ICS Modal controls
-    const icsModal = document.getElementById('icsModal');
-    document.getElementById('openIcsModalBtn').addEventListener('click', () => {
-      icsModal.classList.add('open');
-    });
-    document.getElementById('closeIcsModalBtn').addEventListener('click', () => {
-      icsModal.classList.remove('open');
-    });
-    icsModal.addEventListener('click', (e) => {
-      if (e.target === icsModal) icsModal.classList.remove('open');
     });
 
     // QR Code & Share Modal controls
@@ -2121,9 +2326,9 @@
       }
     });
 
-    // Respect URL hash on load (#activities, #rules, #home)
+    // Respect URL hash on load (#activities, #rules, #contacts, #home)
     const initialHash = window.location.hash.replace('#', '');
-    if (['home', 'activities', 'rules'].includes(initialHash)) {
+    if (['home', 'activities', 'rules', 'contacts'].includes(initialHash)) {
       switchPage(initialHash, false);
     }
 
