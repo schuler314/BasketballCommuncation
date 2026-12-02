@@ -1,0 +1,238 @@
+{
+  "specs": {
+    "ball_size": "28.5\"",
+    "ball_size_label": "Intermediate / Size 6",
+    "ball_size_detail": "Sized for 3rd & 4th grade hands to build proper one-hand shooting and dribbling control.",
+    "hoop_height": "10'",
+    "hoop_height_label": "Regulation Rim Height",
+    "hoop_height_detail": "Standard full-height hoop—focus on leg power, high arc, and close-range bank shots."
+  },
+  "rules": [
+    {
+      "id": "rule-equipment",
+      "sort_order": 1,
+      "title": "Equipment & Court Setup",
+      "badge_text": "Essentials",
+      "summary": "3rd–4th graders play with an intermediate 28.5\" basketball on a regulation 10' hoop.",
+      "bullets": [
+        "Basketball Size: 28.5\" (Size 6 / Intermediate) — easier for youth hands to control than an adult 29.5\" ball.",
+        "Hoop Height: 10 feet (standard regulation rim height).",
+        "Game Day Gear: Clean, non-marking athletic sneakers and a labeled water bottle."
+      ]
+    },
+    {
+      "id": "rule-dribbling",
+      "sort_order": 2,
+      "title": "Dribbling & Moving with the Ball",
+      "badge_text": "Offense",
+      "summary": "Players must bounce the ball while moving and keep one hand on top of the ball.",
+      "bullets": [
+        "Traveling: Taking more than 1–2 steps without dribbling the ball.",
+        "Double Dribble: Dribbling with both hands at the same time, or stopping a dribble and starting again.",
+        "Pivot Foot: Once a player picks up their dribble, one foot stays planted like a hinge while they look to pass or shoot."
+      ]
+    },
+    {
+      "id": "rule-defense",
+      "sort_order": 3,
+      "title": "Defense & Positive Sidelines",
+      "badge_text": "Defense",
+      "summary": "Youth basketball teaches man-to-man defense, active feet, and encouraging teammates.",
+      "bullets": [
+        "Man-to-Man Defense: Each player guards one matched opponent rather than standing in a zone.",
+        "Hands Up, Feet Moving: Defenders stay between their player and the basket without reaching in or slapping.",
+        "Sideline Culture: Parents cheer for effort and good sportsmanship from both teams—let the referees make the calls and coaches coach."
+      ]
+    },
+    {
+      "id": "rule-gameflow",
+      "sort_order": 4,
+      "title": "Game Flow & Playing Time",
+      "badge_text": "Game Day",
+      "summary": "Games are structured so every player gets balanced court time and learns every position.",
+      "bullets": [
+        "Balanced Substitutions: Regular substitution breaks give every player equal opportunity on the court.",
+        "Out of Bounds: When the ball touches or crosses the boundary line, the other team passes it in from that spot.",
+        "Triple Threat Stance: Encourage your child to catch balanced with knees bent—ready to Pass, Dribble, or Shoot."
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "act-eyes-up-dribble",
+      "title": "Eyes-Up Pound Dribble & Finger Tap",
+      "category": "Ball Handling",
+      "duration_label": "5–7 min",
+      "equipment": "28.5\" Basketball (driveway or garage)",
+      "summary": "Builds strong fingertip control so players dribble confidently without staring down at the ball.",
+      "steps": [
+        "Have your child stand in an athletic stance (knees bent, back straight) and pound the ball waist-high 15 times with their right hand, then 15 times with their left.",
+        "Stand 6 feet in front of them and hold up 1 to 5 fingers while they dribble. Have them call out the number out loud without looking at the ball.",
+        "Finish with 30 seconds of alternating crossover dribbles in front of their knees."
+      ],
+      "coaching_cue": "Push the ball with your finger pads—not your palm—and keep your chin up!",
+      "youtube_url": "https://www.youtube.com/results?search_query=youth+basketball+eyes+up+stationary+dribbling+drills+for+kids",
+      "is_published": true,
+      "published_at": "2026-12-01T14:00:00Z"
+    },
+    {
+      "id": "act-chest-bounce-passing",
+      "title": "Target Chest & Bounce Passing",
+      "category": "Passing & Catching",
+      "duration_label": "5–8 min",
+      "equipment": "28.5\" Basketball + 8–10 ft of space",
+      "summary": "Teaches crisp two-hand passes and stepping toward the target with ready hands.",
+      "steps": [
+        "Stand 8 to 10 feet apart facing each other with hands up forming a \"W\" target at chest height.",
+        "Complete 10 Chest Passes: step forward with one foot, push the ball straight to your partner's chest, and finish with thumbs pointing down.",
+        "Complete 10 Bounce Passes: aim two-thirds of the way to your partner so the ball bounces right into their waist.",
+        "Challenge: See how many passes in a row you can complete without dropping the ball!"
+      ],
+      "coaching_cue": "Step into every pass and show ten fingers as a target when catching.",
+      "youtube_url": "https://www.youtube.com/results?search_query=youth+basketball+chest+and+bounce+passing+drills+for+kids",
+      "is_published": true,
+      "published_at": "2026-12-01T13:00:00Z"
+    },
+    {
+      "id": "act-power-layup",
+      "title": "1-Step Power Layup Footwork",
+      "category": "Layups & Finishing",
+      "duration_label": "7–10 min",
+      "equipment": "28.5\" Basketball + Hoop (or wall target)",
+      "summary": "Grooves the right-left jump rhythm for layups without rushing.",
+      "steps": [
+        "Start one big step away from the right side of the hoop without dribbling.",
+        "Step with the Right foot, then plant the Left foot, and jump straight up—lifting the right knee and shooting with the right hand.",
+        "Aim gently for the top corner of the small square on the backboard (soft touch, no hard bank).",
+        "Do 5 makes on the right side, then switch to the left side (Left-Right step, left hand)."
+      ],
+      "coaching_cue": "Jump HIGH, not far—lay the ball softly onto the corner of the backboard square.",
+      "youtube_url": "https://www.youtube.com/results?search_query=youth+basketball+basic+layup+footwork+drill+for+kids",
+      "is_published": true,
+      "published_at": "2026-12-01T12:00:00Z"
+    },
+    {
+      "id": "act-triple-threat-pivot",
+      "title": "Triple-Threat Pivot & Freeze",
+      "category": "Footwork & Pivoting",
+      "duration_label": "5–7 min",
+      "equipment": "28.5\" Basketball",
+      "summary": "Helps players protect the ball and avoid traveling calls after picking up their dribble.",
+      "steps": [
+        "Have your child toss the ball lightly in front of themselves, catch it with a two-foot jump stop, and drop into a low Triple Threat stance (ball tucked near hip).",
+        "Call out \"Forward Pivot!\" or \"Reverse Pivot!\" while they keep their left foot glued to the floor like a nail.",
+        "Act as a passive defender waving hands for 3 seconds while they protect the ball using their elbows and body.",
+        "Repeat 5 times on each pivot foot."
+      ],
+      "coaching_cue": "Glue one foot to the floor—rotate on the ball of your foot without sliding.",
+      "youtube_url": "https://www.youtube.com/results?search_query=youth+basketball+triple+threat+and+pivoting+drill+for+kids",
+      "is_published": true,
+      "published_at": "2026-12-01T11:00:00Z"
+    },
+    {
+      "id": "act-form-shooting-beef",
+      "title": "Form Shooting Close-In (BEEF)",
+      "category": "Shooting & Form",
+      "duration_label": "7–10 min",
+      "equipment": "28.5\" Basketball + Hoop",
+      "summary": "Builds clean one-hand shooting mechanics close to the rim before stepping back.",
+      "steps": [
+        "Stand 3 to 4 feet directly in front of the hoop.",
+        "Review BEEF: Balance (feet shoulder-width), Eyes on the rim, Elbow tucked under the ball, Follow-through (wave goodbye into the hoop).",
+        "Shoot 10 close shots focusing on high arc and holding the follow-through until the ball hits the floor.",
+        "Take one step back only after making 3 in a row."
+      ],
+      "coaching_cue": "Keep your shooting elbow under the ball and hold your follow-through until the ball lands!",
+      "youtube_url": "https://www.youtube.com/results?search_query=youth+basketball+BEEF+form+shooting+drill+for+kids",
+      "is_published": false,
+      "published_at": null
+    },
+    {
+      "id": "act-red-light-green-light",
+      "title": "Red Light, Green Light Dribble",
+      "category": "Fun Games",
+      "duration_label": "5–8 min",
+      "equipment": "28.5\" Basketball + Driveway/Sidewalk",
+      "summary": "Turns speed control and change-of-pace dribbling into a fast-paced game.",
+      "steps": [
+        "Line up 20–30 feet away from your child while they dribble in place.",
+        "Call \"Green Light\" (dribble forward under control), \"Yellow Light\" (low, slow protective dribble), and \"Red Light\" (jump stop and hold triple threat without traveling).",
+        "If they lose control of the ball or take extra steps on Red Light, they take 2 steps back.",
+        "Switch roles so your child gets to call the lights while you dribble!"
+      ],
+      "coaching_cue": "Control the ball at every speed—fast feet, calm hands.",
+      "youtube_url": "https://www.youtube.com/results?search_query=basketball+red+light+green+light+dribbling+game+kids",
+      "is_published": false,
+      "published_at": null
+    },
+    {
+      "id": "act-defensive-slide",
+      "title": "Defensive Slide & Mirror Game",
+      "category": "Footwork & Pivoting",
+      "duration_label": "5–7 min",
+      "equipment": "No ball needed (10 ft space)",
+      "summary": "Builds lateral quickness and keeps defenders from crossing their feet.",
+      "steps": [
+        "Mark two cones or chalk lines about 8 feet apart.",
+        "Have your child sit low in a wide defensive stance (chest up, hands out wide).",
+        "Side-shuffle laterally between the markers without letting their heels touch or feet cross.",
+        "Mirror Mode: Shuffle side-to-side randomly for 20 seconds while your child mirrors your movement and calls \"Ball!\""
+      ],
+      "coaching_cue": "Stay low like you are sitting in an invisible chair—step and slide, never cross your feet.",
+      "youtube_url": "https://www.youtube.com/results?search_query=youth+basketball+defensive+slide+footwork+drill+kids",
+      "is_published": false,
+      "published_at": null
+    },
+    {
+      "id": "act-ball-wraps",
+      "title": "Around-the-World Ball Wraps",
+      "category": "Ball Handling",
+      "duration_label": "5 min",
+      "equipment": "28.5\" Basketball",
+      "summary": "Quick daily warm-up that builds hand speed and confidence handling the ball.",
+      "steps": [
+        "Circle the ball smoothly around the waist 10 times clockwise, then 10 times counter-clockwise.",
+        "Circle the ball around both knees together 10 times each direction.",
+        "Finish with gentle fingertip taps back and forth in front of the chest for 20 seconds."
+      ],
+      "coaching_cue": "Keep your head up and use your fingertips—drops mean you are pushing your speed!",
+      "youtube_url": "https://www.youtube.com/results?search_query=basketball+ball+wraps+around+waist+knees+drill+kids",
+      "is_published": false,
+      "published_at": null
+    },
+    {
+      "id": "act-jump-stop-bank",
+      "title": "Jump-Stop & Bank Shot",
+      "category": "Shooting & Form",
+      "duration_label": "7–10 min",
+      "equipment": "28.5\" Basketball + Hoop",
+      "summary": "Combines two-dribble control, a balanced two-foot stop, and using the backboard.",
+      "steps": [
+        "Start at a 45-degree wing angle about 10 feet from the hoop.",
+        "Take 2 strong dribbles toward the basket, land on a balanced two-foot jump stop (no traveling!), and shoot a bank shot off the square.",
+        "Grab your own rebound with two hands (\"chin the ball\") and repeat 5 times on each wing."
+      ],
+      "coaching_cue": "Land on both feet at the same time like landing on a trampoline.",
+      "youtube_url": "https://www.youtube.com/results?search_query=youth+basketball+jump+stop+bank+shot+drill+kids",
+      "is_published": false,
+      "published_at": null
+    },
+    {
+      "id": "act-3-spot-clock",
+      "title": "3-Spot Beat-the-Clock Shooting",
+      "category": "Fun Games",
+      "duration_label": "8–10 min",
+      "equipment": "28.5\" Basketball + Hoop",
+      "summary": "Fun low-pressure shooting challenge from close spots around the key.",
+      "steps": [
+        "Pick 3 spots near the hoop: Right Block, Center Paint (5 ft), and Left Block.",
+        "Time how long it takes your child to make 1 shot from each of the 3 spots (rebounding their own misses).",
+        "Play a second round to see if they can beat their own time while keeping good shooting form."
+      ],
+      "coaching_cue": "Focus on balance and arc—rushing misses shots, smooth form makes shots!",
+      "youtube_url": "https://www.youtube.com/results?search_query=youth+basketball+around+the+world+close+shooting+game+kids",
+      "is_published": false,
+      "published_at": null
+    }
+  ]
+}
