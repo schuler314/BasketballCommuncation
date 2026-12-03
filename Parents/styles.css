@@ -343,7 +343,8 @@ button {
 }
 
 .banner-top-link:hover {
-  text-decoration: underline
+  text-decoration: underline;
+}
 
 .news-body-box {
   background: rgba(15, 23, 42, 0.22);
