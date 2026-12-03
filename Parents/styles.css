@@ -87,7 +87,9 @@ html[data-theme="dark"] {
 }
 
 /* ================= RESET & BASE ================= */
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -337,12 +339,12 @@ button {
   color: #ffffff;
 }
 
-.banner-top-link {
+.news-banner-header .banner-top-link {
   color: #ffffff;
   white-space: nowrap;
 }
 
-.banner-top-link:hover {
+.news-banner-header .banner-top-link:hover {
   text-decoration: underline;
 }
 
