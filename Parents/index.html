@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0f172a" />
   <title>Winter 2026 Basketball Team Info | 3rd–4th Grade</title>
 
-  <!-- Set initial Day/Night theme before first paint (fixes Samsung Internet dark mode) -->
+  <!-- Set initial Day/Night theme before first paint -->
   <script>
     (function () {
       const saved = localStorage.getItem('bb_parent_theme');
@@ -76,35 +76,39 @@
     </nav>
   </header>
 
+  <!-- ================= GLOBAL SITE FRESHNESS BAR ================= -->
+  <div class="site-status-bar" aria-live="polite">
+    <div class="container site-status-inner">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="lastUpdatedText">Site last updated Dec 3, 2026 at 8:48 AM</span>
+    </div>
+  </div>
+
   <!-- ================= MAIN CONTENT VIEWS ================= -->
   <main class="container main-content">
 
     <!-- ===============================================================
-         VIEW 1: HOME (LATEST NEWS + LAST UPDATED + NEXT UP + QUICK LINKS)
+         VIEW 1: HOME (LATEST NEWS + NEXT UP + QUICK LINKS)
          =============================================================== -->
     <section id="view-home" class="app-view active" aria-label="Home and Coach News">
 
-      <!-- Latest News Hero Banner -->
+      <!-- Latest News Hero Banner (Reorganized 3-Tier Hierarchy) -->
       <article class="news-banner" aria-live="polite">
-        <div class="news-banner-top">
-          <div class="news-banner-meta">
-            <span class="news-pill">Latest News From Coach</span>
-            <span class="news-date" id="latestNewsDate">Loading...</span>
-          </div>
-          <button type="button" class="banner-link-btn" data-view="past-news">
+        <div class="news-banner-header">
+          <span class="news-eyebrow">Latest News From Coach</span>
+          <time class="news-date" id="latestNewsDate">Loading...</time>
+        </div>
+
+        <p class="news-banner-body" id="latestNewsBody">Loading latest team update...</p>
+
+        <div class="news-banner-footer">
+          <button type="button" class="banner-footer-link" data-view="past-news">
             Past News &rarr;
           </button>
         </div>
-        <p class="news-banner-body" id="latestNewsBody">Loading latest team update...</p>
       </article>
 
-      <!-- Site & Coach Last Updated Status Strip -->
-      <div class="last-updated-bar" aria-live="polite">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span id="lastUpdatedText">Last updated Dec 3, 2026 at 8:48 AM</span>
-      </div>
-
-      <!-- "Next Up on the Court" (Always shows both Next Practice & Next Game) -->
+      <!-- "Next Up on the Court" (Shows both Next Practice & Next Game) -->
       <section class="card" aria-labelledby="nextUpHeading">
         <div class="card-header">
           <h2 class="card-title" id="nextUpHeading">Next Up on the Court</h2>
@@ -165,7 +169,6 @@
         </button>
       </div>
 
-      <!-- Segmented Controls -->
       <div class="toolbar-row">
         <div class="segmented-group" role="group" aria-label="Event type filter">
           <button type="button" class="seg-btn active" data-sched-type="all">All</button>
@@ -240,7 +243,7 @@
 
   </main>
 
-  <!-- ================= FIXED MOBILE BOTTOM TAB BAR (5 OPTIMAL TABS) ================= -->
+  <!-- ================= FIXED MOBILE BOTTOM TAB BAR ================= -->
   <nav class="bottom-nav" aria-label="Mobile navigation">
     <button type="button" class="bottom-tab active" data-view="home">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
