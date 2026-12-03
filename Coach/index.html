@@ -1386,6 +1386,13 @@
       pinGate.classList.remove('hidden');
     });
 
+async function touchSiteLastUpdated() {
+  await db
+    .from('team_info')
+    .update({ updated_at: new Date().toISOString() })
+    .eq('id', 1);
+}
+    
     // =========================================================================
     // 4. LOAD ALL DATA FROM SUPABASE
     // =========================================================================
