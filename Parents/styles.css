@@ -282,15 +282,10 @@ button {
 .site-status-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 7px;
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--text-secondary);
-}
-
-.site-status-inner span:last-child {
-  margin-right: auto;
 }
 
 .status-dot {
@@ -328,87 +323,55 @@ button {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ================= HOME: LATEST NEWS BANNER ================= */
+/* ================= HOME: LATEST COACH NEWS CARD ================= */
 .news-banner {
   background: var(--news-grad);
   color: #ffffff;
   border-radius: var(--radius-lg);
-  padding: 15px 17px 12px;
+  padding: 16px;
   margin-bottom: 16px;
   box-shadow: var(--shadow-md);
 }
 
-.news-banner-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
+.news-banner-header .card-title {
+  color: #ffffff;
 }
 
-.news-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.73rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.news-eyebrow::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  flex-shrink: 0;
-}
-
-.news-date {
-  font-size: 0.78rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: rgba(255, 255, 255, 0.88);
+.banner-top-link {
+  color: #ffffff;
   white-space: nowrap;
 }
 
-.news-banner-body {
-  font-size: 1.04rem;
-  font-weight: 700;
-  line-height: 1.48;
-  letter-spacing: -0.005em;
-  margin-bottom: 12px;
-}
-
-.news-banner-footer {
-  display: flex;
-  justify-content: flex-end;
-  padding-top: 9px;
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-}
-
-.banner-footer-link {
-  background: none;
-  border: none;
-  color: #ffffff;
-  font-size: 0.84rem;
-  font-weight: 800;
-  letter-spacing: 0.01em;
-  padding: 2px 0;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.banner-footer-link:hover {
+.banner-top-link:hover {
   text-decoration: underline;
 }
 
-.banner-footer-link:active {
-  opacity: 0.85;
+.news-body-box {
+  background: rgba(15, 23, 42, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.news-banner-body {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.52;
+  color: #ffffff;
+}
+
+.news-inline-date {
+  font-size: 0.84rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #ffedd5;
+  letter-spacing: 0.01em;
+}
+
+.news-inline-sep {
+  margin: 0 5px;
+  opacity: 0.75;
+  font-weight: 700;
 }
 
 /* ================= CARDS & SECTION HEADERS ================= */
@@ -432,6 +395,7 @@ button {
 .card-title {
   font-size: 1.04rem;
   font-weight: 800;
+  line-height: 1.25;
   color: var(--text-primary);
 }
 
