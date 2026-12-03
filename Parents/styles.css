@@ -6,7 +6,7 @@ html[data-theme="light"] {
   --bg-surface-alt: #f8fafc;
   --bg-elevated: #e2e8f0;
   --bg-header: #0f172a;
-  --bg-bottom-nav: rgba(255, 255, 255, 0.96);
+  --bg-bottom-nav: rgba(255, 255, 255, 0.97);
 
   --news-grad: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
 
@@ -50,7 +50,7 @@ html[data-theme="dark"] {
   --bg-surface-alt: #182338;
   --bg-elevated: #22304a;
   --bg-header: #080d19;
-  --bg-bottom-nav: rgba(19, 28, 46, 0.96);
+  --bg-bottom-nav: rgba(19, 28, 46, 0.97);
 
   --news-grad: linear-gradient(135deg, #c2410c 0%, #9a3412 100%);
 
@@ -115,6 +115,10 @@ a:hover {
 
 button {
   font-family: inherit;
+}
+
+.hidden {
+  display: none !important;
 }
 
 .container {
@@ -259,16 +263,17 @@ button {
 .nav-badge {
   font-size: 0.72rem;
   font-weight: 800;
-  padding: 1px 7px;
+  padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.22);
+  background: #ef4444;
   color: #ffffff;
+  line-height: 1;
 }
 
 /* ================= MAIN CONTENT AREA ================= */
 .main-content {
   padding-top: 16px;
-  padding-bottom: calc(86px + env(safe-area-inset-bottom, 16px));
+  padding-bottom: calc(90px + env(safe-area-inset-bottom, 16px));
 }
 
 @media (min-width: 820px) {
@@ -298,7 +303,7 @@ button {
   color: #ffffff;
   border-radius: var(--radius-lg);
   padding: 16px 18px;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
   box-shadow: var(--shadow-md);
 }
 
@@ -308,7 +313,14 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.news-banner-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .news-pill {
@@ -327,10 +339,48 @@ button {
   opacity: 0.92;
 }
 
+.banner-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.22);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.banner-link-btn:active {
+  transform: scale(0.97);
+}
+
 .news-banner-body {
   font-size: 0.98rem;
   font-weight: 600;
   line-height: 1.5;
+}
+
+/* Last Updated Metadata Strip */
+.last-updated-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-green);
+  flex-shrink: 0;
 }
 
 /* ================= CARDS & SECTION HEADERS ================= */
@@ -378,7 +428,7 @@ button {
   gap: 12px;
 }
 
-/* Next Up Summary Cards on Home */
+/* Next Up Summary Cards on Home (Always Next Practice + Next Game) */
 .next-up-stack {
   display: grid;
   grid-template-columns: 1fr;
@@ -428,27 +478,41 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 4px;
+  margin-top: auto;
+  padding-top: 4px;
 }
 
 /* Past News Items */
 .past-news-item {
-  padding: 11px 13px;
+  padding: 14px 16px;
   border-radius: var(--radius-md);
-  background: var(--bg-surface-alt);
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+}
+
+.past-news-item.is-latest {
+  border-left: 4px solid var(--accent-orange);
+}
+
+.past-news-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
 }
 
 .past-news-date {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 800;
   color: var(--accent-orange-text);
-  margin-bottom: 3px;
 }
 
 .past-news-text {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
+  font-size: 0.93rem;
+  color: var(--text-primary);
+  line-height: 1.5;
 }
 
 /* Quick Jump Tiles on Home */
@@ -904,14 +968,15 @@ button {
   align-items: center;
   justify-content: center;
   gap: 3px;
-  min-height: 52px;
+  min-height: 54px;
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.69rem;
+  font-size: 0.7rem;
   font-weight: 700;
   cursor: pointer;
   padding: 4px 2px;
+  touch-action: manipulation;
 }
 
 .bottom-tab.active {
@@ -924,15 +989,22 @@ button {
 
 .tab-badge {
   position: absolute;
-  top: 4px;
-  right: calc(50% - 20px);
-  background: var(--accent-orange);
+  top: 3px;
+  right: calc(50% - 21px);
+  min-width: 17px;
+  height: 17px;
+  background: #ef4444;
   color: #ffffff;
   font-size: 0.65rem;
   font-weight: 800;
   line-height: 1;
-  padding: 2px 5px;
+  padding: 0 4px;
   border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
 }
 
 /* ================= MODAL & TOAST ================= */
@@ -1018,7 +1090,9 @@ button {
   font-weight: 700;
   box-shadow: var(--shadow-lg);
   opacity: 0;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.2s ease, opacity 0.2s ease, visibility 0.2s ease;
   white-space: nowrap;
 }
 
@@ -1031,6 +1105,7 @@ button {
 .toast.show {
   transform: translate(-50%, 0);
   opacity: 1;
+  visibility: visible;
 }
 
 .empty-box {
