@@ -92,19 +92,21 @@
          =============================================================== -->
     <section id="view-home" class="app-view active" aria-label="Home and Coach News">
 
-      <!-- Latest News Hero Banner (Reorganized 3-Tier Hierarchy) -->
-      <article class="news-banner" aria-live="polite">
-        <div class="news-banner-header">
-          <span class="news-eyebrow">Latest News From Coach</span>
-          <time class="news-date" id="latestNewsDate">Loading...</time>
-        </div>
-
-        <p class="news-banner-body" id="latestNewsBody">Loading latest team update...</p>
-
-        <div class="news-banner-footer">
-          <button type="button" class="banner-footer-link" data-view="past-news">
+      <!-- Latest Coach News Card (Aligned Header + Integrated Body Dateline) -->
+      <article class="news-banner" aria-labelledby="latestNewsHeading" aria-live="polite">
+        <div class="card-header news-banner-header">
+          <h2 class="card-title" id="latestNewsHeading">Latest Coach News</h2>
+          <button type="button" class="link-btn banner-top-link" data-view="past-news">
             Past News &rarr;
           </button>
+        </div>
+
+        <div class="news-body-box">
+          <p class="news-banner-body">
+            <time class="news-inline-date" id="latestNewsDate">Loading...</time>
+            <span class="news-inline-sep" aria-hidden="true">&bull;</span>
+            <span id="latestNewsBody">Loading latest team update...</span>
+          </p>
         </div>
       </article>
 
