@@ -337,12 +337,12 @@ button {
   color: #ffffff;
 }
 
-.news-banner-header .banner-top-link {
+.banner-top-link {
   color: #ffffff;
   white-space: nowrap;
 }
 
-.news-banner-header .banner-top-link:hover {
+.banner-top-link:hover {
   text-decoration: underline
 
 .news-body-box {
