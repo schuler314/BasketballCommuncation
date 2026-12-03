@@ -25,7 +25,7 @@
   <!-- ================= COMPACT STICKY TOP HEADER ================= -->
   <header class="app-header">
     <div class="container header-row">
-      <div class="brand">
+      <div class="brand" data-view="home" style="cursor: pointer;">
         <div class="brand-logo" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
@@ -62,11 +62,15 @@
     <nav class="desktop-nav" aria-label="Primary sections">
       <div class="container desktop-nav-inner">
         <button type="button" class="nav-item active" data-view="home">Home &amp; News</button>
-        <button type="button" class="nav-item" data-view="schedule">Games &amp; Practices</button>
-        <button type="button" class="nav-item" data-view="activities">
-          5–10 Min Drills <span class="nav-badge" id="desktopActCount">0</span>
+        <button type="button" class="nav-item" data-view="schedule">
+          Games &amp; Practices <span class="nav-badge hidden" id="desktopSchedBadge">0</span>
         </button>
-        <button type="button" class="nav-item" data-view="rules">Rule Basics</button>
+        <button type="button" class="nav-item" data-view="activities">
+          5–10 Min Drills <span class="nav-badge hidden" id="desktopActBadge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="rules">
+          Rule Basics <span class="nav-badge hidden" id="desktopRulesBadge">0</span>
+        </button>
         <button type="button" class="nav-item" data-view="contacts">Contacts</button>
       </div>
     </nav>
@@ -76,35 +80,37 @@
   <main class="container main-content">
 
     <!-- ===============================================================
-         VIEW 1: HOME (LATEST NEWS + NEXT UP + PAST NEWS + QUICK LINKS)
+         VIEW 1: HOME (LATEST NEWS + LAST UPDATED + NEXT UP + QUICK LINKS)
          =============================================================== -->
     <section id="view-home" class="app-view active" aria-label="Home and Coach News">
 
       <!-- Latest News Hero Banner -->
       <article class="news-banner" aria-live="polite">
         <div class="news-banner-top">
-          <span class="news-pill">Latest News From Coach</span>
-          <span class="news-date" id="latestNewsDate">Loading...</span>
+          <div class="news-banner-meta">
+            <span class="news-pill">Latest News From Coach</span>
+            <span class="news-date" id="latestNewsDate">Loading...</span>
+          </div>
+          <button type="button" class="banner-link-btn" data-view="past-news">
+            Past News &rarr;
+          </button>
         </div>
         <p class="news-banner-body" id="latestNewsBody">Loading latest team update...</p>
       </article>
 
-      <!-- Compact "Next Up" Summary (Prevents 9 practice cards from dominating Home) -->
+      <!-- Site & Coach Last Updated Status Strip -->
+      <div class="last-updated-bar" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="lastUpdatedText">Last updated Dec 3, 2026 at 8:48 AM</span>
+      </div>
+
+      <!-- "Next Up on the Court" (Always shows both Next Practice & Next Game) -->
       <section class="card" aria-labelledby="nextUpHeading">
         <div class="card-header">
           <h2 class="card-title" id="nextUpHeading">Next Up on the Court</h2>
           <button type="button" class="link-btn" data-view="schedule">Full Schedule &rarr;</button>
         </div>
         <div id="nextUpContainer" class="next-up-stack"></div>
-      </section>
-
-      <!-- Past Coach News (Directly accessible on Home without scrolling past 9 cards) -->
-      <section class="card" aria-labelledby="pastNewsHeading">
-        <div class="card-header">
-          <h2 class="card-title" id="pastNewsHeading">Past Coach News</h2>
-          <span class="muted-caption" id="pastNewsCount"></span>
-        </div>
-        <div id="pastNewsList" class="stack-list"></div>
       </section>
 
       <!-- Quick Section Jump Cards -->
@@ -125,6 +131,24 @@
           <span class="quick-sub">Call, text, email, or open gym map &rarr;</span>
         </button>
       </section>
+    </section>
+
+    <!-- ===============================================================
+         VIEW 1B: DEDICATED PAST COACH NEWS PAGE
+         =============================================================== -->
+    <section id="view-past-news" class="app-view" aria-label="Past Coach News">
+      <div class="view-header">
+        <div>
+          <button type="button" class="link-btn" data-view="home" style="margin-bottom: 4px;">
+            &larr; Back to Home
+          </button>
+          <h2 class="view-title">Past Coach News</h2>
+          <p class="view-subtitle">Archive of team announcements from Coach.</p>
+        </div>
+        <span class="muted-caption" id="pastNewsCount"></span>
+      </div>
+
+      <div id="pastNewsList" class="stack-list"></div>
     </section>
 
     <!-- ===============================================================
@@ -216,7 +240,7 @@
 
   </main>
 
-  <!-- ================= FIXED MOBILE BOTTOM TAB BAR ================= -->
+  <!-- ================= FIXED MOBILE BOTTOM TAB BAR (5 OPTIMAL TABS) ================= -->
   <nav class="bottom-nav" aria-label="Mobile navigation">
     <button type="button" class="bottom-tab active" data-view="home">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -227,6 +251,7 @@
     </button>
 
     <button type="button" class="bottom-tab" data-view="schedule">
+      <span class="tab-badge hidden" id="mobileSchedBadge">0</span>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
         <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -237,7 +262,7 @@
     </button>
 
     <button type="button" class="bottom-tab" data-view="activities">
-      <span class="tab-badge" id="mobileActCount">0</span>
+      <span class="tab-badge hidden" id="mobileActBadge">0</span>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="10"></circle>
         <polygon points="10 8 16 12 10 16 10 8"></polygon>
@@ -246,6 +271,7 @@
     </button>
 
     <button type="button" class="bottom-tab" data-view="rules">
+      <span class="tab-badge hidden" id="mobileRulesBadge">0</span>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
         <polyline points="14 2 14 8 20 8"></polyline>
