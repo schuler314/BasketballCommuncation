@@ -1,8 +1,12 @@
 // =========================================================================
-// 1. SUPABASE CONNECTION ("BasketballComm" schema)
+// 1. SUPABASE CONNECTION & SITE BUILD TIMESTAMP
 // =========================================================================
 const SUPABASE_URL = 'https://apgfskdxexlyyavmhdlg.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_rvwuan8wg1tyegGFSt2jMA_E1CJaM5L';
+
+// Updated whenever HTML/CSS/JS is deployed; automatically superseded by newer Coach Admin pushes
+const SITE_BUILD_UPDATED_AT = '2026-12-03T08:48:00-05:00';
+const SEEN_STORAGE_KEY = 'bb_parent_seen_signatures_v2';
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   db: { schema: 'BasketballComm' }
@@ -26,7 +30,8 @@ const state = {
     league_phone: '(864) 473-9953',
     league_email: 'trippmelton55@gmail.com',
     ball_size: '28.5"',
-    hoop_height: "10'"
+    hoop_height: "10'",
+    updated_at: null
   },
   news: [],
   events: [],
@@ -66,6 +71,15 @@ function formatDisplayDate(isoStr) {
   return `${MONTHS_SHORT[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()}`;
 }
 
+function formatDateTimeStamp(dt) {
+  if (!dt || Number.isNaN(dt.getTime())) return '';
+  let hours = dt.getHours();
+  const mins = String(dt.getMinutes()).padStart(2, '0');
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12 || 12;
+  return `${MONTHS_SHORT[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()} at ${hours}:${mins} ${ampm}`;
+}
+
 function formatEventDate(dateStr) {
   const [y, m, d] = dateStr.split('-').map(Number);
   const dt = new Date(y, m - 1, d);
@@ -97,7 +111,113 @@ function digitsOnly(phone) {
 }
 
 // =========================================================================
-// 3. DAY / NIGHT THEME TOGGLE (EXPLICIT OVERRIDE FOR MOBILE BROWSERS)
+// 3. NOTIFICATION BADGES (SCHEDULE, DRILLS, RULES)
+// =========================================================================
+function buildSectionSignatures(section) {
+  if (section === 'schedule') {
+    return state.events.map(ev =>
+      `${ev.id}|${ev.event_type}|${ev.event_date}|${ev.start_time}|${ev.end_time}|${ev.court_or_venue}|${ev.opponent || ''}|${ev.address || ''}`
+    );
+  }
+  if (section === 'activities') {
+    return state.activities.map(act =>
+      `${act.id}|${act.published_at || ''}|${act.title}|${act.category}|${act.summary}|${act.youtube_url || ''}`
+    );
+  }
+  if (section === 'rules') {
+    return state.rules.map(r =>
+      `${r.id}|${r.sort_order}|${r.title}|${r.badge_text || ''}|${r.summary}|${JSON.stringify(r.bullets || [])}`
+    );
+  }
+  return [];
+}
+
+function getSeenStore() {
+  try {
+    const raw = localStorage.getItem(SEEN_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function saveSeenStore(store) {
+  try {
+    localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify(store));
+  } catch (_) {
+    // Ignore storage quota errors
+  }
+}
+
+function initializeSeenStoreIfNeeded() {
+  let store = getSeenStore();
+  if (store) return store;
+
+  // On a parent's very first visit, treat items older than 72 hours as already read,
+  // while keeping items added/published in the last 72 hours highlighted as unread.
+  const cutoffMs = Date.now() - 72 * 60 * 60 * 1000;
+
+  const isRecentItem = (item) => {
+    const ts = item.published_at || item.updated_at || item.created_at;
+    if (!ts) return false;
+    const ms = new Date(ts).getTime();
+    return !Number.isNaN(ms) && ms >= cutoffMs;
+  };
+
+  store = {
+    schedule: state.events
+      .filter(ev => !isRecentItem(ev))
+      .map(ev => `${ev.id}|${ev.event_type}|${ev.event_date}|${ev.start_time}|${ev.end_time}|${ev.court_or_venue}|${ev.opponent || ''}|${ev.address || ''}`),
+    activities: state.activities
+      .filter(act => !isRecentItem(act))
+      .map(act => `${act.id}|${act.published_at || ''}|${act.title}|${act.category}|${act.summary}|${act.youtube_url || ''}`),
+    rules: state.rules
+      .filter(r => !isRecentItem(r))
+      .map(r => `${r.id}|${r.sort_order}|${r.title}|${r.badge_text || ''}|${r.summary}|${JSON.stringify(r.bullets || [])}`)
+  };
+
+  saveSeenStore(store);
+  return store;
+}
+
+function markSectionSeen(section) {
+  if (!['schedule', 'activities', 'rules'].includes(section)) return;
+  const store = getSeenStore() || { schedule: [], activities: [], rules: [] };
+  store[section] = buildSectionSignatures(section);
+  saveSeenStore(store);
+  refreshNotificationBadges();
+}
+
+function refreshNotificationBadges() {
+  const store = initializeSeenStoreIfNeeded();
+
+  const countUnread = (section) => {
+    const currentSigs = buildSectionSignatures(section);
+    const seenSet = new Set(store[section] || []);
+    return currentSigs.filter(sig => !seenSet.has(sig)).length;
+  };
+
+  const applyBadge = (ids, count) => {
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (count > 0) {
+        el.textContent = count > 9 ? '9+' : String(count);
+        el.classList.remove('hidden');
+      } else {
+        el.textContent = '0';
+        el.classList.add('hidden');
+      }
+    });
+  };
+
+  applyBadge(['mobileSchedBadge', 'desktopSchedBadge'], countUnread('schedule'));
+  applyBadge(['mobileActBadge', 'desktopActBadge'], countUnread('activities'));
+  applyBadge(['mobileRulesBadge', 'desktopRulesBadge'], countUnread('rules'));
+}
+
+// =========================================================================
+// 4. DAY / NIGHT THEME TOGGLE (EXPLICIT OVERRIDE FOR MOBILE BROWSERS)
 // =========================================================================
 function syncThemeUI(theme) {
   const icon = document.getElementById('themeIcon');
@@ -116,7 +236,7 @@ function toggleTheme() {
 }
 
 // =========================================================================
-// 4. VIEW NAVIGATION (BOTTOM TABS + DESKTOP TABS + QUICK TILES)
+// 5. VIEW NAVIGATION (BOTTOM TABS + DESKTOP TABS + QUICK TILES)
 // =========================================================================
 function switchView(viewName) {
   if (!viewName) return;
@@ -127,15 +247,22 @@ function switchView(viewName) {
     sec.classList.toggle('active', sec.id === `view-${viewName}`);
   });
 
+  // Highlight active tab (highlight Home when viewing Past News sub-page)
+  const navTarget = viewName === 'past-news' ? 'home' : viewName;
   document.querySelectorAll('.bottom-tab, .nav-item').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.view === viewName);
+    btn.classList.toggle('active', btn.dataset.view === navTarget);
   });
+
+  // Clear notification bubble once parent visits Schedule, Drills, or Rules
+  if (['schedule', 'activities', 'rules'].includes(viewName)) {
+    markSectionSeen(viewName);
+  }
 
   window.scrollTo({ top: 0, behavior: alreadyActive ? 'smooth' : 'auto' });
 }
 
 // =========================================================================
-// 5. LOAD LIVE DATA FROM SUPABASE (WITH LOCAL JSON FALLBACK)
+// 6. LOAD LIVE DATA FROM SUPABASE (WITH LOCAL JSON FALLBACK)
 // =========================================================================
 async function loadData() {
   try {
@@ -178,32 +305,50 @@ async function loadData() {
   }
 
   renderAll();
+  refreshNotificationBadges();
 }
 
 // =========================================================================
-// 6. RENDER FUNCTIONS
+// 7. RENDER FUNCTIONS
 // =========================================================================
 function renderAll() {
-  renderHeaderAndCounts();
+  renderHeaderAndLastUpdated();
   renderHome();
+  renderPastNewsPage();
   renderSchedule();
   renderActivities();
   renderRules();
   renderContacts();
 }
 
-function renderHeaderAndCounts() {
+function renderHeaderAndLastUpdated() {
   document.getElementById('teamTitle').textContent = state.team.team_name;
   document.getElementById('teamDivision').textContent = `${state.team.division_label} Division`;
-  document.getElementById('desktopActCount').textContent = state.activities.length;
-  document.getElementById('mobileActCount').textContent = state.activities.length;
   document.getElementById('ruleBallSize').textContent = state.team.ball_size || '28.5"';
   document.getElementById('ruleHoopHeight').textContent = state.team.hoop_height || "10'";
+
+  // Pick the newest timestamp across HTML deployment and Coach Admin Supabase updates
+  const candidates = [
+    SITE_BUILD_UPDATED_AT,
+    state.team.updated_at,
+    state.news[0]?.created_at,
+    ...state.events.map(e => e.updated_at || e.created_at),
+    ...state.activities.map(a => a.published_at || a.created_at),
+    ...state.rules.map(r => r.updated_at || r.created_at)
+  ]
+    .filter(Boolean)
+    .map(ts => new Date(ts))
+    .filter(dt => !Number.isNaN(dt.getTime()));
+
+  if (candidates.length > 0) {
+    const newest = new Date(Math.max(...candidates.map(d => d.getTime())));
+    document.getElementById('lastUpdatedText').textContent =
+      `Last updated ${formatDateTimeStamp(newest)}`;
+  }
 }
 
-// --- VIEW 1: HOME (LATEST NEWS + NEXT UP + PAST COACH NEWS) ---
+// --- VIEW 1: HOME (LATEST NEWS + NEXT PRACTICE & NEXT GAME) ---
 function renderHome() {
-  // Latest News Hero
   const latest = state.news[0];
   if (latest) {
     document.getElementById('latestNewsDate').textContent = formatDisplayDate(latest.created_at);
@@ -214,25 +359,15 @@ function renderHome() {
       'Welcome to the team page! Check the Schedule tab for upcoming games and practices.';
   }
 
-  // Next Up (Only the next 1 Game + next 1 Practice so Past News stays visible above the fold)
+  // Always show both Next Practice and Next Game in "Next Up on the Court"
   const now = new Date();
   const upcoming = state.events.filter(ev => getEventEndDateObj(ev) >= now);
-  const nextGame = upcoming.find(ev => ev.event_type === 'game');
   const nextPractice = upcoming.find(ev => ev.event_type === 'practice');
-  const nextItems = [nextGame, nextPractice]
-    .filter(Boolean)
-    .sort((a, b) => (a.event_date + a.start_time).localeCompare(b.event_date + b.start_time));
+  const nextGame = upcoming.find(ev => ev.event_type === 'game');
 
-  const nextContainer = document.getElementById('nextUpContainer');
-  if (nextItems.length === 0) {
-    nextContainer.innerHTML = `<div class="empty-box">No upcoming games or practices on the calendar right now.</div>`;
-  } else {
-    nextContainer.innerHTML = nextItems.map(ev => {
-      const isGame = ev.event_type === 'game';
-      const title = isGame
-        ? `Game${ev.opponent ? ' vs. ' + escapeHtml(ev.opponent) : ''} (${escapeHtml(ev.court_or_venue)})`
-        : `Practice • ${escapeHtml(ev.court_or_venue)}`;
-
+  const renderSlot = (ev, type) => {
+    const isGame = type === 'game';
+    if (!ev) {
       return `
         <div class="next-up-item ${isGame ? '' : 'is-practice'}">
           <div class="next-up-top">
@@ -240,39 +375,70 @@ function renderHome() {
               ${isGame ? 'Next Game' : 'Next Practice'}
             </span>
           </div>
-          <div class="next-up-title">${title}</div>
-          <div class="next-up-meta">
-            ${escapeHtml(formatEventDate(ev.event_date))} • ${escapeHtml(formatTime12(ev.start_time))} – ${escapeHtml(formatTime12(ev.end_time))}
+          <div class="next-up-title">
+            ${isGame ? 'Game Schedule Coming Soon' : 'No Upcoming Practice Listed'}
           </div>
-          <div class="next-up-actions">
-            <a href="${buildMapsUrl(ev.address)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-              Directions &nearr;
-            </a>
-            <button type="button" class="btn btn-outline btn-sm" data-ics-id="${escapeHtml(ev.id)}">
-              + Calendar
-            </button>
+          <div class="next-up-meta">
+            ${isGame
+              ? 'League game dates will appear here as soon as they are posted.'
+              : 'Check Full Schedule for all season dates.'}
           </div>
         </div>
       `;
-    }).join('');
-  }
+    }
 
-  // Past Coach News Stack
-  const pastNews = state.news.slice(1);
-  document.getElementById('pastNewsCount').textContent =
-    pastNews.length > 0 ? `${pastNews.length} previous` : '';
+    const title = isGame
+      ? `Game${ev.opponent ? ' vs. ' + escapeHtml(ev.opponent) : ''} (${escapeHtml(ev.court_or_venue)})`
+      : `Practice • ${escapeHtml(ev.court_or_venue)}`;
 
+    return `
+      <div class="next-up-item ${isGame ? '' : 'is-practice'}">
+        <div class="next-up-top">
+          <span class="badge ${isGame ? 'badge-game' : 'badge-practice'}">
+            ${isGame ? 'Next Game' : 'Next Practice'}
+          </span>
+        </div>
+        <div class="next-up-title">${title}</div>
+        <div class="next-up-meta">
+          ${escapeHtml(formatEventDate(ev.event_date))} • ${escapeHtml(formatTime12(ev.start_time))} – ${escapeHtml(formatTime12(ev.end_time))}
+        </div>
+        <div class="next-up-actions">
+          <a href="${buildMapsUrl(ev.address)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            Directions &nearr;
+          </a>
+          <button type="button" class="btn btn-outline btn-sm" data-ics-id="${escapeHtml(ev.id)}">
+            + Calendar
+          </button>
+        </div>
+      </div>
+    `;
+  };
+
+  document.getElementById('nextUpContainer').innerHTML =
+    renderSlot(nextPractice, 'practice') + renderSlot(nextGame, 'game');
+}
+
+// --- VIEW 1B: DEDICATED PAST COACH NEWS PAGE ---
+function renderPastNewsPage() {
+  const pastCountEl = document.getElementById('pastNewsCount');
   const pastContainer = document.getElementById('pastNewsList');
-  if (pastNews.length === 0) {
-    pastContainer.innerHTML = `<div class="empty-box">No earlier announcements yet.</div>`;
-  } else {
-    pastContainer.innerHTML = pastNews.map(item => `
-      <article class="past-news-item">
-        <div class="past-news-date">${escapeHtml(formatDisplayDate(item.created_at))}</div>
-        <div class="past-news-text">${escapeHtml(item.body)}</div>
-      </article>
-    `).join('');
+
+  pastCountEl.textContent = state.news.length > 0 ? `${state.news.length} total` : '';
+
+  if (state.news.length === 0) {
+    pastContainer.innerHTML = `<div class="empty-box">No coach announcements posted yet.</div>`;
+    return;
   }
+
+  pastContainer.innerHTML = state.news.map((item, idx) => `
+    <article class="past-news-item ${idx === 0 ? 'is-latest' : ''}">
+      <div class="past-news-top">
+        <span class="past-news-date">${escapeHtml(formatDisplayDate(item.created_at))}</span>
+        ${idx === 0 ? `<span class="badge badge-game">Latest</span>` : ''}
+      </div>
+      <div class="past-news-text">${escapeHtml(item.body)}</div>
+    </article>
+  `).join('');
 }
 
 // --- VIEW 2: SCHEDULE ---
@@ -472,7 +638,7 @@ function renderContacts() {
 }
 
 // =========================================================================
-// 7. CALENDAR (.ICS) EXPORT
+// 8. CALENDAR (.ICS) EXPORT
 // =========================================================================
 function toIcsTimestamp(dateStr, timeStr) {
   const cleanDate = dateStr.replace(/-/g, '');
@@ -527,7 +693,7 @@ function downloadIcs(eventsArray, filename) {
 }
 
 // =========================================================================
-// 8. SHARE MODAL & EVENT LISTENERS
+// 9. SHARE MODAL & EVENT LISTENERS
 // =========================================================================
 function openShareModal() {
   const shareUrl = window.location.href.split('#')[0];
@@ -568,14 +734,12 @@ document.getElementById('exportAllIcsBtn').addEventListener('click', () => {
 });
 
 document.addEventListener('click', (e) => {
-  // Navigation tabs & quick tiles
   const viewTrigger = e.target.closest('[data-view]');
   if (viewTrigger) {
     switchView(viewTrigger.dataset.view);
     return;
   }
 
-  // Schedule type filter
   const typeBtn = e.target.closest('[data-sched-type]');
   if (typeBtn) {
     state.schedType = typeBtn.dataset.schedType;
@@ -585,7 +749,6 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // Schedule timeframe filter
   const timeBtn = e.target.closest('[data-sched-time]');
   if (timeBtn) {
     state.schedTime = timeBtn.dataset.schedTime;
@@ -595,7 +758,6 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // Activity category chip
   const catBtn = e.target.closest('[data-act-cat]');
   if (catBtn) {
     state.actCategory = catBtn.dataset.actCat;
@@ -603,11 +765,17 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // Single event .ics download
   const icsBtn = e.target.closest('[data-ics-id]');
   if (icsBtn) {
     const ev = state.events.find(item => String(item.id) === String(icsBtn.dataset.icsId));
     if (ev) downloadIcs([ev], `${ev.event_type}-${ev.event_date}.ics`);
+  }
+});
+
+// Re-check for Coach Admin pushes when parent returns to the browser tab
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    loadData();
   }
 });
 
