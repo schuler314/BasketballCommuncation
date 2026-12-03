@@ -343,7 +343,7 @@ function renderHeaderAndLastUpdated() {
   if (candidates.length > 0) {
     const newest = new Date(Math.max(...candidates.map(d => d.getTime())));
     document.getElementById('lastUpdatedText').textContent =
-      `Last updated ${formatDateTimeStamp(newest)}`;
+      `Site last updated ${formatDateTimeStamp(newest)}`;
   }
 }
 
