@@ -1,0 +1,606 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "label": "Level 1 • Foundation",
+      "practice_window": "Practices 1–2",
+      "description": "Stationary mechanics, body balance, and core terminology with zero defender pressure."
+    },
+    {
+      "level": 2,
+      "label": "Level 2 • Movement & Control",
+      "practice_window": "Practices 3–4",
+      "description": "Adding footwork, weak-hand reps, and ball control on the move."
+    },
+    {
+      "level": 3,
+      "label": "Level 3 • Guided Pressure",
+      "practice_window": "Practices 5–6",
+      "description": "Semi-active defenders, live visual reads, and game-speed decision making."
+    },
+    {
+      "level": 4,
+      "label": "Level 4 • Game Situations",
+      "practice_window": "Practices 7–8+",
+      "description": "Competitive small-sided execution and live 3v3 / 4v4 / 5v5 game scenarios."
+    }
+  ],
+  "categories": [
+    {
+      "id": "ball-handling",
+      "name": "1. Ball Handling & Dribbling",
+      "short_name": "Ball Handling",
+      "description": "Fingertip control, eyes-up vision, weak-hand confidence, and protecting the ball under pressure.",
+      "drills": [
+        {
+          "id": "bh-1",
+          "level": 1,
+          "level_label": "Level 1 • Foundation",
+          "practice_window": "Practices 1–2",
+          "title": "Athletic Stance & Eyes-Up Pound Dribble",
+          "duration_min": 7,
+          "equipment": "1 ball per player",
+          "setup": "Players spread out on baseline or sideline facing Coach in a wide athletic stance.",
+          "steps": [
+            "15 waist-high pound dribbles right hand, then 15 left hand using finger pads (no palms).",
+            "Coach holds up 1–5 fingers; players call the number aloud while keeping eyes up.",
+            "30 seconds of low pocket dribbles knee-high, finishing with a two-hand chin freeze."
+          ],
+          "coaching_cue": "Push the ball into the floor with your finger pads and keep your chin up so you can see the whole court."
+        },
+        {
+          "id": "bh-2",
+          "level": 2,
+          "level_label": "Level 2 • Movement & Control",
+          "practice_window": "Practices 3–4",
+          "title": "Red Light, Green Light Control Dribble",
+          "duration_min": 8,
+          "equipment": "1 ball per player, 4 cones",
+          "setup": "Players line up along the baseline facing the opposite baseline.",
+          "steps": [
+            "Green Light: dribble forward at 75% speed with eyes up.",
+            "Yellow Light: drop hips into a low protective dribble while creeping forward.",
+            "Red Light: execute a clean two-foot jump stop and chin the ball without traveling."
+          ],
+          "coaching_cue": "Change your speed without losing control—stop on two feet like landing on a trampoline."
+        },
+        {
+          "id": "bh-3",
+          "level": 3,
+          "level_label": "Level 3 • Guided Pressure",
+          "practice_window": "Practices 5–6",
+          "title": "Cone Zig-Zag & Retreat Dribble",
+          "duration_min": 9,
+          "equipment": "6 cones, 1 ball per player",
+          "setup": "Set 6 cones in a zig-zag pattern from baseline to half court.",
+          "steps": [
+            "Attack each cone at an angle, plant the outside foot, and push-crossover to the next cone.",
+            "At the middle cone, take 2 backward retreat dribbles while keeping the off-arm shield up.",
+            "Accelerate across half court and finish with a jump stop."
+          ],
+          "coaching_cue": "Keep your body between the cone (defender) and the ball—never turn your back blindly."
+        },
+        {
+          "id": "bh-4",
+          "level": 4,
+          "level_label": "Level 4 • Game Situations",
+          "practice_window": "Practices 7–8+",
+          "title": "Dribble Knockout in the Paint",
+          "duration_min": 8,
+          "equipment": "1 ball per player",
+          "setup": "All players dribble inside the key/lane area at the same time.",
+          "steps": [
+            "Each player maintains their own dribble while using their off-hand to tap other balls out of bounds.",
+            "If a player loses their ball, double-dribbles, or steps on the line, they do 5 quick ball wraps and re-enter.",
+            "Shrink boundaries to the free-throw circle for the final 60 seconds."
+          ],
+          "coaching_cue": "Stay low, keep your head on a swivel, and protect the ball on your back hip."
+        }
+      ]
+    },
+    {
+      "id": "passing",
+      "name": "2. Passing & Catching",
+      "short_name": "Passing & Catching",
+      "description": "Two-hand target catching, stepping into chest/bounce passes, and passing away from defenders.",
+      "drills": [
+        {
+          "id": "pa-1",
+          "level": 1,
+          "level_label": "Level 1 • Foundation",
+          "practice_window": "Practices 1–2",
+          "title": "Partner Step-and-Pass (Chest & Bounce)",
+          "duration_min": 7,
+          "equipment": "1 ball per pair",
+          "setup": "Partners stand 8–10 feet apart facing each other.",
+          "steps": [
+            "Receiver shows a ten-finger 'W' target at chest height.",
+            "Passer steps forward with one foot, snaps thumbs down, and delivers 10 crisp chest passes.",
+            "Repeat with 10 bounce passes aimed two-thirds of the way to the receiver's waist."
+          ],
+          "coaching_cue": "Step toward your target, thumbs down on the release, and catch with two hands."
+        },
+        {
+          "id": "pa-2",
+          "level": 2,
+          "level_label": "Level 2 • Movement & Control",
+          "practice_window": "Practices 3–4",
+          "title": "Pivot-Pass Star Drill",
+          "duration_min": 8,
+          "equipment": "2 balls for 5–6 players",
+          "setup": "Players form a 5-point star spaced 10–12 feet apart.",
+          "steps": [
+            "Player catches with a jump stop, pivots toward a teammate two spots away, and calls their name.",
+            "Deliver a sharp chest or bounce pass and follow the pass or hold spacing.",
+            "Add a second ball once 10 consecutive passes are completed without a drop."
+          ],
+          "coaching_cue": "Call your teammate's name before you pass—no silent passes!"
+        },
+        {
+          "id": "pa-3",
+          "level": 3,
+          "level_label": "Level 3 • Guided Pressure",
+          "practice_window": "Practices 5–6",
+          "title": "Monkey-in-the-Middle Fake & Pass",
+          "duration_min": 9,
+          "equipment": "1 ball per group of 3",
+          "setup": "Two passers stand 12 feet apart with one active defender in the middle (no dribbling).",
+          "steps": [
+            "Passer uses a pass fake high and delivers a bounce pass low—or fakes low and passes overhead.",
+            "Defender mirrors the ball with active hands without reaching in to foul.",
+            "Rotate the middle defender every 45 seconds or after a deflection."
+          ],
+          "coaching_cue": "Use a pass fake to move the defender's hands, then pass around them—never through them."
+        },
+        {
+          "id": "pa-4",
+          "level": 4,
+          "level_label": "Level 4 • Game Situations",
+          "practice_window": "Practices 7–8+",
+          "title": "4-Pass Half-Court Keep-Away",
+          "duration_min": 10,
+          "equipment": "1 ball, pinnies",
+          "setup": "4v4 inside the half-court three-point arc.",
+          "steps": [
+            "Offense gets only 2 dribbles per catch and scores 1 point for every 4 consecutive passes.",
+            "Cutter must V-cut open and show a hand target before receiving.",
+            "Defense plays tight half-court denial and switches possession on any steal or out-of-bounds."
+          ],
+          "coaching_cue": "Pass and cut! Don't stand still watching the ball after you pass it."
+        }
+      ]
+    },
+    {
+      "id": "shooting",
+      "name": "3. Shooting Mechanics & Form",
+      "short_name": "Shooting",
+      "description": "BEEF alignment, one-hand release, leg power, high arc, and holding the follow-through.",
+      "drills": [
+        {
+          "id": "sh-1",
+          "level": 1,
+          "level_label": "Level 1 • Foundation",
+          "practice_window": "Practices 1–2",
+          "title": "Close-Range BEEF Form Shooting",
+          "duration_min": 8,
+          "equipment": "1 ball per 2–3 players, hoop",
+          "setup": "Players line up 3–4 feet directly in front of the rim.",
+          "steps": [
+            "Review BEEF: Balance (feet shoulder-width), Eyes on front of rim, Elbow under ball, Follow-through.",
+            "Shoot one-handed (guide hand lightly on the side) aiming for a soft rainbow arc.",
+            "Hold the 'wave goodbye' follow-through until the ball hits the floor."
+          ],
+          "coaching_cue": "Shoot up, not out—freeze your hand in the cookie jar until the ball drops!"
+        },
+        {
+          "id": "sh-2",
+          "level": 2,
+          "level_label": "Level 2 • Movement & Control",
+          "practice_window": "Practices 3–4",
+          "title": "Jump-Stop & Bank Shot from the Wings",
+          "duration_min": 9,
+          "equipment": "2–3 balls per hoop",
+          "setup": "Two lines at the 45-degree wings 10 feet from the basket.",
+          "steps": [
+            "Take 1–2 dribbles toward the paint, land on a two-foot jump stop, and square shoulders to the backboard.",
+            "Aim for the top corner of the backboard square using the glass.",
+            "Rebound your own shot with two hands and pass to the next player in line."
+          ],
+          "coaching_cue": "Use the glass from the angles—hit the top corner of the square softly."
+        },
+        {
+          "id": "sh-3",
+          "level": 3,
+          "level_label": "Level 3 • Guided Pressure",
+          "practice_window": "Practices 5–6",
+          "title": "Pass-Cut-Catch & Shoot",
+          "duration_min": 9,
+          "equipment": "2 balls per hoop",
+          "setup": "Passer at top of the key; shooter starts on the wing.",
+          "steps": [
+            "Shooter takes 2 steps toward the block, plants, and pops back to the wing with hands ready.",
+            "Catch in rhythm ('1-2' step or hop), eyes immediately on the rim, and shoot without dribbling.",
+            "Rebounder outlets to the passer and players rotate spots."
+          ],
+          "coaching_cue": "Have your knees bent and hands ready BEFORE the ball arrives."
+        },
+        {
+          "id": "sh-4",
+          "level": 4,
+          "level_label": "Level 4 • Game Situations",
+          "practice_window": "Practices 7–8+",
+          "title": "3-Spot Team Beat-the-Clock",
+          "duration_min": 10,
+          "equipment": "2 balls per hoop, cones at 3 spots",
+          "setup": "Place cones at Right Block, Center Paint (6 ft), and Left Block.",
+          "steps": [
+            "Team works together to make 3 shots from each cone before advancing to the next spot.",
+            "Every shooter must rebound their own shot and pass to the next teammate.",
+            "Run a second round trying to beat the first round's time while keeping clean BEEF form."
+          ],
+          "coaching_cue": "Balance first, rush second—good form wins the clock!"
+        }
+      ]
+    },
+    {
+      "id": "layups",
+      "name": "4. Layups & Finishing at the Rim",
+      "short_name": "Layups",
+      "description": "Right-left / left-right footwork, high knee drive, and soft backboard touch.",
+      "drills": [
+        {
+          "id": "la-1",
+          "level": 1,
+          "level_label": "Level 1 • Foundation",
+          "practice_window": "Practices 1–2",
+          "title": "No-Dribble 2-Step Layup Footwork",
+          "duration_min": 7,
+          "equipment": "2 balls per hoop",
+          "setup": "Line up one big step away from the right block holding the ball in triple threat.",
+          "steps": [
+            "Step Right foot, plant Left foot, and jump straight up lifting the right knee and right hand.",
+            "Place the ball softly on the top corner of the backboard square.",
+            "Complete 5 makes on the right side, then switch to Left-Right footwork on the left side."
+          ],
+          "coaching_cue": "Jump HIGH like you're trying to touch the net—lay it softly on the square."
+        },
+        {
+          "id": "la-2",
+          "level": 2,
+          "level_label": "Level 2 • Movement & Control",
+          "practice_window": "Practices 3–4",
+          "title": "2-Dribble Wing Layup Lines",
+          "duration_min": 8,
+          "equipment": "2–3 balls per hoop, 2 cones",
+          "setup": "Place cones at the right and left wings 14 feet from the hoop.",
+          "steps": [
+            "Start with a jab step, take 2 strong dribbles down the lane line, and gather on the Right-Left step.",
+            "Keep the ball protected near the chin on the gather so defenders can't strip it.",
+            "Switch lines after 3 minutes so every player finishes with both right and left hands."
+          ],
+          "coaching_cue": "Eyes on the backboard square—not the rim—on every layup."
+        },
+        {
+          "id": "la-3",
+          "level": 3,
+          "level_label": "Level 3 • Guided Pressure",
+          "practice_window": "Practices 5–6",
+          "title": "Coach Pad / Chaser Layup Finish",
+          "duration_min": 9,
+          "equipment": "2 balls per hoop, blocking pad (or pool noodle)",
+          "setup": "Wing line attacks the basket while Coach stands near the block with a pad.",
+          "steps": [
+            "Player drives hard to the rim and absorbs light bump contact on the shoulder.",
+            "Keep eyes locked on the square and finish through contact without fading away.",
+            "If the lane is cut off, use a two-foot jump stop and power up."
+          ],
+          "coaching_cue": "Go strong to the hoop—shoulder through contact and finish high!"
+        },
+        {
+          "id": "la-4",
+          "level": 4,
+          "level_label": "Level 4 • Game Situations",
+          "practice_window": "Practices 7–8+",
+          "title": "Give-and-Go Backdoor Layups",
+          "duration_min": 10,
+          "equipment": "2 balls per hoop",
+          "setup": "Guard at top of key; wing player on the 45-degree angle.",
+          "steps": [
+            "Wing passes to the guard, takes 1 jab step toward the ball, and cuts hard backdoor to the rim.",
+            "Guard delivers a timely bounce pass ahead of the cutter for a 1-step layup.",
+            "Add a semi-active defender overplaying the wing pass to trigger the backdoor read."
+          ],
+          "coaching_cue": "Pass, fake toward the ball, and sprint hard to the basket with your target hand up."
+        }
+      ]
+    },
+    {
+      "id": "footwork",
+      "name": "5. Footwork, Pivoting & Triple Threat",
+      "short_name": "Footwork & Pivots",
+      "description": "Two-foot jump stops, establishing a pivot foot without traveling, and triple-threat readiness.",
+      "drills": [
+        {
+          "id": "fw-1",
+          "level": 1,
+          "level_label": "Level 1 • Foundation",
+          "practice_window": "Practices 1–2",
+          "title": "Toss-Catch Jump Stop & Pivot Freeze",
+          "duration_min": 6,
+          "equipment": "1 ball per player",
+          "setup": "Players spread along the baseline with 5 feet of space.",
+          "steps": [
+            "Toss the ball 3 feet ahead, catch with two hands, and land on a simultaneous two-foot jump stop.",
+            "Drop into triple-threat stance (knees bent, ball tucked near hip, eyes up).",
+            "On Coach's whistle, execute a 180-degree forward pivot, then reverse pivot without dragging the pivot foot."
+          ],
+          "coaching_cue": "Glue your pivot foot to the floor like a nail—spin on the ball of your foot!"
+        },
+        {
+          "id": "fw-2",
+          "level": 2,
+          "level_label": "Level 2 • Movement & Control",
+          "practice_window": "Practices 3–4",
+          "title": "V-Cut & L-Cut Catch-to-Triple-Threat",
+          "duration_min": 8,
+          "equipment": "2 balls, 2 cones",
+          "setup": "Passer at top of key; receiver starts on the wing.",
+          "steps": [
+            "Receiver walks defender 2 steps into the paint, plants inside foot, and explodes out to the wing.",
+            "Catch on a jump stop and immediately square to the rim in triple threat.",
+            "Use a quick jab step or shot fake before passing back."
+          ],
+          "coaching_cue": "Walk them in, explode out—give your passer a clean target away from the defender."
+        },
+        {
+          "id": "fw-3",
+          "level": 3,
+          "level_label": "Level 3 • Guided Pressure",
+          "practice_window": "Practices 5–6",
+          "title": "5-Second Ball Protection & Sweep",
+          "duration_min": 8,
+          "equipment": "1 ball per pair",
+          "setup": "Offense holds ball in triple threat; defender applies close 5-second pressure.",
+          "steps": [
+            "Offense pivots low, ripping the ball either high overhead or low below the knees ('rip-through').",
+            "Use elbows wide and back/hip shield to prevent any tie-up or steal for 5 seconds.",
+            "At the end of 5 seconds, sweep low and take 1 strong attack dribble past the defender."
+          ],
+          "coaching_cue": "Never hold the ball still at your chest—rip it high or low so defenders can't tie it up!"
+        },
+        {
+          "id": "fw-4",
+          "level": 4,
+          "level_label": "Level 4 • Game Situations",
+          "practice_window": "Practices 7–8+",
+          "title": "No-Dribble 3v3 Pivot & Cut Challenge",
+          "duration_min": 10,
+          "equipment": "1 ball, pinnies",
+          "setup": "3v3 inside the half-court arc with zero dribbles allowed.",
+          "steps": [
+            "Ball handler must use jump stops, pivots, and pass fakes to create passing angles.",
+            "Off-ball teammates must V-cut or back-cut to get open.",
+            "Any traveling violation turns the ball over immediately."
+          ],
+          "coaching_cue": "When you can't dribble, your pivot foot and your teammates' cuts do all the work."
+        }
+      ]
+    },
+    {
+      "id": "defense",
+      "name": "6. On-Ball & Help Defense",
+      "short_name": "Defense",
+      "description": "Half-court pickup point, low defensive stance, lateral slides without crossing feet, and hands up.",
+      "drills": [
+        {
+          "id": "de-1",
+          "level": 1,
+          "level_label": "Level 1 • Foundation",
+          "practice_window": "Practices 1–2",
+          "title": "Defensive Stance & Mirror Slide",
+          "duration_min": 6,
+          "equipment": "No ball needed",
+          "setup": "Players spread out on court facing Coach in wide athletic stances.",
+          "steps": [
+            "Sit hips low ('invisible chair'), chest up, hands out wide and active.",
+            "Slide laterally left and right on Coach's point without letting heels touch or feet cross.",
+            "On 'Shot!' shout, contest straight up with one hand high and yell 'Shot!' without jumping forward."
+          ],
+          "coaching_cue": "Step and slide—never cross your feet, and contest with straight vertical hands!"
+        },
+        {
+          "id": "de-2",
+          "level": 2,
+          "level_label": "Level 2 • Movement & Control",
+          "practice_window": "Practices 3–4",
+          "title": "Closeout & Ball-You-Basket Positioning",
+          "duration_min": 8,
+          "equipment": "1 ball, 2 cones",
+          "setup": "Defender starts under the basket; offensive player stands at the wing.",
+          "steps": [
+            "Passer throws to the wing; defender sprints two-thirds of the way and chops feet for the final 3 steps.",
+            "Arrive balanced with high hands so the shooter can't blow past on a drive.",
+            "Reset to midline help position when the ball is passed back to the top."
+          ],
+          "coaching_cue": "Sprint hard, chop your feet, and stay between your player and the basket!"
+        },
+        {
+          "id": "de-3",
+          "level": 3,
+          "level_label": "Level 3 • Guided Pressure",
+          "practice_window": "Practices 5–6",
+          "title": "1v1 Alley Containment (No Reaching)",
+          "duration_min": 9,
+          "equipment": "1 ball, 4 cones",
+          "setup": "Create a 12-foot-wide lane from half court to the free-throw line.",
+          "steps": [
+            "Defender picks up the dribbler at the half-court line (matching league half-court rules).",
+            "Defender slides to cut off the dribbler's path using chest and feet—zero reaching or slapping.",
+            "Offense tries to reach the free-throw line under control; swap roles after each rep."
+          ],
+          "coaching_cue": "Guard with your feet and chest, not your hands—no reaching fouls!"
+        },
+        {
+          "id": "de-4",
+          "level": 4,
+          "level_label": "Level 4 • Game Situations",
+          "practice_window": "Practices 7–8+",
+          "title": "Shell Drill 3v3 Help & Recover",
+          "duration_min": 10,
+          "equipment": "1 ball, pinnies",
+          "setup": "3 offensive players (top, left wing, right wing) vs. 3 defenders.",
+          "steps": [
+            "Offense passes around the perimeter while defenders jump to the ball on every pass.",
+            "Weak-side defender drops one foot into the paint ('help side') pointing at both ball and player.",
+            "On Coach's 'Live!' whistle, offense attacks the rim and defense rotates and boxes out."
+          ],
+          "coaching_cue": "See the ball AND your player at the same time—jump to the ball on every pass!"
+        }
+      ]
+    },
+    {
+      "id": "rebounding",
+      "name": "7. Rebounding & Boxing Out",
+      "short_name": "Rebounding",
+      "description": "Finding an opponent on the shot, forearm-and-hip box-out contact, two-hand rebounds, and chinning.",
+      "drills": [
+        {
+          "id": "re-1",
+          "level": 1,
+          "level_label": "Level 1 • Foundation",
+          "practice_window": "Practices 1–2",
+          "title": "Shot-Shout-Pivot-Chin Rebound Basics",
+          "duration_min": 6,
+          "equipment": "2 balls per hoop",
+          "setup": "Players line up along the lane lines around the paint.",
+          "steps": [
+            "Coach tosses the ball off the backboard; players yell 'Shot!' and pivot into a wide box-out stance.",
+            "Jump off two feet, grab the ball at its peak with two hands, and land wide.",
+            "Immediately 'chin the ball' under the chin with elbows out before making an outlet pass."
+          ],
+          "coaching_cue": "Find a body first, grab with two hands, and chin the ball so nobody can steal it!"
+        },
+        {
+          "id": "re-2",
+          "level": 2,
+          "level_label": "Level 2 • Movement & Control",
+          "practice_window": "Practices 3–4",
+          "title": "Partner Box-Out & Hold (3-Second War)",
+          "duration_min": 8,
+          "equipment": "1 ball per hoop",
+          "setup": "Pairs line up at the free-throw line and blocks; Coach shoots.",
+          "steps": [
+            "When the shot goes up, inside defender makes forearm contact, reverse-pivots, and sits low.",
+            "Defender holds the offensive player behind them for 3 full seconds while the ball bounces.",
+            "Secures the rebound with two hands and outlets to Coach on the wing."
+          ],
+          "coaching_cue": "Hit, pivot, and sit—don't watch the ball until you've boxed out your player!"
+        },
+        {
+          "id": "re-3",
+          "level": 3,
+          "level_label": "Level 3 • Guided Pressure",
+          "practice_window": "Practices 5–6",
+          "title": "Free-Throw Lane Box-Out & Outlet",
+          "duration_min": 8,
+          "equipment": "1 ball per hoop",
+          "setup": "Fill the exact 6 free-throw lane spaces per league free-throw rules.",
+          "steps": [
+            "All players hold their spots until the free throw touches the rim (reinforcing game rules).",
+            "On rim contact, defense steps across to box out inside lane spaces; shooter holds at the line.",
+            "Rebounder chins the ball and fires a crisp chest outlet pass to the wing."
+          ],
+          "coaching_cue": "Wait for the ball to hit the rim—then box out, secure, and outlet!"
+        },
+        {
+          "id": "re-4",
+          "level": 4,
+          "level_label": "Level 4 • Game Situations",
+          "practice_window": "Practices 7–8+",
+          "title": "3v3 Box-Out & Second-Chance Battle",
+          "duration_min": 10,
+          "equipment": "1 ball, pinnies",
+          "setup": "3 defenders inside the paint vs. 3 offensive players on the perimeter.",
+          "steps": [
+            "Coach shoots from the top of the key; defenders must box out all 3 attackers.",
+            "If defense secures the rebound cleanly, they score 1 point and stay on defense.",
+            "If offense gets an offensive rebound, play continues live until a basket or defensive stop."
+          ],
+          "coaching_cue": "One shot and done—every defender has a box-out job!"
+        }
+      ]
+    },
+    {
+      "id": "game-concepts",
+      "name": "8. Game Concepts, Spacing & Scrimmage",
+      "short_name": "Game Concepts",
+      "description": "5-out floor spacing (no swarming), scorer's table sub check-in, inbound plays, and live scrimmage.",
+      "drills": [
+        {
+          "id": "gc-1",
+          "level": 1,
+          "level_label": "Level 1 • Foundation",
+          "practice_window": "Practices 1–2",
+          "title": "5-Spot Floor Spacing & Pass-and-Cut",
+          "duration_min": 8,
+          "equipment": "5 flat spot markers, 1 ball",
+          "setup": "Place 5 floor spots around the half-court perimeter (Point, 2 Wings, 2 Corners).",
+          "steps": [
+            "Players learn the 5 floor spots so they never bunch up around the ball ('no beehive basketball').",
+            "Point passes to Wing and cuts straight through the lane to the opposite corner while spots rotate.",
+            "Practice calling out open spots and keeping 10–12 feet between teammates."
+          ],
+          "coaching_cue": "Stay on your spot—if a teammate dribbles toward you, clear out to an open spot!"
+        },
+        {
+          "id": "gc-2",
+          "level": 2,
+          "level_label": "Level 2 • Movement & Control",
+          "practice_window": "Practices 3–4",
+          "title": "Baseline & Sideline Inbound Plays",
+          "duration_min": 8,
+          "equipment": "1 ball",
+          "setup": "5 players line up in a 4-across 'Box/Line' set on the baseline.",
+          "steps": [
+            "Inbounder slaps the ball ('5-second clock starts!') while teammates criss-cross to open spots.",
+            "First look: quick layup cut to the hoop; second look: safe outlet pass to the corner/wing.",
+            "Practice sideline inbound at half court so players never throw across the backcourt."
+          ],
+          "coaching_cue": "Get open first, show ten fingers, and get the ball inbounds within 3 seconds!"
+        },
+        {
+          "id": "gc-3",
+          "level": 3,
+          "level_label": "Level 3 • Guided Pressure",
+          "practice_window": "Practices 5–6",
+          "title": "4v4 Controlled Half-Court Scrimmage",
+          "duration_min": 12,
+          "equipment": "1 ball, pinnies",
+          "setup": "4v4 half-court game with Coach pausing briefly to reinforce spacing and rules.",
+          "steps": [
+            "Defense must drop back across half court on every change of possession (no full-court press).",
+            "Offense must complete at least 2 passes before shooting unless they have an uncontested layup.",
+            "Practice walking subs to the half-court Scorer's Table to wait for the referee wave-in."
+          ],
+          "coaching_cue": "Drop back to half court on defense, find your match-up, and talk on screens/cuts!"
+        },
+        {
+          "id": "gc-4",
+          "level": 4,
+          "level_label": "Level 4 • Game Situations",
+          "practice_window": "Practices 7–8+",
+          "title": "5v5 Full-Court Game Simulation",
+          "duration_min": 15,
+          "equipment": "1 ball, pinnies, scoreboard/timer",
+          "setup": "Two 5-player units playing two 6-minute live halves with official league rules.",
+          "steps": [
+            "Enforce all game rules: 28.5\" ball, half-court defense pickup, travelling/double-dribble calls, and free-throw lane holds.",
+            "Run live Scorer's Table substitutions at the 3-minute mark of each half.",
+            "Finish the final 60 seconds with a 'Down by 2' end-of-game inbound situation."
+          ],
+          "coaching_cue": "Play hard, hustle back to half-court defense, and encourage your teammates!"
+        }
+      ]
+    }
+  ]
+}
