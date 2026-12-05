@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Coach Practice Planner | 3rd–4th Grade Basketball</title>
+
+  <script>
+    (function () {
+      const saved = localStorage.getItem('bb_coach_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root,
+    html[data-theme="light"] {
+      --bg-canvas: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f8fafc;
+      --bg-elevated: #e2e8f0;
+      --bg-header: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent-orange: #ea580c;
+      --accent-orange-hover: #c2410c;
+      --accent-orange-text: #c2410c;
+      --accent-orange-soft: #fff7ed;
+      --accent-orange-border: #fed7aa;
+      --accent-blue: #2563eb;
+      --accent-blue-text: #1d4ed8;
+      --accent-blue-soft: #eff6ff;
+      --accent-green: #16a34a;
+      --accent-green-text: #15803d;
+      --accent-green-soft: #f0fdf4;
+      --accent-amber-soft: #fefce8;
+      --accent-amber-text: #a16207;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.07);
+      --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.1);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-canvas: #0b1120;
+      --bg-surface: #131c2e;
+      --bg-surface-alt: #182338;
+      --bg-elevated: #22304a;
+      --bg-header: #080d19;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: #24324d;
+      --border-strong: #334669;
+      --accent-orange: #f97316;
+      --accent-orange-hover: #fb923c;
+      --accent-orange-text: #fdba74;
+      --accent-orange-soft: rgba(249, 115, 22, 0.15);
+      --accent-orange-border: rgba(251, 146, 60, 0.35);
+      --accent-blue: #3b82f6;
+      --accent-blue-text: #60a5fa;
+      --accent-blue-soft: rgba(59, 130, 246, 0.16);
+      --accent-green: #22c55e;
+      --accent-green-text: #4ade80;
+      --accent-green-soft: rgba(34, 197, 94, 0.16);
+      --accent-amber-soft: rgba(234, 179, 8, 0.16);
+      --accent-amber-text: #facc15;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* ================= HEADER ================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-header);
+      color: #ffffff;
+      border-bottom: 2px solid #f97316;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 60px;
+      padding: 8px 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .brand-group h1 {
+      font-size: clamp(1rem, 3.6vw, 1.25rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-group p {
+      font-size: 0.76rem;
+      color: #fdba74;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .hdr-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* ================= TWO-PAGE WORKSPACE SWITCHER ================= */
+    .workspace-nav {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 0;
+    }
+
+    .workspace-nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .page-tabs {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .page-tab {
+      min-height: 40px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .page-tab.active {
+      background: var(--accent-orange);
+      color: #ffffff;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .active-date-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .active-date-pill strong {
+      color: var(--accent-orange-text);
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    .main-area {
+      padding: 18px 0 60px;
+    }
+
+    .workspace-view {
+      display: none;
+    }
+
+    .workspace-view.active {
+      display: block;
+    }
+
+    /* ================= CARDS & CONTROLS ================= */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .date-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .date-stepper {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .select-input,
+    .text-input,
+    .textarea-input {
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+
+    .select-input {
+      font-weight: 700;
+      min-width: 240px;
+    }
+
+    .textarea-input {
+      width: 100%;
+      min-height: 64px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-orange);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-orange-hover);
+    }
+
+    .btn-blue {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-danger-soft {
+      background: rgba(239, 68, 68, 0.12);
+      color: #dc2626;
+    }
+
+    .btn-sm {
+      min-height: 32px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* ================= 60-MINUTE PRACTICE PACING BAR ================= */
+    .pacing-box {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .pacing-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-blue);
+      border-radius: 999px;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .progress-fill.optimal {
+      background: var(--accent-green);
+    }
+
+    .progress-fill.over {
+      background: #ef4444;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .meta-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* ================= PRACTICE BOARD TASK ITEMS ================= */
+    .board-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quick-blocks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .board-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .board-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--accent-orange);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-xs);
+      transition: opacity 0.15s ease;
+    }
+
+    .board-item.is-completed {
+      opacity: 0.65;
+      border-left-color: var(--accent-green);
+    }
+
+    .board-item.is-completed .board-item-title {
+      text-decoration: line-through;
+    }
+
+    .board-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .board-item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .board-checkbox {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--accent-green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-cat {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue-text);
+    }
+
+    .badge-lvl {
+      background: var(--accent-orange-soft);
+      color: var(--accent-orange-text);
+    }
+
+    .badge-custom {
+      background: var(--accent-green-soft);
+      color: var(--accent-green-text);
+    }
+
+    .board-item-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .board-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .min-input {
+      width: 56px;
+      min-height: 32px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .board-details {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .board-details summary {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent-orange-text);
+      cursor: pointer;
+    }
+
+    .board-steps {
+      margin: 8px 0 8px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cue-pill {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-orange-soft);
+      border: 1px solid var(--accent-orange-border);
+      color: var(--text-primary);
+      font-size: 0.83rem;
+    }
+
+    /* ================= 8-CATEGORY SKILL LIBRARY ================= */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 760px) {
+      .cat-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .cat-card-btn {
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cat-card-btn.active {
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
+      color: #ffffff;
+    }
+
+    .cat-card-btn strong {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .cat-card-btn span {
+      font-size: 0.74rem;
+      opacity: 0.82;
+    }
+
+    .level-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .level-chip {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .level-chip.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 740px) {
+      .library-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .lib-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .lib-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .lib-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .lib-setup {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-box {
+      background: var(--bg-surface-alt);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .save-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .save-status.unsaved {
+      color: var(--accent-amber-text);
+    }
+
+    .save-status.saved {
+      color: var(--accent-green-text);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 140%);
+      z-index: 120;
+      background: #0f172a;
+      color: #ffffff;
+      border-left: 4px solid #f97316;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      visibility: visible;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="app-header">
+    <div class="container header-row">
+      <div class="brand-group">
+        <div class="brand-badge" aria-hidden="true">🏀</div>
+        <div>
+          <h1>Coach Practice Planner</h1>
+          <p>3rd–4th Grade • 60-Minute Scaffolded Practice Builder</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="hdr-btn" id="themeBtn" title="Toggle Day/Night Mode">🌙</button>
+        <a href="./index.html" class="hdr-btn">&larr; Team Admin</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= TWO-PAGE WORKSPACE NAV ================= -->
+  <div class="workspace-nav">
+    <div class="container workspace-nav-inner">
+      <div class="page-tabs" role="tablist">
+        <button type="button" class="page-tab active" data-tab="board">
+          📋 Practice Board
+        </button>
+        <button type="button" class="page-tab" data-tab="library">
+          🏀 8-Category Skill Library
+        </button>
+      </div>
+
+      <div class="active-date-pill">
+        Planning Date: <strong id="pillSelectedDate">Loading...</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN WORKSPACE ================= -->
+  <main class="container main-area">
+
+    <!-- ===========================================================
+         PAGE 1: SINGLE-DATE PRACTICE BOARD (TASK-LIST STYLE)
+         =========================================================== -->
+    <section id="tab-board" class="workspace-view active">
+
+      <!-- Practice Date Picker & Save Bar -->
+      <div class="card">
+        <div class="date-bar">
+          <div class="date-stepper">
+            <button type="button" class="btn btn-outline btn-sm" id="prevDateBtn" title="Previous Practice Date">&larr;</button>
+            <select id="practiceDateSelect" class="select-input" aria-label="Select practice date"></select>
+            <button type="button" class="btn btn-outline btn-sm" id="nextDateBtn" title="Next Practice Date">&rarr;</button>
+            <button type="button" class="btn btn-outline btn-sm" id="addCustomDateBtn">+ Custom Date</button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span class="save-status" id="saveStatusText">Synced with database</span>
+            <button type="button" class="btn btn-primary" id="saveBoardBtn">Save Practice Board</button>
+          </div>
+        </div>
+
+        <!-- Custom Date Inline Drawer (Hidden unless "+ Custom Date" clicked) -->
+        <div id="customDateDrawer" style="display: none; margin-bottom: 12px; padding: 10px; border-radius: 10px; background: var(--bg-surface-alt); border: 1px solid var(--border-subtle);">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <label for="newDateInput" style="font-size: 0.82rem; font-weight: 700;">New Practice Date:</label>
+            <input type="date" id="newDateInput" class="text-input" />
+            <button type="button" class="btn btn-blue btn-sm" id="confirmNewDateBtn">Open Board</button>
+            <button type="button" class="btn btn-outline btn-sm" id="cancelNewDateBtn">Cancel</button>
+          </div>
+        </div>
+
+        <!-- 60-Minute Time Budget Bar -->
+        <div class="pacing-box">
+          <div class="pacing-top">
+            <span>Practice Time Budget: <strong id="totalMinutesText">0</strong> / 60 min</span>
+            <span id="pacingHintText" style="color: var(--text-muted);">Add blocks from the Skill Library or Quick Blocks below</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="pacingProgressFill"></div>
+          </div>
+        </div>
+
+        <!-- Practice Theme & Coach Notes -->
+        <div class="meta-grid">
+          <div>
+            <label class="field-label" for="focusThemeInput">Practice Theme / Primary Focus</label>
+            <input type="text" id="focusThemeInput" class="text-input" style="width: 100%;" placeholder="e.g., Practice #1: Triple Threat, Eyes-Up Dribble & BEEF Shooting" />
+          </div>
+          <div>
+            <label class="field-label" for="coachNotesInput">Equipment &amp; Courtside Notes</label>
+            <input type="text" id="coachNotesInput" class="text-input" style="width: 100%;" placeholder="e.g., Bring 6 cones, 28.5&quot; balls, pinnies, mid-practice devotion card" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Practice Board Task List -->
+      <div class="card">
+        <div class="board-toolbar">
+          <div>
+            <h2 style="font-size: 1.06rem; font-weight: 800;">Practice Plan Sequence</h2>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">Check off blocks courtside, adjust minutes, or add drills from the 8-Category Library.</p>
+          </div>
+
+          <div class="quick-blocks">
+            <button type="button" class="btn btn-outline btn-sm" data-quick-block="Dynamic Warm-Up &amp; Ball Wraps|5">+ 5m Warm-Up</button>
+            <button type="button" class="btn btn-outline btn-sm" data-quick-block="Mid-Practice Devotion &amp; Water Break|5">+ 5m Devotion/Huddle</button>
+            <button type="button" class="btn btn-outline btn-sm" data-quick-block="Team Free Throws &amp; Closing Huddle|5">+ 5m Closing Huddle</button>
+            <button type="button" class="btn btn-blue btn-sm" data-tab-jump="library">+ Browse 8 Categories &rarr;</button>
+          </div>
+        </div>
+
+        <div id="boardItemsContainer" class="board-list"></div>
+      </div>
+
+    </section>
+
+    <!-- ===========================================================
+         PAGE 2: 8-CATEGORY SCAFFOLDED SKILL LIBRARY
+         =========================================================== -->
+    <section id="tab-library" class="workspace-view">
+
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <h2 style="font-size: 1.1rem; font-weight: 800;">8 Basketball Skill Categories (Scaffolded Levels 1–4)</h2>
+            <p style="font-size: 0.83rem; color: var(--text-muted);">
+              Select a category and progression level, then add drills directly to <strong id="libTargetDateLabel">your practice board</strong>.
+            </p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-tab-jump="board">&larr; Back to Practice Board</button>
+        </div>
+
+        <!-- 8 Skill Categories Selector -->
+        <div class="cat-grid" id="categoryGrid"></div>
+
+        <!-- Scaffolding Level Filter -->
+        <div class="level-bar" id="levelFilterBar"></div>
+
+        <!-- Category Description Banner -->
+        <div id="categoryBanner" style="padding: 10px 12px; border-radius: 10px; background: var(--bg-surface-alt); border: 1px solid var(--border-subtle); font-size: 0.85rem; color: var(--text-secondary);"></div>
+      </div>
+
+      <!-- Filtered Scaffolded Drills Grid -->
+      <div id="libraryDrillsGrid" class="library-grid"></div>
+
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =====================================================================
+    // 1. SUPABASE CONFIG & STATE
+    // =====================================================================
+    const SUPABASE_URL = 'https://apgfskdxexlyyavmhdlg.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_rvwuan8wg1tyegGFSt2jMA_E1CJaM5L';
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      db: { schema: 'BasketballComm' }
+    });
+
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    const state = {
+      drillsData: { levels: [], categories: [] },
+      scheduledPractices: [],
+      plansByDate: {},
+      allDates: [],
+      selectedDate: '',
+      currentPlan: {
+        practice_date: '',
+        practice_title: '',
+        focus_theme: '',
+        coach_notes: '',
+        board_items: []
+      },
+      isDirty: false,
+      activeCategoryId: 'ball-handling',
+      activeLevel: 0 // 0 = All Levels, 1..4 = Specific Scaffolding Level
+    };
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDateLabel(dateStr) {
+      if (!dateStr) return 'Select Date';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return `${DAYS[dt.getDay()]}, ${MONTHS[dt.getMonth()]} ${d}, ${y}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function markDirty(dirty = true) {
+      state.isDirty = dirty;
+      const statusEl = document.getElementById('saveStatusText');
+      if (dirty) {
+        statusEl.textContent = 'Unsaved changes';
+        statusEl.className = 'save-status unsaved';
+      } else {
+        statusEl.textContent = 'Saved to database ✓';
+        statusEl.className = 'save-status saved';
+      }
+    }
+
+    // =====================================================================
+    // 2. THEME & TAB NAVIGATION
+    // =====================================================================
+    function syncThemeIcon() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('bb_coach_theme', next);
+      syncThemeIcon();
+    });
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.page-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.workspace-view').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `tab-${tabName}`);
+      });
+      if (tabName === 'library') {
+        renderLibrary();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =====================================================================
+    // 3. LOAD EXTERNAL DRILLS JSON & SUPABASE PRACTICE PLANS
+    // =====================================================================
+    async function init() {
+      syncThemeIcon();
+
+      try {
+        const jsonRes = await fetch('./practice-drills.json');
+        if (!jsonRes.ok) throw new Error('Could not load practice-drills.json');
+        state.drillsData = await jsonRes.json();
+      } catch (err) {
+        console.error(err);
+        showToast('Error loading practice-drills.json');
+      }
+
+      try {
+        const [evRes, plansRes] = await Promise.all([
+          db.from('events').select('*').eq('event_type', 'practice').order('event_date', { ascending: true }),
+          db.from('practice_plans').select('*').order('practice_date', { ascending: true })
+        ]);
+
+        state.scheduledPractices = evRes.data || [];
+        (plansRes.data || []).forEach(plan => {
+          state.plansByDate[plan.practice_date] = plan;
+        });
+      } catch (err) {
+        console.warn('Supabase load issue:', err);
+      }
+
+      rebuildDateList();
+
+      // Default to next upcoming scheduled practice date (or first available date)
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const upcoming = state.allDates.find(d => d >= todayIso);
+      const initialDate = upcoming || state.allDates[0] || todayIso;
+
+      selectPracticeDate(initialDate, false);
+      renderLibrary();
+    }
+
+    function rebuildDateList() {
+      const set = new Set();
+      state.scheduledPractices.forEach(ev => { if (ev.event_date) set.add(ev.event_date); });
+      Object.keys(state.plansByDate).forEach(d => set.add(d));
+      if (state.selectedDate) set.add(state.selectedDate);
+
+      state.allDates = Array.from(set).sort();
+      renderDateSelector();
+    }
+
+    function renderDateSelector() {
+      const sel = document.getElementById('practiceDateSelect');
+      sel.innerHTML = state.allDates.map((d, idx) => {
+        const hasPlan = Boolean(state.plansByDate[d] && (state.plansByDate[d].board_items || []).length > 0);
+        const tag = hasPlan ? ' ✓' : '';
+        return `<option value="${d}" ${d === state.selectedDate ? 'selected' : ''}>Practice #${idx + 1} • ${formatDateLabel(d)}${tag}</option>`;
+      }).join('');
+    }
+
+    function selectPracticeDate(dateStr, warnIfDirty = true) {
+      if (warnIfDirty && state.isDirty) {
+        const proceed = confirm('You have unsaved changes on the current practice board. Switch dates anyway?');
+        if (!proceed) {
+          document.getElementById('practiceDateSelect').value = state.selectedDate;
+          return;
+        }
+      }
+
+      state.selectedDate = dateStr;
+      if (!state.allDates.includes(dateStr)) {
+        state.allDates.push(dateStr);
+        state.allDates.sort();
+      }
+
+      const existing = state.plansByDate[dateStr];
+      const practiceIndex = state.allDates.indexOf(dateStr) + 1;
+
+      state.currentPlan = existing
+        ? {
+            practice_date: existing.practice_date,
+            practice_title: existing.practice_title || `Practice #${practiceIndex}`,
+            focus_theme: existing.focus_theme || '',
+            coach_notes: existing.coach_notes || '',
+            board_items: Array.isArray(existing.board_items) ? JSON.parse(JSON.stringify(existing.board_items)) : []
+          }
+        : {
+            practice_date: dateStr,
+            practice_title: `Practice #${practiceIndex}`,
+            focus_theme: '',
+            coach_notes: '',
+            board_items: []
+          };
+
+      renderDateSelector();
+      document.getElementById('pillSelectedDate').textContent = formatDateLabel(dateStr);
+      document.getElementById('libTargetDateLabel').textContent = formatDateLabel(dateStr);
+      document.getElementById('focusThemeInput').value = state.currentPlan.focus_theme;
+      document.getElementById('coachNotesInput').value = state.currentPlan.coach_notes;
+
+      renderBoard();
+      markDirty(false);
+    }
+
+    // =====================================================================
+    // 4. RENDER SINGLE-DATE PRACTICE BOARD
+    // =====================================================================
+    function renderBoard() {
+      const items = state.currentPlan.board_items;
+      const totalMin = items.reduce((sum, item) => sum + (parseInt(item.duration_min, 10) || 0), 0);
+
+      document.getElementById('totalMinutesText').textContent = totalMin;
+      const fill = document.getElementById('pacingProgressFill');
+      const hint = document.getElementById('pacingHintText');
+      const pct = Math.min(100, Math.round((totalMin / 60) * 100));
+      fill.style.width = `${pct}%`;
+
+      fill.classList.remove('optimal', 'over');
+      if (totalMin === 0) {
+        hint.textContent = 'Add drills from the 8-Category Library or Quick Blocks';
+      } else if (totalMin < 50) {
+        hint.textContent = `${60 - totalMin} minutes remaining in 1-hour practice`;
+      } else if (totalMin <= 60) {
+        fill.classList.add('optimal');
+        hint.textContent = totalMin === 60 ? 'Exact 60-minute practice planned!' : `${60 - totalMin} min buffer remaining`;
+      } else {
+        fill.classList.add('over');
+        hint.textContent = `${totalMin - 60} minutes over 60-minute window`;
+      }
+
+      const container = document.getElementById('boardItemsContainer');
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box">
+            <strong>No drills planned yet for ${escapeHtml(formatDateLabel(state.selectedDate))}</strong>
+            <p style="margin: 6px 0 12px;">Open the 8-Category Skill Library to pick Level 1–4 drills tailored to where the team is in the season.</p>
+            <button type="button" class="btn btn-primary" data-tab-jump="library">+ Browse 8-Category Skill Library &rarr;</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map((item, idx) => {
+        const steps = Array.isArray(item.steps) ? item.steps : [];
+        const hasDetails = item.setup || steps.length > 0 || item.coaching_cue;
+
+        return `
+          <article class="board-item ${item.completed ? 'is-completed' : ''}">
+            <div class="board-item-top">
+              <div class="board-item-left">
+                <input
+                  type="checkbox"
+                  class="board-checkbox"
+                  data-toggle-idx="${idx}"
+                  ${item.completed ? 'checked' : ''}
+                  aria-label="Mark ${escapeHtml(item.title)} complete"
+                />
+                <div style="min-width: 0;">
+                  <div class="badges-row">
+                    <span class="badge ${item.is_custom ? 'badge-custom' : 'badge-cat'}">${escapeHtml(item.category || 'Practice Block')}</span>
+                    ${item.level_label ? `<span class="badge badge-lvl">${escapeHtml(item.level_label)}</span>` : ''}
+                  </div>
+                  <div class="board-item-title">${idx + 1}. ${escapeHtml(item.title)}</div>
+                </div>
+              </div>
+
+              <div class="board-item-controls">
+                <input
+                  type="number"
+                  min="1"
+                  max="60"
+                  class="min-input"
+                  value="${parseInt(item.duration_min, 10) || 5}"
+                  data-min-idx="${idx}"
+                  aria-label="Minutes for ${escapeHtml(item.title)}"
+                />
+                <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-muted);">m</span>
+                <button type="button" class="btn btn-outline btn-sm" data-move-up="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move Up">&uarr;</button>
+                <button type="button" class="btn btn-outline btn-sm" data-move-down="${idx}" ${idx === items.length - 1 ? 'disabled' : ''} title="Move Down">&darr;</button>
+                <button type="button" class="btn btn-danger-soft btn-sm" data-remove-idx="${idx}" title="Remove from Board">&times;</button>
+              </div>
+            </div>
+
+            ${hasDetails ? `
+              <details class="board-details">
+                <summary>Setup, Steps &amp; Coaching Cue &#9662;</summary>
+                ${item.setup ? `<p style="margin-top: 6px;"><strong>Setup:</strong> ${escapeHtml(item.setup)}</p>` : ''}
+                ${steps.length > 0 ? `
+                  <ol class="board-steps">
+                    ${steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+                  </ol>
+                ` : ''}
+                ${item.coaching_cue ? `<div class="cue-pill"><strong>Coach Cue:</strong> ${escapeHtml(item.coaching_cue)}</div>` : ''}
+              </details>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =====================================================================
+    // 5. SAVE PRACTICE BOARD TO SUPABASE
+    // =====================================================================
+    async function saveCurrentBoard() {
+      const btn = document.getElementById('saveBoardBtn');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+
+      const payload = {
+        practice_date: state.selectedDate,
+        practice_title: state.currentPlan.practice_title,
+        focus_theme: document.getElementById('focusThemeInput').value.trim(),
+        coach_notes: document.getElementById('coachNotesInput').value.trim(),
+        board_items: state.currentPlan.board_items,
+        updated_at: new Date().toISOString()
+      };
+
+      try {
+        const { data, error } = await db
+          .from('practice_plans')
+          .upsert(payload, { onConflict: 'practice_date' })
+          .select()
+          .single();
+
+        if (error) throw error;
+
+        state.plansByDate[state.selectedDate] = data;
+        renderDateSelector();
+        markDirty(false);
+        showToast(`Saved practice board for ${formatDateLabel(state.selectedDate)}!`);
+      } catch (err) {
+        console.error(err);
+        showToast('Save failed — check Supabase practice_plans table');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Practice Board';
+      }
+    }
+
+    // =====================================================================
+    // 6. RENDER 8-CATEGORY SCAFFOLDED SKILL LIBRARY
+    // =====================================================================
+    function renderLibrary() {
+      const cats = state.drillsData.categories || [];
+      const levels = state.drillsData.levels || [];
+      if (cats.length === 0) return;
+
+      const activeCat = cats.find(c => c.id === state.activeCategoryId) || cats[0];
+      state.activeCategoryId = activeCat.id;
+
+      // 8 Category Cards
+      document.getElementById('categoryGrid').innerHTML = cats.map(cat => `
+        <button
+          type="button"
+          class="cat-card-btn ${cat.id === activeCat.id ? 'active' : ''}"
+          data-cat-id="${escapeHtml(cat.id)}"
+        >
+          <strong>${escapeHtml(cat.name)}</strong>
+          <span>${(cat.drills || []).length} scaffolded levels</span>
+        </button>
+      `).join('');
+
+      // Level Filter Chips
+      document.getElementById('levelFilterBar').innerHTML = `
+        <button type="button" class="level-chip ${state.activeLevel === 0 ? 'active' : ''}" data-level-id="0">
+          All Levels (1–4)
+        </button>
+        ${levels.map(lvl => `
+          <button type="button" class="level-chip ${state.activeLevel === lvl.level ? 'active' : ''}" data-level-id="${lvl.level}">
+            ${escapeHtml(lvl.label)} (${escapeHtml(lvl.practice_window)})
+          </button>
+        `).join('')}
+      `;
+
+      // Category Description
+      const lvlObj = levels.find(l => l.level === state.activeLevel);
+      document.getElementById('categoryBanner').innerHTML = `
+        <strong>${escapeHtml(activeCat.name)}:</strong> ${escapeHtml(activeCat.description)}
+        ${lvlObj ? `<div style="margin-top: 4px; color: var(--accent-orange-text); font-weight: 700;">${escapeHtml(lvlObj.label)} (${escapeHtml(lvlObj.practice_window)}): ${escapeHtml(lvlObj.description)}</div>` : ''}
+      `;
+
+      // Drills for Selected Category + Level
+      const filteredDrills = (activeCat.drills || []).filter(d =>
+        state.activeLevel === 0 ? true : d.level === state.activeLevel
+      );
+
+      const boardDrillIds = new Set(state.currentPlan.board_items.map(i => i.drill_id));
+
+      document.getElementById('libraryDrillsGrid').innerHTML = filteredDrills.map(drill => {
+        const alreadyOnBoard = boardDrillIds.has(drill.id);
+        const steps = Array.isArray(drill.steps) ? drill.steps : [];
+
+        return `
+          <article class="lib-card">
+            <div class="lib-card-head">
+              <span class="badge badge-lvl">${escapeHtml(drill.level_label)} • ${escapeHtml(drill.practice_window)}</span>
+              <span style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted);">${drill.duration_min} min • ${escapeHtml(drill.equipment)}</span>
+            </div>
+
+            <h3 class="lib-title">${escapeHtml(drill.title)}</h3>
+            <p class="lib-setup">${escapeHtml(drill.setup)}</p>
+
+            <details class="board-details" style="margin-top: 0;">
+              <summary>View Steps &amp; Coaching Cue (${steps.length} steps) &#9662;</summary>
+              <ol class="board-steps">
+                ${steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+              </ol>
+              <div class="cue-pill"><strong>Coach Cue:</strong> ${escapeHtml(drill.coaching_cue)}</div>
+            </details>
+
+            <button
+              type="button"
+              class="btn ${alreadyOnBoard ? 'btn-outline' : 'btn-primary'}"
+              style="margin-top: auto;"
+              data-add-drill="${escapeHtml(drill.id)}"
+            >
+              ${alreadyOnBoard ? '✓ On Board (Add Another)' : `+ Add to ${escapeHtml(formatDateLabel(state.selectedDate))}`}
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function addDrillToBoard(drillId) {
+      const cats = state.drillsData.categories || [];
+      let foundCat = null;
+      let foundDrill = null;
+
+      for (const cat of cats) {
+        const d = (cat.drills || []).find(item => item.id === drillId);
+        if (d) {
+          foundCat = cat;
+          foundDrill = d;
+          break;
+        }
+      }
+
+      if (!foundDrill) return;
+
+      state.currentPlan.board_items.push({
+        uid: `${foundDrill.id}-${Date.now()}`,
+        drill_id: foundDrill.id,
+        category: foundCat.short_name,
+        level: foundDrill.level,
+        level_label: foundDrill.level_label,
+        title: foundDrill.title,
+        duration_min: foundDrill.duration_min,
+        equipment: foundDrill.equipment,
+        setup: foundDrill.setup,
+        steps: foundDrill.steps,
+        coaching_cue: foundDrill.coaching_cue,
+        completed: false,
+        is_custom: false
+      });
+
+      markDirty(true);
+      renderBoard();
+      renderLibrary();
+      showToast(`Added "${foundDrill.title}" to board!`);
+    }
+
+    // =====================================================================
+    // 7. EVENT LISTENERS
+    // =====================================================================
+    document.getElementById('practiceDateSelect').addEventListener('change', (e) => {
+      selectPracticeDate(e.target.value, true);
+    });
+
+    document.getElementById('prevDateBtn').addEventListener('click', () => {
+      const idx = state.allDates.indexOf(state.selectedDate);
+      if (idx > 0) selectPracticeDate(state.allDates[idx - 1], true);
+    });
+
+    document.getElementById('nextDateBtn').addEventListener('click', () => {
+      const idx = state.allDates.indexOf(state.selectedDate);
+      if (idx >= 0 && idx < state.allDates.length - 1) selectPracticeDate(state.allDates[idx + 1], true);
+    });
+
+    document.getElementById('addCustomDateBtn').addEventListener('click', () => {
+      const drawer = document.getElementById('customDateDrawer');
+      drawer.style.display = drawer.style.display === 'none' ? 'block' : 'none';
+    });
+
+    document.getElementById('cancelNewDateBtn').addEventListener('click', () => {
+      document.getElementById('customDateDrawer').style.display = 'none';
+    });
+
+    document.getElementById('confirmNewDateBtn').addEventListener('click', () => {
+      const val = document.getElementById('newDateInput').value;
+      if (!val) {
+        showToast('Pick a date first');
+        return;
+      }
+      document.getElementById('customDateDrawer').style.display = 'none';
+      selectPracticeDate(val, true);
+    });
+
+    document.getElementById('focusThemeInput').addEventListener('input', () => markDirty(true));
+    document.getElementById('coachNotesInput').addEventListener('input', () => markDirty(true));
+    document.getElementById('saveBoardBtn').addEventListener('click', saveCurrentBoard);
+
+    document.addEventListener('click', (e) => {
+      const tabBtn = e.target.closest('[data-tab]');
+      if (tabBtn) {
+        switchTab(tabBtn.dataset.tab);
+        return;
+      }
+
+      const jumpBtn = e.target.closest('[data-tab-jump]');
+      if (jumpBtn) {
+        switchTab(jumpBtn.dataset.tabJump);
+        return;
+      }
+
+      const quickBtn = e.target.closest('[data-quick-block]');
+      if (quickBtn) {
+        const [title, minStr] = quickBtn.dataset.quickBlock.split('|');
+        state.currentPlan.board_items.push({
+          uid: `custom-${Date.now()}`,
+          drill_id: null,
+          category: 'Team Block',
+          level_label: '',
+          title,
+          duration_min: parseInt(minStr, 10) || 5,
+          setup: '',
+          steps: [],
+          coaching_cue: '',
+          completed: false,
+          is_custom: true
+        });
+        markDirty(true);
+        renderBoard();
+        showToast(`Added ${title}`);
+        return;
+      }
+
+      const upBtn = e.target.closest('[data-move-up]');
+      if (upBtn) {
+        const i = Number(upBtn.dataset.moveUp);
+        if (i > 0) {
+          const arr = state.currentPlan.board_items;
+          [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+          markDirty(true);
+          renderBoard();
+        }
+        return;
+      }
+
+      const downBtn = e.target.closest('[data-move-down]');
+      if (downBtn) {
+        const i = Number(downBtn.dataset.moveDown);
+        const arr = state.currentPlan.board_items;
+        if (i < arr.length - 1) {
+          [arr[i], arr[i + 1]] = [arr[i + 1], arr[i]];
+          markDirty(true);
+          renderBoard();
+        }
+        return;
+      }
+
+      const remBtn = e.target.closest('[data-remove-idx]');
+      if (remBtn) {
+        const i = Number(remBtn.dataset.removeIdx);
+        state.currentPlan.board_items.splice(i, 1);
+        markDirty(true);
+        renderBoard();
+        return;
+      }
+
+      const catBtn = e.target.closest('[data-cat-id]');
+      if (catBtn) {
+        state.activeCategoryId = catBtn.dataset.catId;
+        renderLibrary();
+        return;
+      }
+
+      const lvlBtn = e.target.closest('[data-level-id]');
+      if (lvlBtn) {
+        state.activeLevel = Number(lvlBtn.dataset.levelId);
+        renderLibrary();
+        return;
+      }
+
+      const addDrillBtn = e.target.closest('[data-add-drill]');
+      if (addDrillBtn) {
+        addDrillToBoard(addDrillBtn.dataset.addDrill);
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      if (e.target.matches('[data-toggle-idx]')) {
+        const i = Number(e.target.dataset.toggleIdx);
+        state.currentPlan.board_items[i].completed = e.target.checked;
+        markDirty(true);
+        renderBoard();
+        return;
+      }
+
+      if (e.target.matches('[data-min-idx]')) {
+        const i = Number(e.target.dataset.minIdx);
+        state.currentPlan.board_items[i].duration_min = Math.max(1, parseInt(e.target.value, 10) || 5);
+        markDirty(true);
+        renderBoard();
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>
