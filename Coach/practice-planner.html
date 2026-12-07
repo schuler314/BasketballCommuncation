@@ -782,8 +782,19 @@
       border-color: var(--accent-orange);
     }
 
-    .drill-card.drag-over {
-      border-top: 3px solid var(--accent-orange);
+    .drill-card.drag-over-top,
+    .card-group-block.drag-over-top {
+      border-top: 3px solid var(--accent-orange) !important;
+    }
+
+    .drill-card.drag-over-bottom,
+    .card-group-block.drag-over-bottom {
+      border-bottom: 3px solid var(--accent-orange) !important;
+    }
+
+    .card-group-block.group-drop-active {
+      border-color: var(--accent-orange);
+      box-shadow: 0 0 0 3px var(--accent-orange-soft);
     }
 
     .card-meta-row {
@@ -2123,10 +2134,84 @@
       openCustomModal(true);
     };
 
-    // Touch & Mouse Pointer Drag-and-Drop Reordering
+// Touch & Mouse Pointer Drag-and-Drop Reordering (Supports Dragging Into & Out of Group Blocks)
     function attachPointerDragHandlers() {
       const container = document.getElementById('boardContainer');
       const handles = container.querySelectorAll('.drag-handle');
+
+      function clearDropIndicators() {
+        container.querySelectorAll('.drag-over-top, .drag-over-bottom').forEach(el => {
+          el.classList.remove('drag-over-top', 'drag-over-bottom');
+        });
+        container.querySelectorAll('.group-drop-active').forEach(el => {
+          el.classList.remove('group-drop-active');
+        });
+      }
+
+      function evaluateDropTarget(y) {
+        const plan = getCurrentPlan();
+        const groups = Array.from(container.querySelectorAll('.card-group-block'));
+
+        // 1. Check if pointer is inside any group block's vertical bounds
+        for (const groupEl of groups) {
+          const gRect = groupEl.getBoundingClientRect();
+          if (y >= gRect.top && y <= gRect.bottom) {
+            const gid = groupEl.getAttribute('data-group-id');
+            const match = plan.find(c => c.groupId === gid);
+            const gname = match ? (match.groupName || 'Skill Block') : 'Skill Block';
+            const gCards = Array.from(groupEl.querySelectorAll('.drill-card'));
+
+            groupEl.classList.add('group-drop-active');
+
+            for (const cardEl of gCards) {
+              const cRect = cardEl.getBoundingClientRect();
+              const mid = cRect.top + cRect.height / 2;
+              const idx = Number(cardEl.getAttribute('data-index'));
+              if (y < mid) {
+                cardEl.classList.add('drag-over-top');
+                return { insertBeforeIdx: idx, groupId: gid, groupName: gname };
+              }
+            }
+
+            const lastCard = gCards[gCards.length - 1];
+            const lastIdx = Number(lastCard.getAttribute('data-index'));
+            lastCard.classList.add('drag-over-bottom');
+            return { insertBeforeIdx: lastIdx + 1, groupId: gid, groupName: gname };
+          }
+        }
+
+        // 2. Otherwise pointer is outside all group blocks (standalone slot)
+        const topChildren = Array.from(container.children);
+        for (const child of topChildren) {
+          const rect = child.getBoundingClientRect();
+          if (child.classList.contains('drill-card')) {
+            const idx = Number(child.getAttribute('data-index'));
+            const mid = rect.top + rect.height / 2;
+            if (y < mid) {
+              child.classList.add('drag-over-top');
+              return { insertBeforeIdx: idx, groupId: null, groupName: null };
+            }
+            if (y <= rect.bottom) {
+              child.classList.add('drag-over-bottom');
+              return { insertBeforeIdx: idx + 1, groupId: null, groupName: null };
+            }
+          } else if (child.classList.contains('card-group-block')) {
+            if (y < rect.top) {
+              const firstCard = child.querySelector('.drill-card');
+              const firstIdx = Number(firstCard.getAttribute('data-index'));
+              child.classList.add('drag-over-top');
+              return { insertBeforeIdx: firstIdx, groupId: null, groupName: null };
+            }
+          }
+        }
+
+        // 3. Below the very last item on the board
+        const lastChild = topChildren[topChildren.length - 1];
+        if (lastChild) {
+          lastChild.classList.add('drag-over-bottom');
+        }
+        return { insertBeforeIdx: plan.length, groupId: null, groupName: null };
+      }
 
       handles.forEach(handle => {
         handle.addEventListener('pointerdown', (e) => {
@@ -2136,57 +2221,56 @@
           const sourceCard = cards[fromIdx];
           if (!sourceCard) return;
 
-          let targetIdx = fromIdx;
+          let dropState = null;
           sourceCard.classList.add('dragging');
           handle.setPointerCapture(e.pointerId);
 
           function onPointerMove(moveEvent) {
-            const y = moveEvent.clientY;
-            cards.forEach(c => c.classList.remove('drag-over'));
-            for (let i = 0; i < cards.length; i++) {
-              const rect = cards[i].getBoundingClientRect();
-              const mid = rect.top + rect.height / 2;
-              if (y < mid) {
-                targetIdx = i;
-                cards[i].classList.add('drag-over');
-                return;
-              }
-            }
-            targetIdx = cards.length - 1;
-            cards[targetIdx].classList.add('drag-over');
+            clearDropIndicators();
+            dropState = evaluateDropTarget(moveEvent.clientY);
           }
 
           function onPointerUp() {
             handle.removeEventListener('pointermove', onPointerMove);
             handle.removeEventListener('pointerup', onPointerUp);
             handle.removeEventListener('pointercancel', onPointerUp);
-            cards.forEach(c => c.classList.remove('dragging', 'drag-over'));
+            sourceCard.classList.remove('dragging');
+            clearDropIndicators();
 
-            if (targetIdx !== fromIdx) {
-              const plan = getCurrentPlan();
-              const [moved] = plan.splice(fromIdx, 1);
-              plan.splice(targetIdx, 0, moved);
+            if (!dropState) return;
 
-              // Sync group membership if dropped inside a contiguous group
-              const prevCard = plan[targetIdx - 1];
-              const nextCard = plan[targetIdx + 1];
-              if (prevCard && prevCard.groupId && nextCard && nextCard.groupId === prevCard.groupId) {
-                moved.groupId = prevCard.groupId;
-                moved.groupName = prevCard.groupName;
-              } else if (nextCard && nextCard.groupId && (!prevCard || prevCard.groupId !== moved.groupId)) {
-                // Dropped onto the top of a group
-                if (moved.groupId !== nextCard.groupId) {
-                  delete moved.groupId;
-                  delete moved.groupName;
-                }
-              } else if (!prevCard || prevCard.groupId !== moved.groupId) {
-                delete moved.groupId;
-                delete moved.groupName;
-              }
+            const plan = getCurrentPlan();
+            const origCard = plan[fromIdx];
+            if (!origCard) return;
 
-              savePlans();
-              renderBoard();
-              showToast(`Moved to #${targetIdx + 1}`);
+            const wasInGroup = Boolean(origCard.groupId);
+            const samePosition = dropState.insertBeforeIdx === fromIdx || dropState.insertBeforeIdx === fromIdx + 1;
+            const sameGroup = (origCard.groupId || null) === (dropState.groupId || null);
+            if (samePosition && sameGroup) return;
+
+            const [moved] = plan.splice(fromIdx, 1);
+            const finalIdx = fromIdx < dropState.insertBeforeIdx
+              ? dropState.insertBeforeIdx - 1
+              : dropState.insertBeforeIdx;
+
+            if (dropState.groupId) {
+              moved.groupId = dropState.groupId;
+              moved.groupName = dropState.groupName;
+            } else {
+              delete moved.groupId;
+              delete moved.groupName;
+            }
+
+            plan.splice(finalIdx, 0, moved);
+            savePlans();
+            renderBoard();
+
+            if (dropState.groupId && !sameGroup) {
+              showToast(`Added to "${dropState.groupName}"`);
+            } else if (!dropState.groupId && wasInGroup) {
+              showToast('Moved card out of block');
+            } else {
+              showToast(`Moved to #${finalIdx + 1}`);
             }
           }
 
