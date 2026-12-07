@@ -1721,6 +1721,582 @@
           "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+youth+basketball+scrimmage+coaching"
         }
       ]
+    },
+    {
+      "id": "warmup-games",
+      "name": "9. Warm-Up Games",
+      "short_name": "Warm-Up Games",
+      "description": "High-energy dynamic movement, whistle-freeze discipline, and fun ball-handling games to start practice.",
+      "drills": [
+        {
+          "id": "wu-1a",
+          "level": 1,
+          "level_label": "Level 1 • Foundation",
+          "practice_window": "Practices 1–2",
+          "title": "Upward Dynamic Lines & Whistle Freeze",
+          "duration_min": 5,
+          "equipment": "Whistle (no ball needed)",
+          "setup": "Players line up along the sideline facing Coach across the court.",
+          "steps": [
+            "Complete 15 jumping jacks, 15 seconds of high knees, and 1 perimeter court jog (2 half-court laps if sharing a court).",
+            "Sprint across the court on Coach's signal, then backpedal back leaning slightly forward on the balls of the feet.",
+            "Blow whistle mid-rep—players must freeze in a low athletic stance with eyes on Coach within 2 seconds."
+          ],
+          "coaching_cue": "Lean slightly forward on the balls of your feet when backpedaling—and freeze with eyes on Coach at the whistle!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+dynamic+warm+up+drills+for+kids"
+        },
+        {
+          "id": "wu-1b",
+          "level": 1,
+          "level_label": "Level 1 • Foundation",
+          "practice_window": "Practices 1–2",
+          "title": "Sharks & Minnows Dribble Tag (Create Space)",
+          "duration_min": 6,
+          "equipment": "1 ball per minnow, 2 pinnies for sharks",
+          "setup": "Minnows line up on the baseline with basketballs; 2 Sharks start at half court.",
+          "steps": [
+            "On 'Go!', minnows dribble across half court keeping eyes up, arm bar up, and changing speed/direction to create space away from sharks.",
+            "Sharks slide their feet ('Guard With Your Feet') and try to legally tap a ball away without reaching across bodies.",
+            "Tagged players do 5 fingertip wraps on the sideline and rejoin the next wave."
+          ],
+          "coaching_cue": "Create space into open court, keep your arm bar up, and keep your eyes up!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+sharks+and+minnows+dribbling+game"
+        },
+        {
+          "id": "wu-2a",
+          "level": 2,
+          "level_label": "Level 2 • Movement & Control",
+          "practice_window": "Practices 3–4",
+          "title": "Red Light, Green Light, Jump-Stop & Pivot Warm-Up",
+          "duration_min": 6,
+          "equipment": "1 ball per player",
+          "setup": "Players spread out along the baseline with basketballs facing Coach.",
+          "steps": [
+            "Green Light: speed dribble forward; Yellow Light: low control dribble with arm bar; Red Light: two-foot jump stop into triple threat.",
+            "While frozen on Red Light, Coach calls 'Front Pivot!' or 'Reverse Pivot!' to warm up footwork before the next Green Light.",
+            "Switch to weak-hand-only dribbling on the return trip."
+          ],
+          "coaching_cue": "Land on two feet at the same time on Red Light and glue that pivot foot to the floor!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Upward+Sports+red+light+green+light+dribbling+drill"
+        },
+        {
+          "id": "wu-2b",
+          "level": 2,
+          "level_label": "Level 2 • Movement & Control",
+          "practice_window": "Practices 3–4",
+          "title": "Log Step, Lunges & Partner Chest-Pass Warm-Up",
+          "duration_min": 6,
+          "equipment": "1 ball per pair",
+          "setup": "From Week 2 Upward Warm-Up: Players line up on sideline, then pair up 8 feet apart.",
+          "steps": [
+            "Perform giant walking lunges across the court, 3 sets of 10-second straight-leg hamstring stretches, and fast sideways 'Log Steps' over an imaginary log.",
+            "Pair up 8 feet apart and complete 15 crisp chest passes and 15 bounce passes stepping toward the target with thumbs down.",
+            "Receivers show ten-finger targets and hop into 'ball in air/feet in air' jump stops."
+          ],
+          "coaching_cue": "High knees over the imaginary log, then step into every pass with thumbs down!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+warm+up+stretches+and+partner+passing"
+        },
+        {
+          "id": "wu-3a",
+          "level": 3,
+          "level_label": "Level 3 • Guided Pressure",
+          "practice_window": "Practices 5–6",
+          "title": "Dribble Knockout in the Paint",
+          "duration_min": 6,
+          "equipment": "1 ball per player",
+          "setup": "All players dribble simultaneously inside the free-throw lane boundaries.",
+          "steps": [
+            "Players protect their own low control dribble with an arm bar while trying to knock opponents' balls out of the paint.",
+            "If a ball goes out or a player double-dribbles, they complete 5 ball slams outside the lane and jump right back in.",
+            "Play two 90-second rounds."
+          ],
+          "coaching_cue": "Keep your body between defenders and the ball—head on a swivel!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+dribble+knockout+youth+basketball"
+        },
+        {
+          "id": "wu-3b",
+          "level": 3,
+          "level_label": "Level 3 • Guided Pressure",
+          "practice_window": "Practices 5–6",
+          "title": "High-Five Layup & Rebound Warm-Up Lines",
+          "duration_min": 6,
+          "equipment": "2 balls per 9-foot hoop",
+          "setup": "Two lines at the 45-degree wings (shooting line and rebounding line).",
+          "steps": [
+            "Shooters attack for a 2-step 'STEP-HOP-SHOOT' layup on the 9-foot rim while rebounders grab the ball above their head and outlet to the next shooter.",
+            "After passing, players jog past each other and give a high-five plus one positive cheer.",
+            "Switch shooting and rebounding sides after 3 minutes."
+          ],
+          "coaching_cue": "High energy, clean two-step layups, and loud encouragement for every teammate!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+youth+layup+warm+up+lines"
+        },
+        {
+          "id": "wu-4a",
+          "level": 4,
+          "level_label": "Level 4 • Game Situations",
+          "practice_window": "Practices 7–8+",
+          "title": "3-Player Full-Court Pass & Cut Weave Warm-Up",
+          "duration_min": 7,
+          "equipment": "2 balls",
+          "setup": "Three lines on the baseline (Middle, Left Wing, Right Wing).",
+          "steps": [
+            "Middle passes to a wing and sprints behind that player to fill the wide lane—creating space without dribbling.",
+            "Players land on quick jump stops before passing and finish at the 9-foot hoop with a 2-step layup.",
+            "Jog back along the sidelines to reset."
+          ],
+          "coaching_cue": "Pass, sprint behind your teammate to create space, and finish softly off the square!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+3+man+weave+drill+for+kids"
+        },
+        {
+          "id": "wu-4b",
+          "level": 4,
+          "level_label": "Level 4 • Game Situations",
+          "practice_window": "Practices 7–8+",
+          "title": "Musical Basketballs (Jump-Stop & Triple-Threat Scramble)",
+          "duration_min": 6,
+          "equipment": "1 fewer basketball than total players",
+          "setup": "Place basketballs inside the center circle; players jog or slide defensively around the 3-point arc.",
+          "steps": [
+            "While Coach claps or plays music, players perform defensive slides ('Guard With Your Feet') around the perimeter.",
+            "When Coach blows the whistle, players sprint in, secure a ball with strong hands, and land in a low triple-threat jump stop.",
+            "Players without a ball do 5 jumping jacks and everyone stays in for the next round."
+          ],
+          "coaching_cue": "Slide your feet on the perimeter, sprint to the ball, and land in triple threat with strong hands!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+fun+warm+up+games+for+youth+basketball"
+        }
+      ]
+    },
+    {
+      "id": "cooldown-games",
+      "name": "10. Cool-Down Games",
+      "short_name": "Cool-Down Games",
+      "description": "Low-heart-rate shooting touch, teamwork free throws, and circle stretches before Devotion & Green Practice Stars.",
+      "drills": [
+        {
+          "id": "cd-1a",
+          "level": 1,
+          "level_label": "Level 1 • Foundation",
+          "practice_window": "Practices 1–2",
+          "title": "Around-the-World BEEF Form Shooting Cool-Down",
+          "duration_min": 5,
+          "equipment": "5 flat spots, 2 balls per 9-foot hoop",
+          "setup": "Place 5 close spots (3–5 feet) in an arc around the 9-foot basket.",
+          "steps": [
+            "Players take slow, balanced BEEF form shots from Spot 1 to Spot 5 while catching their breath.",
+            "Focus on elbow alignment, eyes on the front of the rim, and freezing the wrist-snap follow-through until the ball bounces.",
+            "Encourage teammates after every shot."
+          ],
+          "coaching_cue": "Slow down your breathing, set your feet, and hold your follow-through in the cookie jar!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Upward+Sports+BEEF+form+shooting+drill"
+        },
+        {
+          "id": "cd-1b",
+          "level": 1,
+          "level_label": "Level 1 • Foundation",
+          "practice_window": "Practices 1–2",
+          "title": "Sitting / Kneeling Backspin Partner Catch",
+          "duration_min": 5,
+          "equipment": "1 ball per pair",
+          "setup": "Partners sit cross-legged or kneel on one knee 6 feet apart.",
+          "steps": [
+            "Without using legs, players focus 100% on fingertip placement, elbow under the ball, and snapping the wrist for straight backspin.",
+            "Shoot high rainbow arcs directly to partner's hands and freeze the follow-through.",
+            "Complete 10 slow, accurate reps each."
+          ],
+          "coaching_cue": "Watch the seam of the ball spin backward toward you—smooth elbow and wrist snap!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+seated+form+shooting+backspin+drill"
+        },
+        {
+          "id": "cd-2a",
+          "level": 2,
+          "level_label": "Level 2 • Movement & Control",
+          "practice_window": "Practices 3–4",
+          "title": "Team Free-Throw & High-Five Circle",
+          "duration_min": 5,
+          "equipment": "1 ball, 9-foot hoop",
+          "setup": "Players stand calmly around the free-throw lane while one shooter steps to the line.",
+          "steps": [
+            "Shooter takes a deep breath, uses a consistent 2-dribble BEEF routine, and shoots 1 free throw.",
+            "Whether it goes in or misses, teammates give positive encouragement and high-fives as the next player steps up.",
+            "See how many total makes the team can collect in 2 rounds."
+          ],
+          "coaching_cue": "Deep breath, knees bent, trust your BEEF routine, and cheer for your teammates!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+youth+free+throw+shooting+routine"
+        },
+        {
+          "id": "cd-2b",
+          "level": 2,
+          "level_label": "Level 2 • Movement & Control",
+          "practice_window": "Practices 3–4",
+          "title": "Slow Perimeter Fingertip Walk & Breathing",
+          "duration_min": 4,
+          "equipment": "1 ball per player",
+          "setup": "Players walk slowly single-file around the perimeter of the court.",
+          "steps": [
+            "Inhale through the nose for 4 steps while tapping the ball overhead with fingertips; exhale for 4 steps tapping at waist/knees.",
+            "Transition to gentle waist wraps around the body while walking slowly.",
+            "Gather at center circle for team huddle."
+          ],
+          "coaching_cue": "Quiet feet, soft fingertips, and slow deep breaths to cool down.",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+ball+handling+cool+down+drills"
+        },
+        {
+          "id": "cd-3a",
+          "level": 3,
+          "level_label": "Level 3 • Guided Pressure",
+          "practice_window": "Practices 5–6",
+          "title": "Smart-Shooting 50% Spot P-I-G",
+          "duration_min": 6,
+          "equipment": "2 balls per 9-foot hoop",
+          "setup": "Groups of 3–4 at a 9-foot hoop; shots may only be chosen from 'Smart Shooting' 50%+ zones (inside 10 feet).",
+          "steps": [
+            "First player chooses a high-percentage bank shot, close jumper, or layup; if made, the next player matches the same form and spot.",
+            "No wild half-court or off-balance heaves allowed—reinforcing Smart Shooting discipline.",
+            "Keep rounds quick and upbeat."
+          ],
+          "coaching_cue": "Smart Shooting only—pick a shot you can make 50% of the time with balanced BEEF form!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+youth+basketball+shooting+games"
+        },
+        {
+          "id": "cd-3b",
+          "level": 3,
+          "level_label": "Level 3 • Guided Pressure",
+          "practice_window": "Practices 5–6",
+          "title": "Knockout (Bump) — Hype Squad Edition",
+          "duration_min": 6,
+          "equipment": "2 balls per 9-foot hoop",
+          "setup": "Single-file line at the free-throw line or 10-foot paint line with 2 basketballs.",
+          "steps": [
+            "Player 1 shoots; as soon as Player 1 shoots, Player 2 may shoot and try to make their shot before Player 1.",
+            "Players who get bumped join the 'Hype Squad' beside the lane, cheering loudly for remaining teammates until 1 winner remains.",
+            "Play two fast rounds."
+          ],
+          "coaching_cue": "Use the backboard on your put-back—and Hype Squad, bring the encouragement!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+knockout+bump+basketball+game"
+        },
+        {
+          "id": "cd-4a",
+          "level": 4,
+          "level_label": "Level 4 • Game Situations",
+          "practice_window": "Practices 7–8+",
+          "title": "Team 10-Make Countdown Challenge",
+          "duration_min": 5,
+          "equipment": "2 balls, 9-foot hoop",
+          "setup": "Whole team spreads around high-percentage 4–8 foot spots inside the paint.",
+          "steps": [
+            "Working together as one unit, players rebound, pass cleanly, and shoot balanced BEEF shots to reach 10 total makes in 90 seconds.",
+            "Everyone counts every make aloud together ('1! 2! 3!... 10!').",
+            "Finish with a group cheer and circle stretch."
+          ],
+          "coaching_cue": "Rebound for your teammate, make crisp passes, and count every make together!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+team+shooting+challenge+for+kids"
+        },
+        {
+          "id": "cd-4b",
+          "level": 4,
+          "level_label": "Level 4 • Game Situations",
+          "practice_window": "Practices 7–8+",
+          "title": "Circle Stretch & Teammate Shout-Out Huddle",
+          "duration_min": 5,
+          "equipment": "Practice Cards & Green Practice Stars",
+          "setup": "Players sit in a circle at center court.",
+          "steps": [
+            "Hold gentle seated hamstring stretches, butterfly groin stretches, and cross-body shoulder stretches for 15 seconds each.",
+            "Go around the circle: each player names one skill they practiced or gives a shout-out to a teammate who showed great effort.",
+            "Lead Practice Devotion and hand out Practice Cards & Green Practice Stars."
+          ],
+          "coaching_cue": "Great leaders lift up their teammates—who did you see hustling today?",
+          "youtube_url": "https://www.youtube.com/results?search_query=Upward+Sports+post+practice+huddle+devotion"
+        }
+      ]
+    },
+    {
+      "id": "teamwork-games",
+      "name": "11. Teamwork Games",
+      "short_name": "Teamwork Games",
+      "description": "Communication, calling teammates' names, creating space for others, and unselfish pass-first basketball.",
+      "drills": [
+        {
+          "id": "tw-1a",
+          "level": 1,
+          "level_label": "Level 1 • Foundation",
+          "practice_window": "Practices 1–2",
+          "title": "Call-Your-Teammate's-Name Star Passing Streak",
+          "duration_min": 7,
+          "equipment": "1 ball per group of 4–5",
+          "setup": "4–5 players stand in a wide star/circle 10 feet apart.",
+          "steps": [
+            "Before passing, the passer must make eye contact and call out the receiver's name loudly.",
+            "Receiver shows ten ready fingers, catches with two hands, pivots cleanly, and calls the next teammate's name.",
+            "Track the team's longest streak of consecutive clean passes without a drop or silent pass."
+          ],
+          "coaching_cue": "Never throw a silent pass—say your teammate's name and look them in the eye!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+communication+passing+game+for+kids"
+        },
+        {
+          "id": "tw-1b",
+          "level": 1,
+          "level_label": "Level 1 • Foundation",
+          "practice_window": "Practices 1–2",
+          "title": "Pass, Follow & High-Five Relay",
+          "duration_min": 7,
+          "equipment": "2 balls",
+          "setup": "Two facing lines 10 feet apart on the court.",
+          "steps": [
+            "First player steps into a crisp chest or bounce pass, sprints across to give the receiver a high-five and 'Nice catch!', and joins the back of that line.",
+            "Receiver catches on a jump stop, passes back, and sprints across for a high-five.",
+            "See how many clean pass-and-high-five cycles the team completes in 2 minutes."
+          ],
+          "coaching_cue": "Step into your pass, sprint across, and encourage your teammate!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+teamwork+passing+relay+drill"
+        },
+        {
+          "id": "tw-2a",
+          "level": 2,
+          "level_label": "Level 2 • Movement & Control",
+          "practice_window": "Practices 3–4",
+          "title": "5-Pass \"Create Space\" Perimeter Challenge",
+          "duration_min": 8,
+          "equipment": "5 floor spots, 1 ball",
+          "setup": "5 offensive players spaced on the 5 perimeter spots (Point, 2 Wings, 2 Corners) against 2–3 passive defenders.",
+          "steps": [
+            "Players must complete 5 crisp passes around the perimeter while staying at least 10 feet apart ('no beehive basketball').",
+            "After passing, players either hold wide spacing or cut through and fill an empty spot to create space for a teammate.",
+            "On Pass #5, the open player shoots a Smart Shot (layup or close bank shot)."
+          ],
+          "coaching_cue": "Create space by staying spread out—don't bring your defender to the ball!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+5+out+spacing+teamwork+drill"
+        },
+        {
+          "id": "tw-2b",
+          "level": 2,
+          "level_label": "Level 2 • Movement & Control",
+          "practice_window": "Practices 3–4",
+          "title": "Rebound–Outlet–Layup 3-Player Chain",
+          "duration_min": 8,
+          "equipment": "2 balls, 9-foot hoop",
+          "setup": "Player 1 in paint (Rebounder), Player 2 at wing (Outlet), Player 3 at opposite wing (Cutter).",
+          "steps": [
+            "Coach tosses off the glass; Player 1 boxes out, grabs the rebound high, chins it, and outlets to Player 2.",
+            "Player 3 V-cuts toward the 9-foot hoop while Player 2 delivers a bounce pass for a 2-step layup.",
+            "All 3 players touch the ball on every rep; rotate positions 1 → 2 → 3."
+          ],
+          "coaching_cue": "Three players, three touches, one great layup—work together!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+3+player+rebound+outlet+layup+drill"
+        },
+        {
+          "id": "tw-3a",
+          "level": 3,
+          "level_label": "Level 3 • Guided Pressure",
+          "practice_window": "Practices 5–6",
+          "title": "Ultimate Basketball (Zero-Dribble Team Game)",
+          "duration_min": 10,
+          "equipment": "1 ball, pinnies",
+          "setup": "4v4 full-court or half-court game on 9-foot hoops with dribbling turned off.",
+          "steps": [
+            "Players advance the ball strictly by V-cutting open, catching on a jump stop, pivoting, and passing.",
+            "Every player on the offensive team must touch the ball at least once before shooting a layup or close bank shot.",
+            "Teaches kids that moving without the ball creates space faster than dribbling."
+          ],
+          "coaching_cue": "Pass and cut to create space—every teammate touches the ball before we shoot!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+ultimate+basketball+no+dribble+game"
+        },
+        {
+          "id": "tw-3b",
+          "level": 3,
+          "level_label": "Level 3 • Guided Pressure",
+          "practice_window": "Practices 5–6",
+          "title": "3v3 Everybody-Touches-It Half-Court Game",
+          "duration_min": 10,
+          "equipment": "1 ball, pinnies",
+          "setup": "3v3 half-court game on the 9-foot hoop.",
+          "steps": [
+            "A made basket only counts if all 3 offensive players touched the ball during that possession.",
+            "Limits individual ball-hogging and teaches players to relocate into open space.",
+            "Rotate squads every 3 minutes."
+          ],
+          "coaching_cue": "Move the ball, relocate into open space, and involve all three players!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+3v3+teamwork+passing+game"
+        },
+        {
+          "id": "tw-4a",
+          "level": 4,
+          "level_label": "Level 4 • Game Situations",
+          "practice_window": "Practices 7–8+",
+          "title": "4v4 Double-Points-for-Assists Scrimmage",
+          "duration_min": 12,
+          "equipment": "1 ball, pinnies",
+          "setup": "4v4 half-court or full-court scrimmage on 9-foot rims.",
+          "steps": [
+            "Any basket scored directly off a pass (assisted shot or layup) is worth 4 points; unassisted baskets are worth 2 points.",
+            "Passer and scorer point to each other after every assisted basket to celebrate teamwork.",
+            "Enforce half-court defense pickup and Smart Shooting."
+          ],
+          "coaching_cue": "Pass up a good shot to get a teammate a great shot!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+assist+bonus+scrimmage+game"
+        },
+        {
+          "id": "tw-4b",
+          "level": 4,
+          "level_label": "Level 4 • Game Situations",
+          "practice_window": "Practices 7–8+",
+          "title": "Bench Hype-Squad & Team Hustle Scrimmage",
+          "duration_min": 12,
+          "equipment": "1 ball, pinnies",
+          "setup": "4v4 live scrimmage with waiting players acting as active sideline coaches/encouragers.",
+          "steps": [
+            "Teams earn 1 bonus point every time they execute a clean defensive box-out, help rotation, or loud bench encouragement.",
+            "Substitutes check in smoothly at the Scorer's Table every 3 minutes.",
+            "Reinforces Upward Christ-like sportsmanship and team unity."
+          ],
+          "coaching_cue": "Whether you're on the court or on the bench, you're helping your team win!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Upward+Sports+teamwork+and+sportsmanship+scrimmage"
+        }
+      ]
+    },
+    {
+      "id": "rules-games",
+      "name": "12. Rules of Basketball Games",
+      "short_name": "Rules Games",
+      "description": "Active, game-based drills that teach court boundaries, traveling, double dribble, over-and-back, 5-sec inbounds, and fouls.",
+      "drills": [
+        {
+          "id": "ru-1a",
+          "level": 1,
+          "level_label": "Level 1 • Foundation",
+          "practice_window": "Practices 1–2",
+          "title": "Court Lines Simon Says (Boundaries & Zones)",
+          "duration_min": 6,
+          "equipment": "No ball needed",
+          "setup": "From Week 1 Upward Rules to Learn: Players start at center court.",
+          "steps": [
+            "Coach calls out court landmarks—'Baseline!', 'Sideline!', 'Free-Throw Line!', 'Inside the Paint/Lane!', 'Half-Court Line!'.",
+            "Players sprint to that line and freeze in triple threat; Coach briefly reinforces what happens there (out-of-bounds, 3-second lane, free throws).",
+            "Play 'Simon Says' trick rounds for listening focus."
+          ],
+          "coaching_cue": "Know every line on the court—step on the line with the ball and it's out of bounds!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+basketball+court+lines+and+rules+for+kids"
+        },
+        {
+          "id": "ru-1b",
+          "level": 1,
+          "level_label": "Level 1 • Foundation",
+          "practice_window": "Practices 1–2",
+          "title": "Referee Whistle Freeze: Traveling vs. Legal Pivot",
+          "duration_min": 7,
+          "equipment": "1 ball per player",
+          "setup": "From Week 2 Upward Rules to Learn: Players dribble around half court.",
+          "steps": [
+            "On Coach's whistle, players land on a two-foot jump stop and execute a 180-degree pivot without sliding the pivot foot.",
+            "Coach acts as referee—demonstrating legal pivots vs. Traveling (taking 3+ steps or lifting/returning pivot foot) and Double Dribbling (two-hand dribble or stop-and-restart).",
+            "Players yell 'Legal!' or 'Travel!' / 'Double Dribble!' as Coach demonstrates examples."
+          ],
+          "coaching_cue": "One pivot foot stays glued—and once you stop dribbling, you must pass, pivot, or shoot!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+traveling+and+double+dribble+rules+for+kids"
+        },
+        {
+          "id": "ru-2a",
+          "level": 2,
+          "level_label": "Level 2 • Movement & Control",
+          "practice_window": "Practices 3–4",
+          "title": "Half-Court Pickup & No Over-and-Back Game",
+          "duration_min": 8,
+          "equipment": "1 ball, 4 cones",
+          "setup": "Ball handler advances from the backcourt across the half-court line against a defender.",
+          "steps": [
+            "Defender waits behind the half-court line (teaching Upward's half-court defense rule—no backcourt pressing).",
+            "Once the dribbler crosses half court with both feet and the ball, they use a retreat dribble or crossover while staying in the frontcourt—learning not to step back over the half-court line (Over-and-Back).",
+            "Rotate offense and defense every rep."
+          ],
+          "coaching_cue": "Defense picks up at half court—and once offense crosses half court, never dribble back over the line!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+over+and+back+rule+explained+for+kids"
+        },
+        {
+          "id": "ru-2b",
+          "level": 2,
+          "level_label": "Level 2 • Movement & Control",
+          "practice_window": "Practices 3–4",
+          "title": "5-Second Inbound Beat-the-Clock Race",
+          "duration_min": 8,
+          "equipment": "1 ball, 4 cones",
+          "setup": "1 inbounder stands behind the baseline/sideline; 3 teammates set up inside the court.",
+          "steps": [
+            "Coach hands the ball to the inbounder and counts '1... 2... 3... 4... 5!' aloud with arm sweeps.",
+            "Teammates must V-cut open and catch the inbound pass before 5 seconds expires—without the inbounder stepping on the line.",
+            "Rotate the inbounder after every 2 reps."
+          ],
+          "coaching_cue": "Feet behind the line, V-cut open fast, and get it in before the ref's 5-second count!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+inbound+pass+5+second+rule+drill"
+        },
+        {
+          "id": "ru-3a",
+          "level": 3,
+          "level_label": "Level 3 • Guided Pressure",
+          "practice_window": "Practices 5–6",
+          "title": "Verticality \"Wall Up\" Zero-Foul Challenge",
+          "duration_min": 9,
+          "equipment": "1 ball",
+          "setup": "1 attacker drives from the elbow toward the 9-foot hoop against 1 defender in the paint.",
+          "steps": [
+            "Defender slides feet into position ('Guard With Your Feet') and jumps straight up with arms vertical ('Wall Up')—no slapping down or reaching.",
+            "Defense earns 2 points for a clean contest with zero foul; any reach-in or body bump awards 1 point to offense.",
+            "Teaches players how to play physical defense without fouling out."
+          ],
+          "coaching_cue": "Guard with your feet and jump straight up like a wall—keep your hands straight up!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+verticality+defense+without+fouling+drill"
+        },
+        {
+          "id": "ru-3b",
+          "level": 3,
+          "level_label": "Level 3 • Guided Pressure",
+          "practice_window": "Practices 5–6",
+          "title": "Free-Throw Lineup & Rim-Contact Box-Out Race",
+          "duration_min": 8,
+          "equipment": "1 ball, 9-foot hoop",
+          "setup": "Players fill official Upward free-throw lane spaces with 1 shooter at the line.",
+          "steps": [
+            "Players practice lining up in the exact alternating lane spaces and freezing until the ball hits the rim.",
+            "If anyone steps in early, Coach blows a lane-violation whistle and resets; on rim contact, players race to box out and rebound.",
+            "Rotate shooter and lane spots every 2 shots."
+          ],
+          "coaching_cue": "Freeze until the ball touches the rim—then step across and box out!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+free+throw+lane+rules+and+rebounding"
+        },
+        {
+          "id": "ru-4a",
+          "level": 4,
+          "level_label": "Level 4 • Game Situations",
+          "practice_window": "Practices 7–8+",
+          "title": "Scorer's Table Sub-In & Referee Restart Scrimmage",
+          "duration_min": 10,
+          "equipment": "1 ball, pinnies, whistle",
+          "setup": "Live 4v4 scrimmage with 2–3 subs waiting near the half-court Scorer's Table.",
+          "steps": [
+            "Every 2 minutes, Coach blows a dead-ball whistle; subs kneel at the Scorer's Table and wait for Coach's referee wave-in before entering.",
+            "Players practice immediately handing the ball to the ref on whistles and dropping back to half-court defense.",
+            "Builds smooth Saturday-game habits with zero confusion."
+          ],
+          "coaching_cue": "Kneel at the Scorer's Table, wait for the ref's wave-in, and find your matchup!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Upward+Sports+game+substitutions+and+rules"
+        },
+        {
+          "id": "ru-4b",
+          "level": 4,
+          "level_label": "Level 4 • Game Situations",
+          "practice_window": "Practices 7–8+",
+          "title": "Be-the-Ref Violation Spotter Scrimmage",
+          "duration_min": 10,
+          "equipment": "1 ball, pinnies, whistle",
+          "setup": "Live 4v4 or 5v5 scrimmage on 9-foot rims.",
+          "steps": [
+            "Coach officiates traveling, double dribble, out-of-bounds, over-and-back, and reaching fouls.",
+            "After a whistle, Coach asks a player on the floor to briefly name the rule ('Double dribble!' or 'Out of bounds!') before the inbound pass.",
+            "Turns rule learning into active player ownership."
+          ],
+          "coaching_cue": "Play clean fundamentals—land on two feet, pivot cleanly, and guard with your feet!",
+          "youtube_url": "https://www.youtube.com/results?search_query=Jr+NBA+basketball+rules+scrimmage+for+kids"
+        }
+      ]
     }
   ]
 }
