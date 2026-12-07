@@ -1303,6 +1303,7 @@
                 ${steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
               </ol>
               <div class="cue-pill"><strong>Coach Cue:</strong> ${escapeHtml(drill.coaching_cue)}</div>
+              ${drill.youtube_url ? `<div style="margin-top: 8px;"><a href="${escapeHtml(drill.youtube_url)}" target="_blank" rel="noopener noreferrer" style="font-size: 0.82rem; font-weight: 800; color: var(--accent-blue-text);">▶ Watch Jr. NBA / Upward Video Demo &nearr;</a></div>` : ''}
             </details>
 
             <button
