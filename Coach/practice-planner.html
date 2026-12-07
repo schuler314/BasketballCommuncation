@@ -25,6 +25,9 @@
       --accent-green: #16a34a;
       --accent-green-soft: rgba(22, 163, 74, 0.14);
       --accent-green-text: #15803d;
+      --accent-purple: #7c3aed;
+      --accent-purple-soft: rgba(124, 58, 237, 0.13);
+      --accent-purple-text: #6d28d9;
       --danger: #dc2626;
       --danger-soft: rgba(220, 38, 38, 0.12);
       --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.06);
@@ -55,6 +58,9 @@
       --accent-green: #22c55e;
       --accent-green-soft: rgba(34, 197, 94, 0.18);
       --accent-green-text: #86efac;
+      --accent-purple: #a78bfa;
+      --accent-purple-soft: rgba(167, 139, 250, 0.18);
+      --accent-purple-text: #ddd6fe;
       --danger: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.18);
       --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.35);
@@ -156,9 +162,14 @@
       transition: all 0.15s ease;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       border-color: var(--accent-orange);
       background: var(--bg-surface-alt);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -212,10 +223,15 @@
       font-size: 0.8rem;
     }
 
+    .btn-xs {
+      padding: 4px 8px;
+      font-size: 0.75rem;
+    }
+
     .btn-icon {
-      padding: 6px 8px;
+      padding: 5px 8px;
       font-size: 0.82rem;
-      min-width: 30px;
+      min-width: 28px;
     }
 
     /* Container */
@@ -232,7 +248,7 @@
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .view-tabs {
@@ -297,6 +313,117 @@
       padding: 5px 9px;
       border-radius: 6px;
       cursor: pointer;
+    }
+
+    /* TOP ANCHORS: 3 BIG IDEAS & CLASSROOM RULES */
+    .anchors-wrapper {
+      margin-bottom: 16px;
+    }
+
+    .anchors-bar-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .anchors-bar-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .anchors-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .anchors-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .anchor-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .anchor-card.big-ideas-card {
+      border-top: 3px solid var(--accent-orange);
+    }
+
+    .anchor-card.rules-card {
+      border-top: 3px solid var(--accent-blue);
+    }
+
+    .anchor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .anchor-head h3 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ideas-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .idea-row {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.83rem;
+      line-height: 1.38;
+    }
+
+    .idea-tag {
+      display: inline-block;
+      font-weight: 800;
+      color: var(--accent-orange-text);
+      margin-right: 4px;
+    }
+
+    .rules-list {
+      margin-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    .rules-list li strong {
+      color: var(--text-primary);
+    }
+
+    .rules-edit-area {
+      width: 100%;
+      min-height: 108px;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.83rem;
+      line-height: 1.45;
+      margin-bottom: 8px;
     }
 
     /* Main Panel Card */
@@ -484,18 +611,19 @@
     .board-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
 
     .drill-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       box-shadow: var(--shadow-xs);
+      transition: transform 0.12s ease, border-color 0.15s ease, opacity 0.15s ease;
     }
 
     .drill-card.custom-card {
@@ -504,6 +632,20 @@
 
     .drill-card.library-card-on-board {
       border-left: 4px solid var(--accent-orange);
+    }
+
+    .drill-card.is-collapsed {
+      padding: 10px 14px;
+      gap: 0;
+    }
+
+    .drill-card.dragging {
+      opacity: 0.48;
+      border-color: var(--accent-orange);
+    }
+
+    .drill-card.drag-over {
+      border-top: 3px solid var(--accent-orange);
     }
 
     .card-meta-row {
@@ -517,8 +659,36 @@
     .badge-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: wrap;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .drag-handle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .drag-handle:hover {
+      border-color: var(--accent-orange);
+      color: var(--text-primary);
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
     }
 
     .order-badge {
@@ -528,6 +698,14 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .collapsed-title-inline {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      cursor: pointer;
     }
 
     .level-badge {
@@ -546,10 +724,37 @@
       color: var(--accent-blue-text);
     }
 
+    .theme-pill {
+      background: var(--accent-purple-soft);
+      color: var(--accent-purple-text);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .theme-select-inline {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-purple-text);
+      cursor: pointer;
+    }
+
     .meta-text {
       font-size: 0.78rem;
       color: var(--text-muted);
       font-weight: 600;
+    }
+
+    .card-header-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .drill-title {
@@ -644,7 +849,7 @@
 
     .board-note-input {
       width: 100%;
-      min-height: 54px;
+      min-height: 50px;
       resize: vertical;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -661,11 +866,11 @@
     }
 
     .duration-inline {
-      width: 54px;
+      width: 50px;
       background: var(--bg-surface-alt);
       border: 1px solid var(--border-subtle);
       border-radius: 6px;
-      padding: 3px 6px;
+      padding: 3px 5px;
       font-size: 0.8rem;
       font-weight: 800;
       text-align: center;
@@ -678,7 +883,7 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      padding-top: 4px;
+      padding-top: 6px;
       border-top: 1px solid var(--border-subtle);
     }
 
@@ -775,6 +980,7 @@
     }
 
     .form-field input,
+    .form-field select,
     .form-field textarea {
       background: var(--bg-surface-alt);
       border: 1px solid var(--border-subtle);
@@ -785,6 +991,7 @@
     }
 
     .form-field input:focus,
+    .form-field select:focus,
     .form-field textarea:focus {
       outline: none;
       border-color: var(--accent-orange);
@@ -862,6 +1069,9 @@
       .view-tabs,
       .board-toolbar-actions,
       .card-footer-actions,
+      .drag-handle,
+      .card-header-controls .btn,
+      .anchors-bar-toggle,
       .modal-backdrop,
       .toast {
         display: none !important;
@@ -876,7 +1086,7 @@
       .brand h1, .brand p {
         color: #000000 !important;
       }
-      .panel, .drill-card, .meter-card, .notes-box, .board-details {
+      .panel, .drill-card, .meter-card, .notes-box, .board-details, .anchor-card, .idea-row {
         background: #ffffff !important;
         color: #000000 !important;
         border-color: #cccccc !important;
@@ -916,7 +1126,7 @@
           📋 Practice Board (<span id="boardCountBadge">0</span>)
         </button>
         <button type="button" class="tab-btn" id="tabLibraryBtn" role="tab" aria-selected="false">
-          🏀 8-Category Skill Library
+          🏀 12-Category Skill &amp; Game Library
         </button>
       </div>
 
@@ -940,14 +1150,67 @@
       </div>
     </div>
 
+    <!-- TOP ANCHORS ABOVE THE BOARD: 3 BIG IDEAS + CLASSROOM RULES -->
+    <section class="anchors-wrapper" id="topAnchorsWrapper">
+      <div class="anchors-bar-toggle">
+        <span class="anchors-bar-label">Season Themes &amp; Gym Ground Rules</span>
+        <button type="button" class="btn btn-xs" id="toggleAnchorsBtn">Hide Top Reference &#9652;</button>
+      </div>
+
+      <div class="anchors-grid" id="anchorsGrid">
+        <!-- Card 1: The 3 Big Ideas -->
+        <div class="anchor-card big-ideas-card">
+          <div class="anchor-head">
+            <h3>🎯 The 3 Big Ideas (All Practices &amp; Skills)</h3>
+          </div>
+          <div class="ideas-list">
+            <div class="idea-row">
+              <span class="idea-tag">1. Create Space:</span>
+              Outrun your defender, V-cut, fake, or pass &amp; cut away to create space for a teammate—no "beehive basketball."
+            </div>
+            <div class="idea-row">
+              <span class="idea-tag">2. Smart Shooting:</span>
+              Only take shots you can make at least 50% of the time—layups, close bank shots, and balanced BEEF shots with feet set.
+            </div>
+            <div class="idea-row">
+              <span class="idea-tag">3. Guard With Your Feet:</span>
+              Sprint back past half court, stay low, slide your feet, and contest straight up—never reach or slap with your arms.
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Classroom / Gym Rules -->
+        <div class="anchor-card rules-card">
+          <div class="anchor-head">
+            <h3>📋 Gym &amp; Classroom Rules</h3>
+            <button type="button" class="btn btn-xs" id="editRulesBtn">Edit Rules</button>
+          </div>
+          <div id="rulesDisplayBox">
+            <ol class="rules-list" id="classroomRulesList"></ol>
+          </div>
+          <div id="rulesEditBox" class="hidden">
+            <textarea id="rulesEditTextarea" class="rules-edit-area" placeholder="Enter one rule per line..."></textarea>
+            <div style="display:flex; gap:8px; justify-content:flex-end;">
+              <button type="button" class="btn btn-xs" id="resetRulesBtn">Reset Defaults</button>
+              <button type="button" class="btn btn-xs" id="cancelRulesBtn">Cancel</button>
+              <button type="button" class="btn btn-primary btn-xs" id="saveRulesBtn">Save Rules</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- VIEW 1: PRACTICE BOARD -->
     <section id="boardView" class="panel">
       <div class="panel-header">
         <div>
           <h2>Practice Plan for <span id="boardDateHeading">Mon, Dec 7, 2026</span></h2>
-          <p>Add drills from the 8-category library, create your own quick custom cards, and jot down coach notes on any card.</p>
+          <p>Drag cards by <strong>&#10495;</strong> or tap <strong>&uarr;/&darr;</strong> to reorder, collapse cards during practice, and add notes.</p>
         </div>
         <div class="board-toolbar-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="collapseAllBtn" title="Collapse or expand all cards on the board">
+            Collapse All
+          </button>
           <button type="button" class="btn btn-blue btn-sm" id="openCustomModalBtn">
             + Create Custom Card
           </button>
@@ -976,12 +1239,12 @@
       <div id="boardContainer" class="board-list"></div>
     </section>
 
-    <!-- VIEW 2: 8-CATEGORY SKILL LIBRARY -->
+    <!-- VIEW 2: 12-CATEGORY SKILL & GAME LIBRARY -->
     <section id="libraryView" class="panel hidden">
       <div class="panel-header">
         <div>
-          <h2>8 Basketball Skill Categories (Scaffolded Levels 1–4)</h2>
-          <p>Select a category and progression level, then add drills directly to <strong id="libTargetDateText">Mon, Dec 7, 2026</strong>.</p>
+          <h2>12 Skill &amp; Game Categories (Scaffolded Levels 1–4)</h2>
+          <p>Select a category and progression level, then add drills or games directly to <strong id="libTargetDateText">Mon, Dec 7, 2026</strong>.</p>
         </div>
         <button type="button" class="btn btn-sm" id="backToBoardBtn">&larr; Back to Practice Board</button>
       </div>
@@ -1022,9 +1285,19 @@
           </div>
 
           <div class="form-field">
-            <label for="customDurationInput">Duration in Minutes (optional)</label>
-            <input type="number" id="customDurationInput" min="0" max="60" placeholder="5" />
+            <label for="customBigIdeaSelect">Big Idea Theme (optional)</label>
+            <select id="customBigIdeaSelect">
+              <option value="">None</option>
+              <option value="Create Space">1. Create Space</option>
+              <option value="Smart Shooting">2. Smart Shooting</option>
+              <option value="Guard With Your Feet">3. Guard With Your Feet</option>
+            </select>
           </div>
+        </div>
+
+        <div class="form-field">
+          <label for="customDurationInput">Duration in Minutes (optional)</label>
+          <input type="number" id="customDurationInput" min="0" max="60" placeholder="5" />
         </div>
 
         <div class="form-field">
@@ -1060,12 +1333,22 @@
   <script>
     const STORAGE_KEY = 'upward_practice_plans_v2';
     const THEME_KEY = 'coach_portal_theme';
+    const RULES_KEY = 'upward_classroom_rules_v1';
+    const ANCHORS_VISIBLE_KEY = 'upward_anchors_visible_v1';
+
+    const DEFAULT_CLASSROOM_RULES = [
+      'Whistle = Freeze: Stop immediately, hold basketballs still, and put eyes on Coach.',
+      'Hustle Everywhere: Jog in and out of drills and water breaks—no walking.',
+      'Encourage Teammates: High-fives and positive words only (Christ-like sportsmanship).',
+      'Listen First & Try Your Best: Hands off balls while Coach explains, then give 100%.'
+    ];
 
     let drillsData = { levels: [], categories: [] };
     let selectedCategoryId = 'ball-handling';
     let selectedLevel = 0; // 0 = All Levels
     let currentDate = '2026-12-07';
     let plansByDate = loadPlans();
+    let classroomRules = loadRules();
 
     function loadPlans() {
       try {
@@ -1080,7 +1363,25 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(plansByDate));
       } catch (e) {
-        console.warn('Could not save to localStorage', e);
+        console.warn('Could not save plans to localStorage', e);
+      }
+    }
+
+    function loadRules() {
+      try {
+        const raw = localStorage.getItem(RULES_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_CLASSROOM_RULES];
+      } catch (e) {
+        return [...DEFAULT_CLASSROOM_RULES];
+      }
+    }
+
+    function saveRules() {
+      try {
+        localStorage.setItem(RULES_KEY, JSON.stringify(classroomRules));
+      } catch (e) {
+        console.warn('Could not save rules', e);
       }
     }
 
@@ -1132,15 +1433,82 @@
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
 
+    // Top Reference Strip (3 Big Ideas & Classroom Rules)
+    const anchorsGrid = document.getElementById('anchorsGrid');
+    const toggleAnchorsBtn = document.getElementById('toggleAnchorsBtn');
+
+    function setAnchorsVisibility(visible) {
+      anchorsGrid.classList.toggle('hidden', !visible);
+      toggleAnchorsBtn.innerHTML = visible ? 'Hide Top Reference &#9652;' : 'Show Big Ideas &amp; Rules &#9662;';
+      localStorage.setItem(ANCHORS_VISIBLE_KEY, visible ? '1' : '0');
+    }
+
+    toggleAnchorsBtn.addEventListener('click', () => {
+      const currentlyVisible = !anchorsGrid.classList.contains('hidden');
+      setAnchorsVisibility(!currentlyVisible);
+    });
+
+    function renderClassroomRules() {
+      const listEl = document.getElementById('classroomRulesList');
+      listEl.innerHTML = classroomRules.map(rule => {
+        const colonIdx = rule.indexOf(':');
+        if (colonIdx > 0 && colonIdx < 32) {
+          const lead = rule.slice(0, colonIdx + 1);
+          const rest = rule.slice(colonIdx + 1);
+          return `<li><strong>${escapeHtml(lead)}</strong>${escapeHtml(rest)}</li>`;
+        }
+        return `<li>${escapeHtml(rule)}</li>`;
+      }).join('');
+    }
+
+    const rulesDisplayBox = document.getElementById('rulesDisplayBox');
+    const rulesEditBox = document.getElementById('rulesEditBox');
+    const rulesEditTextarea = document.getElementById('rulesEditTextarea');
+
+    document.getElementById('editRulesBtn').addEventListener('click', () => {
+      rulesEditTextarea.value = classroomRules.join('\n');
+      rulesDisplayBox.classList.add('hidden');
+      rulesEditBox.classList.remove('hidden');
+      rulesEditTextarea.focus();
+    });
+
+    document.getElementById('cancelRulesBtn').addEventListener('click', () => {
+      rulesEditBox.classList.add('hidden');
+      rulesDisplayBox.classList.remove('hidden');
+    });
+
+    document.getElementById('resetRulesBtn').addEventListener('click', () => {
+      classroomRules = [...DEFAULT_CLASSROOM_RULES];
+      rulesEditTextarea.value = classroomRules.join('\n');
+      saveRules();
+      renderClassroomRules();
+      showToast('Reset default gym rules');
+    });
+
+    document.getElementById('saveRulesBtn').addEventListener('click', () => {
+      const lines = rulesEditTextarea.value
+        .split(/\r?\n/)
+        .map(l => l.replace(/^\d+[\.\)]\s*/, '').trim())
+        .filter(Boolean);
+      classroomRules = lines.length ? lines : [...DEFAULT_CLASSROOM_RULES];
+      saveRules();
+      renderClassroomRules();
+      rulesEditBox.classList.add('hidden');
+      rulesDisplayBox.classList.remove('hidden');
+      showToast('Gym & classroom rules saved');
+    });
+
     // View switching
     const tabBoardBtn = document.getElementById('tabBoardBtn');
     const tabLibraryBtn = document.getElementById('tabLibraryBtn');
     const boardView = document.getElementById('boardView');
     const libraryView = document.getElementById('libraryView');
+    const topAnchorsWrapper = document.getElementById('topAnchorsWrapper');
 
     function switchView(view) {
       const isBoard = view === 'board';
       boardView.classList.toggle('hidden', !isBoard);
+      topAnchorsWrapper.classList.toggle('hidden', !isBoard);
       libraryView.classList.toggle('hidden', isBoard);
       tabBoardBtn.classList.toggle('active', isBoard);
       tabLibraryBtn.classList.toggle('active', !isBoard);
@@ -1197,6 +1565,10 @@
         remEl.style.color = 'var(--danger)';
         fillEl.classList.add('over');
       }
+
+      const collapseBtn = document.getElementById('collapseAllBtn');
+      const allCollapsed = plan.length > 0 && plan.every(item => item.collapsed);
+      collapseBtn.textContent = allCollapsed ? 'Expand All' : 'Collapse All';
     }
 
     function renderBoard() {
@@ -1208,10 +1580,10 @@
         container.innerHTML = `
           <div class="empty-state">
             <h3>No activities scheduled for ${escapeHtml(formatDisplayDate(currentDate))} yet</h3>
-            <p>Add drills from the 8-Category Skill Library or create a quick custom card for your team meeting, warm-up, devotion, or scrimmage.</p>
+            <p>Add drills or games from the 12-Category Library or create a quick custom card for your team meeting, warm-up, devotion, or scrimmage.</p>
             <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
               <button type="button" class="btn btn-blue" onclick="openCustomModal()">+ Create Custom Card</button>
-              <button type="button" class="btn btn-primary" onclick="switchView('library')">Browse 8-Category Skill Library</button>
+              <button type="button" class="btn btn-primary" onclick="switchView('library')">Browse 12-Category Library</button>
             </div>
           </div>
         `;
@@ -1222,19 +1594,35 @@
         const steps = Array.isArray(item.steps) ? item.steps : [];
         const hasDetails = steps.length > 0 || Boolean(item.coaching_cue) || Boolean(item.youtube_url);
         const isCustom = Boolean(item.isCustom);
+        const isCollapsed = Boolean(item.collapsed);
         const badgeText = isCustom
           ? (item.customTag || 'Custom Card')
           : `${item.level_label || 'Drill'}${item.practice_window ? ' • ' + item.practice_window : ''}`;
 
         return `
-          <article class="drill-card ${isCustom ? 'custom-card' : 'library-card-on-board'}">
+          <article class="drill-card ${isCustom ? 'custom-card' : 'library-card-on-board'} ${isCollapsed ? 'is-collapsed' : ''}" data-index="${idx}">
             <div class="card-meta-row">
               <div class="badge-group">
+                <span class="drag-handle" title="Drag up or down to reorder" data-drag-idx="${idx}">&#10495;</span>
                 <span class="order-badge">#${idx + 1}</span>
-                <span class="level-badge ${isCustom ? 'custom' : ''}">${escapeHtml(badgeText)}</span>
-                ${item.equipment ? `<span class="meta-text">• ${escapeHtml(item.equipment)}</span>` : ''}
+                ${isCollapsed ? `
+                  <span class="collapsed-title-inline" onclick="toggleCardCollapse(${idx})">${escapeHtml(item.title || 'Custom Activity')}</span>
+                  <span class="level-badge ${isCustom ? 'custom' : ''}">${escapeHtml(badgeText)}</span>
+                  ${item.bigIdea ? `<span class="theme-pill">🎯 ${escapeHtml(item.bigIdea)}</span>` : ''}
+                  ${item.notes ? `<span class="meta-text" title="${escapeHtml(item.notes)}">📝 Note</span>` : ''}
+                ` : `
+                  <span class="level-badge ${isCustom ? 'custom' : ''}">${escapeHtml(badgeText)}</span>
+                  <select class="theme-select-inline" title="Link to one of the 3 Big Ideas" onchange="updateCardBigIdea(${idx}, this.value)">
+                    <option value="" ${!item.bigIdea ? 'selected' : ''}>🎯 Big Idea: None</option>
+                    <option value="Create Space" ${item.bigIdea === 'Create Space' ? 'selected' : ''}>🎯 1. Create Space</option>
+                    <option value="Smart Shooting" ${item.bigIdea === 'Smart Shooting' ? 'selected' : ''}>🎯 2. Smart Shooting</option>
+                    <option value="Guard With Your Feet" ${item.bigIdea === 'Guard With Your Feet' ? 'selected' : ''}>🎯 3. Guard With Your Feet</option>
+                  </select>
+                  ${item.equipment ? `<span class="meta-text">• ${escapeHtml(item.equipment)}</span>` : ''}
+                `}
               </div>
-              <div style="display:flex; align-items:center; gap:6px;">
+
+              <div class="card-header-controls">
                 <input
                   type="number"
                   class="duration-inline"
@@ -1244,58 +1632,147 @@
                   title="Edit minutes"
                   onchange="updateCardDuration(${idx}, this.value)"
                 />
-                <span class="meta-text">min</span>
-              </div>
-            </div>
-
-            <h3 class="drill-title">${escapeHtml(item.title || 'Custom Activity')}</h3>
-            ${item.setup ? `<p class="drill-setup">${escapeHtml(item.setup)}</p>` : ''}
-
-            ${hasDetails ? `
-              <details class="board-details" ${isCustom ? 'open' : ''}>
-                <summary>View Steps &amp; Coaching Cue ${steps.length ? `(${steps.length} steps)` : ''} &#9662;</summary>
-                ${steps.length ? `
-                  <ol class="board-steps">
-                    ${steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
-                  </ol>
-                ` : ''}
-                ${item.coaching_cue ? `<div class="cue-pill"><strong>Coach Cue:</strong> ${escapeHtml(item.coaching_cue)}</div>` : ''}
-                ${item.youtube_url ? `
-                  <div>
-                    <a href="${escapeHtml(item.youtube_url)}" target="_blank" rel="noopener noreferrer" class="yt-link">
-                      &#9654; Watch Jr. NBA / Upward Video Demo &nearr;
-                    </a>
-                  </div>
-                ` : ''}
-              </details>
-            ` : ''}
-
-            <div class="notes-box">
-              <div class="notes-header">
-                <span>📝 Coach Notes</span>
-                <span class="save-status" id="saveStatus-${idx}">Saved ✓</span>
-              </div>
-              <textarea
-                class="board-note-input"
-                placeholder="Add your own notes for this card (player groupings, court setup, reminders, verse)..."
-                oninput="updateCardNotes(${idx}, this.value)"
-              >${escapeHtml(item.notes || '')}</textarea>
-            </div>
-
-            <div class="card-footer-actions">
-              <div style="display:flex; gap:6px;">
+                <span class="meta-text" style="margin-right:4px;">min</span>
                 <button type="button" class="btn btn-icon" title="Move Up" ${idx === 0 ? 'disabled' : ''} onclick="moveCard(${idx}, -1)">&uarr;</button>
                 <button type="button" class="btn btn-icon" title="Move Down" ${idx === plan.length - 1 ? 'disabled' : ''} onclick="moveCard(${idx}, 1)">&darr;</button>
-                <button type="button" class="btn btn-sm" onclick="duplicateCard(${idx})">Duplicate</button>
+                <button type="button" class="btn btn-icon" title="${isCollapsed ? 'Expand card' : 'Collapse card'}" onclick="toggleCardCollapse(${idx})">
+                  ${isCollapsed ? '&#9656;' : '&#9662;'}
+                </button>
               </div>
-              <button type="button" class="btn btn-danger btn-sm" onclick="removeCard(${idx})">Remove</button>
             </div>
+
+            ${!isCollapsed ? `
+              <h3 class="drill-title">${escapeHtml(item.title || 'Custom Activity')}</h3>
+              ${item.setup ? `<p class="drill-setup">${escapeHtml(item.setup)}</p>` : ''}
+
+              ${hasDetails ? `
+                <details class="board-details" ${isCustom ? 'open' : ''}>
+                  <summary>View Steps &amp; Coaching Cue ${steps.length ? `(${steps.length} steps)` : ''} &#9662;</summary>
+                  ${steps.length ? `
+                    <ol class="board-steps">
+                      ${steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+                    </ol>
+                  ` : ''}
+                  ${item.coaching_cue ? `<div class="cue-pill"><strong>Coach Cue:</strong> ${escapeHtml(item.coaching_cue)}</div>` : ''}
+                  ${item.youtube_url ? `
+                    <div>
+                      <a href="${escapeHtml(item.youtube_url)}" target="_blank" rel="noopener noreferrer" class="yt-link">
+                        &#9654; Watch Jr. NBA / Upward Video Demo &nearr;
+                      </a>
+                    </div>
+                  ` : ''}
+                </details>
+              ` : ''}
+
+              <div class="notes-box">
+                <div class="notes-header">
+                  <span>📝 Coach Notes</span>
+                  <span class="save-status" id="saveStatus-${idx}">Saved ✓</span>
+                </div>
+                <textarea
+                  class="board-note-input"
+                  placeholder="Add your own notes for this card (player groupings, court setup, reminders, verse)..."
+                  oninput="updateCardNotes(${idx}, this.value)"
+                >${escapeHtml(item.notes || '')}</textarea>
+              </div>
+
+              <div class="card-footer-actions">
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn btn-sm" onclick="duplicateCard(${idx})">Duplicate</button>
+                  <button type="button" class="btn btn-sm" onclick="toggleCardCollapse(${idx})">Collapse Card</button>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" onclick="removeCard(${idx})">Remove</button>
+              </div>
+            ` : ''}
           </article>
         `;
       }).join('');
+
+      attachPointerDragHandlers();
+    }
+
+    // Touch & Mouse Pointer Drag-and-Drop Reordering
+    function attachPointerDragHandlers() {
+      const container = document.getElementById('boardContainer');
+      const handles = container.querySelectorAll('.drag-handle');
+
+      handles.forEach(handle => {
+        handle.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          const fromIdx = Number(handle.getAttribute('data-drag-idx'));
+          const cards = Array.from(container.querySelectorAll('.drill-card'));
+          const sourceCard = cards[fromIdx];
+          if (!sourceCard) return;
+
+          let targetIdx = fromIdx;
+          sourceCard.classList.add('dragging');
+          handle.setPointerCapture(e.pointerId);
+
+          function onPointerMove(moveEvent) {
+            const y = moveEvent.clientY;
+            cards.forEach(c => c.classList.remove('drag-over'));
+            for (let i = 0; i < cards.length; i++) {
+              const rect = cards[i].getBoundingClientRect();
+              const mid = rect.top + rect.height / 2;
+              if (y < mid) {
+                targetIdx = i;
+                cards[i].classList.add('drag-over');
+                return;
+              }
+            }
+            targetIdx = cards.length - 1;
+            cards[targetIdx].classList.add('drag-over');
+          }
+
+          function onPointerUp() {
+            handle.removeEventListener('pointermove', onPointerMove);
+            handle.removeEventListener('pointerup', onPointerUp);
+            handle.removeEventListener('pointercancel', onPointerUp);
+            cards.forEach(c => c.classList.remove('dragging', 'drag-over'));
+
+            if (targetIdx !== fromIdx) {
+              const plan = getCurrentPlan();
+              const [moved] = plan.splice(fromIdx, 1);
+              plan.splice(targetIdx, 0, moved);
+              savePlans();
+              renderBoard();
+              showToast(`Moved to #${targetIdx + 1}`);
+            }
+          }
+
+          handle.addEventListener('pointermove', onPointerMove);
+          handle.addEventListener('pointerup', onPointerUp);
+          handle.addEventListener('pointercancel', onPointerUp);
+        });
+      });
     }
 
     // Board Card Mutations
+    window.toggleCardCollapse = function(idx) {
+      const plan = getCurrentPlan();
+      if (!plan[idx]) return;
+      plan[idx].collapsed = !plan[idx].collapsed;
+      savePlans();
+      renderBoard();
+    };
+
+    document.getElementById('collapseAllBtn').addEventListener('click', () => {
+      const plan = getCurrentPlan();
+      if (plan.length === 0) return;
+      const allCollapsed = plan.every(item => item.collapsed);
+      plan.forEach(item => { item.collapsed = !allCollapsed; });
+      savePlans();
+      renderBoard();
+    });
+
+    window.updateCardBigIdea = function(idx, value) {
+      const plan = getCurrentPlan();
+      if (!plan[idx]) return;
+      plan[idx].bigIdea = value;
+      savePlans();
+      showToast(value ? `Tagged: ${value}` : 'Theme cleared');
+    };
+
     window.updateCardNotes = function(idx, value) {
       const plan = getCurrentPlan();
       if (!plan[idx]) return;
@@ -1369,6 +1846,8 @@
         ...JSON.parse(JSON.stringify(drill)),
         uid: 'lib-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         isCustom: false,
+        collapsed: false,
+        bigIdea: '',
         notes: ''
       });
       savePlans();
@@ -1414,6 +1893,7 @@
       e.preventDefault();
       const rawTitle = document.getElementById('customTitleInput').value.trim();
       const rawTag = document.getElementById('customTagInput').value.trim();
+      const rawBigIdea = document.getElementById('customBigIdeaSelect').value;
       const rawDur = document.getElementById('customDurationInput').value.trim();
       const rawSetup = document.getElementById('customSetupInput').value.trim();
       const rawSteps = document.getElementById('customStepsInput').value.trim();
@@ -1427,8 +1907,10 @@
       const newCard = {
         uid: 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         isCustom: true,
+        collapsed: false,
         title: rawTitle || 'Custom Activity',
         customTag: rawTag || 'Custom',
+        bigIdea: rawBigIdea,
         duration_min: rawDur === '' ? 5 : Math.max(0, Number(rawDur) || 0),
         setup: rawSetup,
         steps: parsedSteps,
@@ -1443,7 +1925,7 @@
       showToast(`Added "${newCard.title}"`);
     });
 
-    // Render 8-Category Skill Library
+    // Render 12-Category Skill & Game Library
     function renderLibrary() {
       const catGrid = document.getElementById('categoryGrid');
       const levelPills = document.getElementById('levelPills');
@@ -1460,7 +1942,7 @@
         return `
           <button type="button" class="cat-card-btn ${active ? 'active' : ''}" onclick="selectCategory('${escapeHtml(cat.id)}')">
             <strong>${escapeHtml(cat.name)}</strong>
-            <span>4 scaffolded levels (${cat.drills.length} drills)</span>
+            <span>4 scaffolded levels (${cat.drills.length} items)</span>
           </button>
         `;
       }).join('');
@@ -1535,6 +2017,10 @@
     async function init() {
       const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
       applyTheme(savedTheme);
+
+      const savedAnchorsVis = localStorage.getItem(ANCHORS_VISIBLE_KEY);
+      setAnchorsVisibility(savedAnchorsVis !== '0');
+      renderClassroomRules();
       setActiveDate(currentDate);
 
       try {
