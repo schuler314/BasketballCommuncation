@@ -20,7 +20,8 @@
       --accent-orange-soft: rgba(249, 115, 22, 0.14);
       --accent-orange-text: #c2410c;
       --accent-blue: #2563eb;
-      --accent-blue-soft: rgba(37, 99, 235, 0.12);
+      --accent-blue-soft: rgba(37, 99, 235, 0.08);
+      --accent-blue-border: rgba(37, 99, 235, 0.45);
       --accent-blue-text: #1d4ed8;
       --accent-green: #16a34a;
       --accent-green-soft: rgba(22, 163, 74, 0.14);
@@ -53,7 +54,8 @@
       --accent-orange-soft: rgba(249, 115, 22, 0.18);
       --accent-orange-text: #fdba74;
       --accent-blue: #3b82f6;
-      --accent-blue-soft: rgba(59, 130, 246, 0.18);
+      --accent-blue-soft: rgba(59, 130, 246, 0.11);
+      --accent-blue-border: rgba(59, 130, 246, 0.5);
       --accent-blue-text: #93c5fd;
       --accent-green: #22c55e;
       --accent-green-soft: rgba(34, 197, 94, 0.18);
@@ -178,7 +180,7 @@
       color: #ffffff;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--accent-orange-hover);
       border-color: var(--accent-orange-hover);
       color: #ffffff;
@@ -190,7 +192,7 @@
       color: #ffffff;
     }
 
-    .btn-blue:hover {
+    .btn-blue:hover:not(:disabled) {
       filter: brightness(1.08);
       color: #ffffff;
     }
@@ -201,7 +203,7 @@
       color: #f8fafc;
     }
 
-    .btn-ghost-dark:hover {
+    .btn-ghost-dark:hover:not(:disabled) {
       background: rgba(255, 255, 255, 0.16);
       border-color: var(--accent-orange);
       color: #ffffff;
@@ -213,7 +215,7 @@
       background: var(--danger-soft);
     }
 
-    .btn-danger:hover {
+    .btn-danger:hover:not(:disabled) {
       background: var(--danger);
       color: #ffffff;
     }
@@ -494,6 +496,23 @@
       background: linear-gradient(90deg, #f97316, #ef4444);
     }
 
+    /* Target Group Banner in Library */
+    .target-group-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--accent-blue-soft);
+      border: 1px solid var(--accent-blue-border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-blue-text);
+    }
+
     /* Category Grid (Library) */
     .cat-grid {
       display: grid;
@@ -595,6 +614,131 @@
       margin-bottom: 16px;
     }
 
+    /* GROUPED SKILL / PROGRESSION BLOCKS */
+    .board-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-group-block {
+      display: flex;
+      align-items: stretch;
+      border: 2px solid var(--accent-blue-border);
+      border-radius: var(--radius-md);
+      background: var(--accent-blue-soft);
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .group-rail {
+      width: 42px;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, var(--accent-blue), #1d4ed8);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 4px;
+      cursor: pointer;
+      user-select: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .group-rail:hover {
+      filter: brightness(1.08);
+    }
+
+    .group-rail-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .group-body {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .group-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--accent-blue-border);
+    }
+
+    .group-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .group-name-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-blue-border);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--accent-blue-text);
+      width: 100%;
+      max-width: 290px;
+    }
+
+    .group-name-input:focus {
+      outline: none;
+      border-color: var(--accent-orange);
+    }
+
+    .group-meta-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent-blue-text);
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-blue-border);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .group-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .group-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .group-footer-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+
     /* Drill & Board Cards */
     .drills-grid {
       display: grid;
@@ -606,12 +750,6 @@
       .drills-grid {
         grid-template-columns: 1fr;
       }
-    }
-
-    .board-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
 
     .drill-card {
@@ -635,7 +773,7 @@
     }
 
     .drill-card.is-collapsed {
-      padding: 10px 14px;
+      padding: 9px 13px;
       gap: 0;
     }
 
@@ -702,7 +840,7 @@
     }
 
     .collapsed-title-inline {
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       font-weight: 800;
       color: var(--text-primary);
       cursor: pointer;
@@ -849,7 +987,7 @@
 
     .board-note-input {
       width: 100%;
-      min-height: 50px;
+      min-height: 48px;
       resize: vertical;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -1069,6 +1207,8 @@
       .view-tabs,
       .board-toolbar-actions,
       .card-footer-actions,
+      .group-controls,
+      .group-footer-bar,
       .drag-handle,
       .card-header-controls .btn,
       .anchors-bar-toggle,
@@ -1086,11 +1226,22 @@
       .brand h1, .brand p {
         color: #000000 !important;
       }
-      .panel, .drill-card, .meter-card, .notes-box, .board-details, .anchor-card, .idea-row {
+      .panel, .drill-card, .meter-card, .notes-box, .board-details, .anchor-card, .idea-row, .card-group-block {
         background: #ffffff !important;
         color: #000000 !important;
         border-color: #cccccc !important;
         box-shadow: none !important;
+      }
+      .group-rail {
+        background: #1e293b !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .group-name-input {
+        border: none !important;
+        padding: 0 !important;
+        color: #000000 !important;
       }
       .board-note-input {
         border: none !important;
@@ -1205,7 +1356,7 @@
       <div class="panel-header">
         <div>
           <h2>Practice Plan for <span id="boardDateHeading">Mon, Dec 7, 2026</span></h2>
-          <p>Drag cards by <strong>&#10495;</strong> or tap <strong>&uarr;/&darr;</strong> to reorder, collapse cards during practice, and add notes.</p>
+          <p>Group related teach/drill/game cards into named vertical blocks, drag <strong>&#10495;</strong> to reorder, and collapse cards during practice.</p>
         </div>
         <div class="board-toolbar-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-sm" id="collapseAllBtn" title="Collapse or expand all cards on the board">
@@ -1249,6 +1400,11 @@
         <button type="button" class="btn btn-sm" id="backToBoardBtn">&larr; Back to Practice Board</button>
       </div>
 
+      <div id="libraryGroupTargetBanner" class="target-group-banner hidden">
+        <span>📁 Adding drills directly into block: <strong id="libraryGroupTargetName"></strong></span>
+        <button type="button" class="btn btn-xs" id="clearGroupTargetBtn">Done Adding to Block</button>
+      </div>
+
       <div class="cat-grid" id="categoryGrid"></div>
       <div class="level-pills" id="levelPills"></div>
       <div class="cat-banner" id="categoryDescriptionBanner"></div>
@@ -1268,19 +1424,19 @@
       <form id="customCardForm" novalidate>
         <div class="form-field">
           <label for="customTitleInput">Card Title (optional)</label>
-          <input type="text" id="customTitleInput" placeholder="e.g., Team Meeting & Rules, Devotion: Peace, 4v4 Scrimmage..." />
+          <input type="text" id="customTitleInput" placeholder="e.g., Teach Triple Threat Stance, Devotion: Peace, 4v4 Scrimmage..." />
         </div>
 
         <div class="form-grid">
           <div class="form-field">
             <label for="customTagInput">Category / Tag (optional)</label>
-            <input type="text" id="customTagInput" placeholder="e.g., Devotion, Warm-Up, Scrimmage" />
+            <input type="text" id="customTagInput" placeholder="e.g., Teach, Drill, Game, Devotion" />
             <div class="quick-chips">
-              <button type="button" class="chip-btn" data-tag="Team Meeting">Team Meeting</button>
+              <button type="button" class="chip-btn" data-tag="Teach">Teach</button>
+              <button type="button" class="chip-btn" data-tag="Drill">Drill</button>
+              <button type="button" class="chip-btn" data-tag="Game">Game</button>
               <button type="button" class="chip-btn" data-tag="Warm-Up">Warm-Up</button>
               <button type="button" class="chip-btn" data-tag="Devotion">Devotion</button>
-              <button type="button" class="chip-btn" data-tag="Scrimmage">Scrimmage</button>
-              <button type="button" class="chip-btn" data-tag="Huddle">Huddle</button>
             </div>
           </div>
 
@@ -1307,12 +1463,12 @@
 
         <div class="form-field">
           <label for="customStepsInput">Steps / Talking Points (optional — one per line)</label>
-          <textarea id="customStepsInput" rows="3" placeholder="1. Line up on baseline&#10;2. Review traveling & double dribble&#10;3. Hand out Green Practice Stars"></textarea>
+          <textarea id="customStepsInput" rows="3" placeholder="1. Line up on baseline&#10;2. Demonstrate shooting pocket &amp; strong hands&#10;3. Transition into partner passing"></textarea>
         </div>
 
         <div class="form-field">
           <label for="customCueInput">Coach Cue / Key Verse (optional)</label>
-          <input type="text" id="customCueInput" placeholder="e.g., Psalm 34:14 or Keep eyes up & strong hands!" />
+          <input type="text" id="customCueInput" placeholder="e.g., Shooting elbow over knee, strong hands!" />
         </div>
 
         <div class="form-field">
@@ -1345,10 +1501,11 @@
 
     let drillsData = { levels: [], categories: [] };
     let selectedCategoryId = 'ball-handling';
-    let selectedLevel = 0; // 0 = All Levels
+    let selectedLevel = 0;
     let currentDate = '2026-12-07';
     let plansByDate = loadPlans();
     let classroomRules = loadRules();
+    let targetGroupForAdd = null; // { groupId, groupName } when adding cards directly into a group block
 
     function loadPlans() {
       try {
@@ -1505,6 +1662,22 @@
     const libraryView = document.getElementById('libraryView');
     const topAnchorsWrapper = document.getElementById('topAnchorsWrapper');
 
+    function updateLibraryGroupBanner() {
+      const banner = document.getElementById('libraryGroupTargetBanner');
+      if (targetGroupForAdd) {
+        document.getElementById('libraryGroupTargetName').textContent = targetGroupForAdd.groupName || 'Skill Block';
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('clearGroupTargetBtn').addEventListener('click', () => {
+      targetGroupForAdd = null;
+      updateLibraryGroupBanner();
+      switchView('board');
+    });
+
     function switchView(view) {
       const isBoard = view === 'board';
       boardView.classList.toggle('hidden', !isBoard);
@@ -1514,12 +1687,25 @@
       tabLibraryBtn.classList.toggle('active', !isBoard);
       tabBoardBtn.setAttribute('aria-selected', String(isBoard));
       tabLibraryBtn.setAttribute('aria-selected', String(!isBoard));
+      updateLibraryGroupBanner();
     }
 
-    tabBoardBtn.addEventListener('click', () => switchView('board'));
-    tabLibraryBtn.addEventListener('click', () => switchView('library'));
-    document.getElementById('goToLibraryBtn').addEventListener('click', () => switchView('library'));
-    document.getElementById('backToBoardBtn').addEventListener('click', () => switchView('board'));
+    tabBoardBtn.addEventListener('click', () => {
+      targetGroupForAdd = null;
+      switchView('board');
+    });
+    tabLibraryBtn.addEventListener('click', () => {
+      targetGroupForAdd = null;
+      switchView('library');
+    });
+    document.getElementById('goToLibraryBtn').addEventListener('click', () => {
+      targetGroupForAdd = null;
+      switchView('library');
+    });
+    document.getElementById('backToBoardBtn').addEventListener('click', () => {
+      targetGroupForAdd = null;
+      switchView('board');
+    });
 
     // Date switching
     const dateSelect = document.getElementById('practiceDateSelect');
@@ -1541,6 +1727,39 @@
 
     dateSelect.addEventListener('change', (e) => setActiveDate(e.target.value));
     customDateInput.addEventListener('change', (e) => setActiveDate(e.target.value));
+
+    // Segment contiguous grouped cards vs. standalone cards
+    function buildBoardSegments(plan) {
+      const segments = [];
+      let i = 0;
+      while (i < plan.length) {
+        const card = plan[i];
+        if (card.groupId) {
+          const gid = card.groupId;
+          const gname = card.groupName || 'Skill Block';
+          const entries = [];
+          while (i < plan.length && plan[i].groupId === gid) {
+            entries.push({ card: plan[i], index: i });
+            i++;
+          }
+          segments.push({
+            type: 'group',
+            groupId: gid,
+            groupName: gname,
+            startIndex: entries[0].index,
+            entries
+          });
+        } else {
+          segments.push({
+            type: 'single',
+            card,
+            index: i
+          });
+          i++;
+        }
+      }
+      return segments;
+    }
 
     // Render Practice Board
     function updateMeter() {
@@ -1571,6 +1790,118 @@
       collapseBtn.textContent = allCollapsed ? 'Expand All' : 'Collapse All';
     }
 
+    function renderSingleCardHtml(item, idx, totalCount, isInsideGroup) {
+      const steps = Array.isArray(item.steps) ? item.steps : [];
+      const hasDetails = steps.length > 0 || Boolean(item.coaching_cue) || Boolean(item.youtube_url);
+      const isCustom = Boolean(item.isCustom);
+      const isCollapsed = Boolean(item.collapsed);
+      const badgeText = isCustom
+        ? (item.customTag || 'Custom Card')
+        : `${item.level_label || 'Drill'}${item.practice_window ? ' • ' + item.practice_window : ''}`;
+
+      return `
+        <article class="drill-card ${isCustom ? 'custom-card' : 'library-card-on-board'} ${isCollapsed ? 'is-collapsed' : ''}" data-index="${idx}">
+          <div class="card-meta-row">
+            <div class="badge-group">
+              <span class="drag-handle" title="Drag up or down to reorder" data-drag-idx="${idx}">&#10495;</span>
+              <span class="order-badge">#${idx + 1}</span>
+              ${isCollapsed ? `
+                <span class="collapsed-title-inline" onclick="toggleCardCollapse(${idx})">${escapeHtml(item.title || 'Custom Activity')}</span>
+                <span class="level-badge ${isCustom ? 'custom' : ''}">${escapeHtml(badgeText)}</span>
+                ${item.bigIdea ? `<span class="theme-pill">🎯 ${escapeHtml(item.bigIdea)}</span>` : ''}
+                ${item.notes ? `<span class="meta-text" title="${escapeHtml(item.notes)}">📝 Note</span>` : ''}
+              ` : `
+                <span class="level-badge ${isCustom ? 'custom' : ''}">${escapeHtml(badgeText)}</span>
+                <select class="theme-select-inline" title="Link to one of the 3 Big Ideas" onchange="updateCardBigIdea(${idx}, this.value)">
+                  <option value="" ${!item.bigIdea ? 'selected' : ''}>🎯 Big Idea: None</option>
+                  <option value="Create Space" ${item.bigIdea === 'Create Space' ? 'selected' : ''}>🎯 1. Create Space</option>
+                  <option value="Smart Shooting" ${item.bigIdea === 'Smart Shooting' ? 'selected' : ''}>🎯 2. Smart Shooting</option>
+                  <option value="Guard With Your Feet" ${item.bigIdea === 'Guard With Your Feet' ? 'selected' : ''}>🎯 3. Guard With Your Feet</option>
+                </select>
+                ${item.equipment ? `<span class="meta-text">• ${escapeHtml(item.equipment)}</span>` : ''}
+              `}
+            </div>
+
+            <div class="card-header-controls">
+              <input
+                type="number"
+                class="duration-inline"
+                min="0"
+                max="60"
+                value="${Number(item.duration_min) || 0}"
+                title="Edit minutes"
+                onchange="updateCardDuration(${idx}, this.value)"
+              />
+              <span class="meta-text" style="margin-right:4px;">min</span>
+              <button type="button" class="btn btn-icon" title="Move Up" ${idx === 0 ? 'disabled' : ''} onclick="moveCard(${idx}, -1)">&uarr;</button>
+              <button type="button" class="btn btn-icon" title="Move Down" ${idx === totalCount - 1 ? 'disabled' : ''} onclick="moveCard(${idx}, 1)">&darr;</button>
+              <button type="button" class="btn btn-icon" title="${isCollapsed ? 'Expand card' : 'Collapse card'}" onclick="toggleCardCollapse(${idx})">
+                ${isCollapsed ? '&#9656;' : '&#9662;'}
+              </button>
+            </div>
+          </div>
+
+          ${!isCollapsed ? `
+            <h3 class="drill-title">${escapeHtml(item.title || 'Custom Activity')}</h3>
+            ${item.setup ? `<p class="drill-setup">${escapeHtml(item.setup)}</p>` : ''}
+
+            ${hasDetails ? `
+              <details class="board-details" ${isCustom ? 'open' : ''}>
+                <summary>View Steps &amp; Coaching Cue ${steps.length ? `(${steps.length} steps)` : ''} &#9662;</summary>
+                ${steps.length ? `
+                  <ol class="board-steps">
+                    ${steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+                  </ol>
+                ` : ''}
+                ${item.coaching_cue ? `<div class="cue-pill"><strong>Coach Cue:</strong> ${escapeHtml(item.coaching_cue)}</div>` : ''}
+                ${item.youtube_url ? `
+                  <div>
+                    <a href="${escapeHtml(item.youtube_url)}" target="_blank" rel="noopener noreferrer" class="yt-link">
+                      &#9654; Watch Jr. NBA / Upward Video Demo &nearr;
+                    </a>
+                  </div>
+                ` : ''}
+              </details>
+            ` : ''}
+
+            <div class="notes-box">
+              <div class="notes-header">
+                <span>📝 Coach Notes</span>
+                <span class="save-status" id="saveStatus-${idx}">Saved ✓</span>
+              </div>
+              <textarea
+                class="board-note-input"
+                placeholder="Add your own notes for this card (player groupings, court setup, reminders, verse)..."
+                oninput="updateCardNotes(${idx}, this.value)"
+              >${escapeHtml(item.notes || '')}</textarea>
+            </div>
+
+            <div class="card-footer-actions">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                ${!isInsideGroup && idx > 0 ? `
+                  <button type="button" class="btn btn-xs" title="Join this card with the card or block above it" onclick="groupWithAbove(${idx})">
+                    🔗 Group w/ Above
+                  </button>
+                ` : ''}
+                ${!isInsideGroup ? `
+                  <button type="button" class="btn btn-xs" title="Start a named vertical block with this card" onclick="startNewGroup(${idx})">
+                    📁 Start Block
+                  </button>
+                ` : `
+                  <button type="button" class="btn btn-xs" title="Remove this card from the group block" onclick="leaveGroup(${idx})">
+                    Ungroup Card
+                  </button>
+                `}
+                <button type="button" class="btn btn-xs" onclick="duplicateCard(${idx})">Duplicate</button>
+                <button type="button" class="btn btn-xs" onclick="toggleCardCollapse(${idx})">Collapse</button>
+              </div>
+              <button type="button" class="btn btn-danger btn-xs" onclick="removeCard(${idx})">Remove</button>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
     function renderBoard() {
       const plan = getCurrentPlan();
       updateMeter();
@@ -1580,7 +1911,7 @@
         container.innerHTML = `
           <div class="empty-state">
             <h3>No activities scheduled for ${escapeHtml(formatDisplayDate(currentDate))} yet</h3>
-            <p>Add drills or games from the 12-Category Library or create a quick custom card for your team meeting, warm-up, devotion, or scrimmage.</p>
+            <p>Add drills or games from the 12-Category Library or create a quick custom card, then group related Teach + Drill + Game cards into vertical blocks.</p>
             <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
               <button type="button" class="btn btn-blue" onclick="openCustomModal()">+ Create Custom Card</button>
               <button type="button" class="btn btn-primary" onclick="switchView('library')">Browse 12-Category Library</button>
@@ -1590,106 +1921,207 @@
         return;
       }
 
-      container.innerHTML = plan.map((item, idx) => {
-        const steps = Array.isArray(item.steps) ? item.steps : [];
-        const hasDetails = steps.length > 0 || Boolean(item.coaching_cue) || Boolean(item.youtube_url);
-        const isCustom = Boolean(item.isCustom);
-        const isCollapsed = Boolean(item.collapsed);
-        const badgeText = isCustom
-          ? (item.customTag || 'Custom Card')
-          : `${item.level_label || 'Drill'}${item.practice_window ? ' • ' + item.practice_window : ''}`;
+      const segments = buildBoardSegments(plan);
+
+      container.innerHTML = segments.map((seg, segIdx) => {
+        if (seg.type === 'single') {
+          return renderSingleCardHtml(seg.card, seg.index, plan.length, false);
+        }
+
+        const groupMinutes = seg.entries.reduce((sum, e) => sum + (Number(e.card.duration_min) || 0), 0);
+        const safeGid = escapeHtml(seg.groupId);
+        const safeGname = escapeHtml(seg.groupName);
 
         return `
-          <article class="drill-card ${isCustom ? 'custom-card' : 'library-card-on-board'} ${isCollapsed ? 'is-collapsed' : ''}" data-index="${idx}">
-            <div class="card-meta-row">
-              <div class="badge-group">
-                <span class="drag-handle" title="Drag up or down to reorder" data-drag-idx="${idx}">&#10495;</span>
-                <span class="order-badge">#${idx + 1}</span>
-                ${isCollapsed ? `
-                  <span class="collapsed-title-inline" onclick="toggleCardCollapse(${idx})">${escapeHtml(item.title || 'Custom Activity')}</span>
-                  <span class="level-badge ${isCustom ? 'custom' : ''}">${escapeHtml(badgeText)}</span>
-                  ${item.bigIdea ? `<span class="theme-pill">🎯 ${escapeHtml(item.bigIdea)}</span>` : ''}
-                  ${item.notes ? `<span class="meta-text" title="${escapeHtml(item.notes)}">📝 Note</span>` : ''}
-                ` : `
-                  <span class="level-badge ${isCustom ? 'custom' : ''}">${escapeHtml(badgeText)}</span>
-                  <select class="theme-select-inline" title="Link to one of the 3 Big Ideas" onchange="updateCardBigIdea(${idx}, this.value)">
-                    <option value="" ${!item.bigIdea ? 'selected' : ''}>🎯 Big Idea: None</option>
-                    <option value="Create Space" ${item.bigIdea === 'Create Space' ? 'selected' : ''}>🎯 1. Create Space</option>
-                    <option value="Smart Shooting" ${item.bigIdea === 'Smart Shooting' ? 'selected' : ''}>🎯 2. Smart Shooting</option>
-                    <option value="Guard With Your Feet" ${item.bigIdea === 'Guard With Your Feet' ? 'selected' : ''}>🎯 3. Guard With Your Feet</option>
-                  </select>
-                  ${item.equipment ? `<span class="meta-text">• ${escapeHtml(item.equipment)}</span>` : ''}
-                `}
+          <div class="card-group-block" data-group-id="${safeGid}">
+            <div class="group-rail" title="Click to rename block" onclick="focusGroupInput('${safeGid}')">
+              <span class="group-rail-text" id="railText-${safeGid}">${safeGname}</span>
+            </div>
+
+            <div class="group-body">
+              <div class="group-topbar">
+                <div class="group-title-wrap">
+                  <input
+                    type="text"
+                    class="group-name-input"
+                    id="groupInput-${safeGid}"
+                    value="${safeGname}"
+                    placeholder="Block Name (e.g., Triple Threat Passing)"
+                    oninput="renameGroup('${safeGid}', this.value)"
+                  />
+                  <span class="group-meta-pill">${seg.entries.length} ${seg.entries.length === 1 ? 'card' : 'cards'} • ${groupMinutes} min</span>
+                </div>
+
+                <div class="group-controls">
+                  <button type="button" class="btn btn-xs" title="Move entire block up" ${segIdx === 0 ? 'disabled' : ''} onclick="moveGroupBlock('${safeGid}', -1)">
+                    Block &uarr;
+                  </button>
+                  <button type="button" class="btn btn-xs" title="Move entire block down" ${segIdx === segments.length - 1 ? 'disabled' : ''} onclick="moveGroupBlock('${safeGid}', 1)">
+                    Block &darr;
+                  </button>
+                  <button type="button" class="btn btn-xs" title="Dissolve block wrapper and keep cards" onclick="ungroupBlock('${safeGid}')">
+                    Ungroup All
+                  </button>
+                </div>
               </div>
 
-              <div class="card-header-controls">
-                <input
-                  type="number"
-                  class="duration-inline"
-                  min="0"
-                  max="60"
-                  value="${Number(item.duration_min) || 0}"
-                  title="Edit minutes"
-                  onchange="updateCardDuration(${idx}, this.value)"
-                />
-                <span class="meta-text" style="margin-right:4px;">min</span>
-                <button type="button" class="btn btn-icon" title="Move Up" ${idx === 0 ? 'disabled' : ''} onclick="moveCard(${idx}, -1)">&uarr;</button>
-                <button type="button" class="btn btn-icon" title="Move Down" ${idx === plan.length - 1 ? 'disabled' : ''} onclick="moveCard(${idx}, 1)">&darr;</button>
-                <button type="button" class="btn btn-icon" title="${isCollapsed ? 'Expand card' : 'Collapse card'}" onclick="toggleCardCollapse(${idx})">
-                  ${isCollapsed ? '&#9656;' : '&#9662;'}
+              <div class="group-cards-stack">
+                ${seg.entries.map(e => renderSingleCardHtml(e.card, e.index, plan.length, true)).join('')}
+              </div>
+
+              <div class="group-footer-bar">
+                <button type="button" class="btn btn-blue btn-xs" onclick="openCustomModalForGroup('${safeGid}')">
+                  + Custom Card in Block
+                </button>
+                <button type="button" class="btn btn-primary btn-xs" onclick="openLibraryForGroup('${safeGid}')">
+                  + Library Drill in Block
                 </button>
               </div>
             </div>
-
-            ${!isCollapsed ? `
-              <h3 class="drill-title">${escapeHtml(item.title || 'Custom Activity')}</h3>
-              ${item.setup ? `<p class="drill-setup">${escapeHtml(item.setup)}</p>` : ''}
-
-              ${hasDetails ? `
-                <details class="board-details" ${isCustom ? 'open' : ''}>
-                  <summary>View Steps &amp; Coaching Cue ${steps.length ? `(${steps.length} steps)` : ''} &#9662;</summary>
-                  ${steps.length ? `
-                    <ol class="board-steps">
-                      ${steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
-                    </ol>
-                  ` : ''}
-                  ${item.coaching_cue ? `<div class="cue-pill"><strong>Coach Cue:</strong> ${escapeHtml(item.coaching_cue)}</div>` : ''}
-                  ${item.youtube_url ? `
-                    <div>
-                      <a href="${escapeHtml(item.youtube_url)}" target="_blank" rel="noopener noreferrer" class="yt-link">
-                        &#9654; Watch Jr. NBA / Upward Video Demo &nearr;
-                      </a>
-                    </div>
-                  ` : ''}
-                </details>
-              ` : ''}
-
-              <div class="notes-box">
-                <div class="notes-header">
-                  <span>📝 Coach Notes</span>
-                  <span class="save-status" id="saveStatus-${idx}">Saved ✓</span>
-                </div>
-                <textarea
-                  class="board-note-input"
-                  placeholder="Add your own notes for this card (player groupings, court setup, reminders, verse)..."
-                  oninput="updateCardNotes(${idx}, this.value)"
-                >${escapeHtml(item.notes || '')}</textarea>
-              </div>
-
-              <div class="card-footer-actions">
-                <div style="display:flex; gap:6px;">
-                  <button type="button" class="btn btn-sm" onclick="duplicateCard(${idx})">Duplicate</button>
-                  <button type="button" class="btn btn-sm" onclick="toggleCardCollapse(${idx})">Collapse Card</button>
-                </div>
-                <button type="button" class="btn btn-danger btn-sm" onclick="removeCard(${idx})">Remove</button>
-              </div>
-            ` : ''}
-          </article>
+          </div>
         `;
       }).join('');
 
       attachPointerDragHandlers();
     }
+
+    // Group & Block Operations
+    window.startNewGroup = function(idx) {
+      const plan = getCurrentPlan();
+      if (!plan[idx]) return;
+      const gid = 'grp-' + Date.now();
+      const defaultName = plan[idx].bigIdea || 'Triple Threat Passing';
+      plan[idx].groupId = gid;
+      plan[idx].groupName = defaultName;
+      savePlans();
+      renderBoard();
+      focusGroupInput(gid);
+      showToast('Started vertical group block');
+    };
+
+    window.groupWithAbove = function(idx) {
+      const plan = getCurrentPlan();
+      if (idx <= 0 || !plan[idx] || !plan[idx - 1]) return;
+      const above = plan[idx - 1];
+      let gid = above.groupId;
+      let gname = above.groupName;
+
+      if (!gid) {
+        gid = 'grp-' + Date.now();
+        gname = above.bigIdea || 'Triple Threat Passing';
+        above.groupId = gid;
+        above.groupName = gname;
+      }
+
+      plan[idx].groupId = gid;
+      plan[idx].groupName = gname;
+      savePlans();
+      renderBoard();
+      focusGroupInput(gid);
+      showToast(`Grouped into "${gname}"`);
+    };
+
+    window.renameGroup = function(groupId, newName) {
+      const plan = getCurrentPlan();
+      const label = newName.trim() || 'Skill Block';
+      plan.forEach(item => {
+        if (item.groupId === groupId) {
+          item.groupName = newName;
+        }
+      });
+      savePlans();
+      const railEl = document.getElementById(`railText-${groupId}`);
+      if (railEl) {
+        railEl.textContent = label;
+      }
+    };
+
+    window.focusGroupInput = function(groupId) {
+      const inputEl = document.getElementById(`groupInput-${groupId}`);
+      if (inputEl) {
+        inputEl.focus();
+        inputEl.select();
+      }
+    };
+
+    window.leaveGroup = function(idx) {
+      const plan = getCurrentPlan();
+      if (!plan[idx]) return;
+      const gid = plan[idx].groupId;
+      delete plan[idx].groupId;
+      delete plan[idx].groupName;
+
+      // Move card right below the remaining items of its former group so it doesn't split the group in two
+      const [card] = plan.splice(idx, 1);
+      let lastGroupIdx = -1;
+      plan.forEach((c, i) => {
+        if (c.groupId === gid) lastGroupIdx = i;
+      });
+      if (lastGroupIdx >= 0) {
+        plan.splice(lastGroupIdx + 1, 0, card);
+      } else {
+        plan.splice(idx, 0, card);
+      }
+
+      savePlans();
+      renderBoard();
+      showToast('Removed card from block');
+    };
+
+    window.ungroupBlock = function(groupId) {
+      const plan = getCurrentPlan();
+      plan.forEach(item => {
+        if (item.groupId === groupId) {
+          delete item.groupId;
+          delete item.groupName;
+        }
+      });
+      savePlans();
+      renderBoard();
+      showToast('Block ungrouped');
+    };
+
+    window.moveGroupBlock = function(groupId, direction) {
+      const plan = getCurrentPlan();
+      const segments = buildBoardSegments(plan);
+      const segIdx = segments.findIndex(s => s.type === 'group' && s.groupId === groupId);
+      if (segIdx < 0) return;
+      const targetSegIdx = segIdx + direction;
+      if (targetSegIdx < 0 || targetSegIdx >= segments.length) return;
+
+      const [movedSeg] = segments.splice(segIdx, 1);
+      segments.splice(targetSegIdx, 0, movedSeg);
+
+      const rebuilt = [];
+      segments.forEach(seg => {
+        if (seg.type === 'single') {
+          rebuilt.push(seg.card);
+        } else {
+          seg.entries.forEach(e => rebuilt.push(e.card));
+        }
+      });
+
+      plansByDate[currentDate] = rebuilt;
+      savePlans();
+      renderBoard();
+      showToast(direction < 0 ? 'Moved block up' : 'Moved block down');
+    };
+
+    window.openLibraryForGroup = function(groupId) {
+      const plan = getCurrentPlan();
+      const match = plan.find(c => c.groupId === groupId);
+      if (!match) return;
+      targetGroupForAdd = { groupId, groupName: match.groupName || 'Skill Block' };
+      switchView('library');
+    };
+
+    window.openCustomModalForGroup = function(groupId) {
+      const plan = getCurrentPlan();
+      const match = plan.find(c => c.groupId === groupId);
+      if (!match) return;
+      targetGroupForAdd = { groupId, groupName: match.groupName || 'Skill Block' };
+      openCustomModal(true);
+    };
 
     // Touch & Mouse Pointer Drag-and-Drop Reordering
     function attachPointerDragHandlers() {
@@ -1734,6 +2166,24 @@
               const plan = getCurrentPlan();
               const [moved] = plan.splice(fromIdx, 1);
               plan.splice(targetIdx, 0, moved);
+
+              // Sync group membership if dropped inside a contiguous group
+              const prevCard = plan[targetIdx - 1];
+              const nextCard = plan[targetIdx + 1];
+              if (prevCard && prevCard.groupId && nextCard && nextCard.groupId === prevCard.groupId) {
+                moved.groupId = prevCard.groupId;
+                moved.groupName = prevCard.groupName;
+              } else if (nextCard && nextCard.groupId && (!prevCard || prevCard.groupId !== moved.groupId)) {
+                // Dropped onto the top of a group
+                if (moved.groupId !== nextCard.groupId) {
+                  delete moved.groupId;
+                  delete moved.groupName;
+                }
+              } else if (!prevCard || prevCard.groupId !== moved.groupId) {
+                delete moved.groupId;
+                delete moved.groupName;
+              }
+
               savePlans();
               renderBoard();
               showToast(`Moved to #${targetIdx + 1}`);
@@ -1791,7 +2241,7 @@
       if (!plan[idx]) return;
       plan[idx].duration_min = Math.max(0, Number(value) || 0);
       savePlans();
-      updateMeter();
+      renderBoard();
     };
 
     window.moveCard = function(idx, delta) {
@@ -1834,6 +2284,26 @@
 
     document.getElementById('printPlanBtn').addEventListener('click', () => window.print());
 
+    // Insert helper (handles inserting into a target group block if active)
+    function insertCardIntoPlan(cardObj) {
+      const plan = getCurrentPlan();
+      if (targetGroupForAdd) {
+        cardObj.groupId = targetGroupForAdd.groupId;
+        cardObj.groupName = targetGroupForAdd.groupName;
+        let lastIdx = -1;
+        plan.forEach((c, i) => {
+          if (c.groupId === targetGroupForAdd.groupId) lastIdx = i;
+        });
+        if (lastIdx >= 0) {
+          plan.splice(lastIdx + 1, 0, cardObj);
+        } else {
+          plan.push(cardObj);
+        }
+      } else {
+        plan.push(cardObj);
+      }
+    }
+
     // Add Drill from Library
     window.addLibraryDrillToBoard = function(categoryId, drillId) {
       const cat = drillsData.categories.find(c => c.id === categoryId);
@@ -1841,26 +2311,37 @@
       const drill = cat.drills.find(d => d.id === drillId);
       if (!drill) return;
 
-      const plan = getCurrentPlan();
-      plan.push({
+      const cardObj = {
         ...JSON.parse(JSON.stringify(drill)),
         uid: 'lib-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         isCustom: false,
         collapsed: false,
         bigIdea: '',
         notes: ''
-      });
+      };
+
+      insertCardIntoPlan(cardObj);
       savePlans();
       updateMeter();
-      showToast(`Added "${drill.title}"`);
+      showToast(
+        targetGroupForAdd
+          ? `Added "${drill.title}" to ${targetGroupForAdd.groupName}`
+          : `Added "${drill.title}"`
+      );
     };
 
     // Custom Card Modal (No Required Fields)
     const customModal = document.getElementById('customCardModal');
     const customForm = document.getElementById('customCardForm');
 
-    window.openCustomModal = function() {
+    window.openCustomModal = function(keepTargetGroup) {
+      if (!keepTargetGroup) {
+        targetGroupForAdd = null;
+      }
       customForm.reset();
+      document.getElementById('customModalTitle').textContent = targetGroupForAdd
+        ? `+ Add Card to "${targetGroupForAdd.groupName}"`
+        : '+ Create Custom Practice Card';
       customModal.classList.add('open');
       setTimeout(() => document.getElementById('customTitleInput').focus(), 40);
     };
@@ -1869,7 +2350,7 @@
       customModal.classList.remove('open');
     }
 
-    document.getElementById('openCustomModalBtn').addEventListener('click', openCustomModal);
+    document.getElementById('openCustomModalBtn').addEventListener('click', () => openCustomModal(false));
     document.getElementById('closeCustomModalBtn').addEventListener('click', closeCustomModal);
     document.getElementById('cancelCustomModalBtn').addEventListener('click', closeCustomModal);
 
@@ -1918,7 +2399,8 @@
         notes: rawNotes
       };
 
-      getCurrentPlan().push(newCard);
+      insertCardIntoPlan(newCard);
+      targetGroupForAdd = null;
       savePlans();
       renderBoard();
       closeCustomModal();
