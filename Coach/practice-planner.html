@@ -1299,6 +1299,7 @@
       color: var(--text-secondary);
       margin-bottom: 12px;
       line-height: 1.45;
+      word-break: break-word;
     }
 
     .hidden {
@@ -1397,7 +1398,7 @@
       </div>
       <div class="topbar-actions">
         <button type="button" class="btn btn-sync-warn btn-sm" id="syncStatusBtn" title="Configure or trigger Supabase Cloud Sync">
-          ☁️ Setup Cloud Sync
+          ☁️ Connecting...
         </button>
         <button type="button" class="btn btn-ghost-dark btn-sm" id="themeToggleBtn" title="Toggle Light / Night Mode">
           ☀️ Light Mode
@@ -1669,10 +1670,10 @@
         <h3 id="syncModalTitle">☁️ Supabase Cross-Device Sync</h3>
         <button type="button" class="btn btn-icon" id="closeSyncModalBtn" aria-label="Close modal">&times;</button>
       </div>
-      <p class="modal-sub">Connect your Supabase project so your active boards, vertical blocks, rules, and archives sync automatically between your laptop and phone.</p>
+      <p class="modal-sub">Your active boards, vertical blocks, gym rules, and archived boards sync automatically between your laptop and phone.</p>
 
       <div class="sync-status-box" id="syncModalStatusBox">
-        Status: Not connected yet. Paste your Supabase URL and Anon Key below—your existing local boards will automatically upload!
+        Connecting to Supabase...
       </div>
 
       <div class="form-field">
@@ -1681,12 +1682,12 @@
       </div>
 
       <div class="form-field">
-        <label for="supabaseKeyInput">Supabase Anon Public Key</label>
-        <input type="text" id="supabaseKeyInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." />
+        <label for="supabaseKeyInput">Supabase Publishable / Anon Key</label>
+        <input type="text" id="supabaseKeyInput" placeholder="sb_publishable_..." />
       </div>
 
       <div class="form-field">
-        <label for="teamSyncIdInput">Team Sync Key (use the same key on laptop &amp; phone)</label>
+        <label for="teamSyncIdInput">Team Sync Key (same on laptop &amp; phone)</label>
         <input type="text" id="teamSyncIdInput" placeholder="upward-3rd-4th" />
       </div>
 
@@ -1698,10 +1699,13 @@
           <button type="button" class="btn btn-sm" id="forcePullBtn" title="Download boards from Supabase onto this device">
             ⬇ Pull Cloud to Device
           </button>
+          <button type="button" class="btn btn-sm" id="copyBackupJsonBtn" title="Copy all boards as JSON backup">
+            📋 Copy Backup JSON
+          </button>
         </div>
         <div style="display:flex; gap:8px;">
           <button type="button" class="btn" id="cancelSyncModalBtn">Close</button>
-          <button type="button" class="btn btn-primary" id="saveSyncConfigBtn">Connect &amp; Sync</button>
+          <button type="button" class="btn btn-primary" id="saveSyncConfigBtn">Reconnect &amp; Sync</button>
         </div>
       </div>
     </div>
@@ -1710,7 +1714,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Built-in Supabase credentials so every device (laptop & phone) connects automatically
     const DEFAULT_SUPABASE_URL = 'https://apgfskdxexlyyavmhdlg.supabase.co';
     const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_rvwuan8wg1tyegGFSt2jMA_E1CJaM5L';
     const DEFAULT_TEAM_SYNC_ID = 'upward-3rd-4th';
@@ -1734,7 +1737,7 @@
     let selectedCategoryId = 'ball-handling';
     let selectedLevel = 0;
     let currentDate = '2026-12-07';
-    let plansByDate = loadJsonStorage(STORAGE_KEY, {});
+    let plansByDate = loadPlansWithLegacyFallback();
     let archivedBoards = loadJsonStorage(ARCHIVES_KEY, []);
     let classroomRules = loadRules();
     let targetGroupForAdd = null;
@@ -1752,6 +1755,21 @@
       }
     }
 
+    function loadPlansWithLegacyFallback() {
+      const current = loadJsonStorage(STORAGE_KEY, null);
+      if (current && typeof current === 'object' && Object.values(current).some(a => Array.isArray(a) && a.length > 0)) {
+        return current;
+      }
+      const legacyKeys = ['upward_practice_plans_v1', 'practice_plans_v1', 'coach_practice_plans'];
+      for (const k of legacyKeys) {
+        const leg = loadJsonStorage(k, null);
+        if (leg && typeof leg === 'object' && Object.values(leg).some(a => Array.isArray(a) && a.length > 0)) {
+          return leg;
+        }
+      }
+      return current || {};
+    }
+
     function loadRules() {
       const parsed = loadJsonStorage(RULES_KEY, null);
       return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_CLASSROOM_RULES];
@@ -1766,8 +1784,13 @@
       };
     }
 
+    function countTotalCards(plansObj) {
+      if (!plansObj || typeof plansObj !== 'object') return 0;
+      return Object.values(plansObj).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
+    }
+
     function hasAnyLocalBoards() {
-      return Object.values(plansByDate).some(arr => Array.isArray(arr) && arr.length > 0) || archivedBoards.length > 0;
+      return countTotalCards(plansByDate) > 0 || archivedBoards.length > 0;
     }
 
     function persistAllLocal(skipCloudPush) {
@@ -1779,6 +1802,7 @@
       } catch (e) {
         console.warn('localStorage write error', e);
       }
+      refreshDateDropdownLabels();
       if (!skipCloudPush) {
         scheduleCloudPush();
       }
@@ -1803,11 +1827,25 @@
     function formatDisplayDate(isoDate) {
       const select = document.getElementById('practiceDateSelect');
       const opt = Array.from(select.options).find(o => o.value === isoDate);
-      if (opt) return opt.textContent;
+      if (opt) {
+        return opt.getAttribute('data-base-label') || opt.textContent;
+      }
       const parts = String(isoDate || '').split('-');
       if (parts.length !== 3) return isoDate;
       const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
       return dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function refreshDateDropdownLabels() {
+      const select = document.getElementById('practiceDateSelect');
+      Array.from(select.options).forEach(opt => {
+        if (!opt.getAttribute('data-base-label')) {
+          opt.setAttribute('data-base-label', opt.textContent);
+        }
+        const base = opt.getAttribute('data-base-label');
+        const cnt = Array.isArray(plansByDate[opt.value]) ? plansByDate[opt.value].length : 0;
+        opt.textContent = cnt > 0 ? `${base} (${cnt} ${cnt === 1 ? 'card' : 'cards'})` : base;
+      });
     }
 
     function showToast(msg) {
@@ -1815,7 +1853,7 @@
       toast.textContent = msg;
       toast.classList.add('show');
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => toast.classList.remove('show'), 2400);
+      showToast._timer = setTimeout(() => toast.classList.remove('show'), 2500);
     }
 
     // SUPABASE CLOUD SYNC ENGINE
@@ -1836,36 +1874,25 @@
       }
     }
 
-    async function initSupabaseClient() {
+    function initSupabaseClient() {
       const cfg = getSupabaseConfig();
       if (!cfg.url || !cfg.anonKey) {
         supabaseClient = null;
-        setSyncBadge(
-          'warn',
-          '☁️ Setup Cloud Sync',
-          'Not connected yet. Paste your Supabase URL and Anon Key below—your existing local boards will automatically upload!'
-        );
+        setSyncBadge('warn', '☁️ Setup Cloud Sync', 'Not connected yet. Paste your Supabase URL and Key below.');
         return false;
       }
 
       if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-        setSyncBadge(
-          'warn',
-          '☁️ Offline (Local)',
-          'Offline mode: changes are saved locally and will sync when back online.'
-        );
+        setSyncBadge('warn', '☁️ Offline (Local)', 'Supabase SDK offline: changes saved locally and will sync when back online.');
         return false;
       }
 
       try {
-        supabaseClient = window.supabase.createClient(cfg.url, cfg.anonKey);
-        // Attempt silent anonymous sign-in in case RLS checks authenticated role; ignore if disabled
-        try {
-          const { data: sessData } = await supabaseClient.auth.getSession();
-          if (!sessData || !sessData.session) {
-            await supabaseClient.auth.signInAnonymously();
-          }
-        } catch (_) {}
+        if (!supabaseClient) {
+          supabaseClient = window.supabase.createClient(cfg.url, cfg.anonKey, {
+            auth: { persistSession: false, autoRefreshToken: false }
+          });
+        }
         return true;
       } catch (err) {
         console.warn('Supabase init error', err);
@@ -1876,10 +1903,7 @@
 
     async function pushToSupabase(silent) {
       const cfg = getSupabaseConfig();
-      if (!supabaseClient) {
-        const ready = await initSupabaseClient();
-        if (!ready) return false;
-      }
+      if (!initSupabaseClient()) return false;
 
       isSyncingNow = true;
       setSyncBadge('ghost', '☁️ Syncing...');
@@ -1899,20 +1923,21 @@
         if (error) throw error;
 
         localStorage.setItem(LOCAL_UPDATED_KEY, nowIso);
+        const totalCards = countTotalCards(plansByDate);
         const timeStr = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
         setSyncBadge(
           'ok',
-          '☁️ Synced',
-          `Connected to Supabase (${cfg.teamId}) • Last synced at ${timeStr}.`
+          `☁️ Synced (${totalCards})`,
+          `Connected to Supabase (${cfg.teamId}) • ${totalCards} total cards & ${archivedBoards.length} archives synced at ${timeStr}.`
         );
-        if (!silent) showToast('All boards & archives pushed to Supabase!');
+        if (!silent) showToast(`Synced ${totalCards} cards to Supabase!`);
         return true;
       } catch (err) {
         console.warn('Push error', err);
         setSyncBadge(
           'warn',
-          '☁️ Sync Issue',
-          `Sync error: ${err.message}. Verify you ran the coach_practice_sync SQL snippet in Supabase.`
+          '☁️ Sync Error',
+          `Supabase error: ${err.message}. Check that public.coach_practice_sync exists with RLS policy enabled.`
         );
         if (!silent) showToast('Sync error: ' + err.message);
         return false;
@@ -1924,10 +1949,7 @@
     async function pullFromSupabase(options = {}) {
       const { forceOverwrite = false, silent = true } = options;
       const cfg = getSupabaseConfig();
-      if (!supabaseClient) {
-        const ready = await initSupabaseClient();
-        if (!ready) return false;
-      }
+      if (!initSupabaseClient()) return false;
 
       isSyncingNow = true;
       setSyncBadge('ghost', '☁️ Checking Cloud...');
@@ -1941,34 +1963,41 @@
 
         if (error) throw error;
 
-        // Case 1: Cloud row does not exist yet -> upload existing laptop boards so nothing is lost!
+        const localCards = countTotalCards(plansByDate);
+
+        // Case 1: Cloud row doesn't exist yet -> only push if this device actually has boards (never push empty from phone!)
         if (!data) {
-          if (hasAnyLocalBoards() || classroomRules.length) {
+          if (localCards > 0 || archivedBoards.length > 0) {
             await pushToSupabase(true);
-            if (!silent) showToast('Uploaded your local boards to Supabase!');
+            if (!silent) showToast(`Uploaded ${localCards} local cards to Supabase!`);
           } else {
-            setSyncBadge('ok', '☁️ Synced', `Connected to Supabase (${cfg.teamId}) • Ready.`);
+            setSyncBadge(
+              'ok',
+              '☁️ Connected (0)',
+              `Connected to Supabase (${cfg.teamId}) • Cloud is empty. Add cards or open on the laptop where you built your boards first.`
+            );
           }
+          return true;
+        }
+
+        const cloudPlans = (data.plans_by_date && typeof data.plans_by_date === 'object') ? data.plans_by_date : {};
+        const cloudArchives = Array.isArray(data.archived_boards) ? data.archived_boards : [];
+        const cloudCards = countTotalCards(cloudPlans);
+
+        // Case 2: This device has local boards, while cloud has 0 boards -> push local boards up!
+        if (!forceOverwrite && localCards > 0 && cloudCards === 0 && cloudArchives.length === 0) {
+          await pushToSupabase(true);
+          if (!silent) showToast(`Uploaded ${localCards} local cards to Supabase!`);
           return true;
         }
 
         const cloudUpdated = Date.parse(data.updated_at || '') || 0;
         const localUpdated = Date.parse(localStorage.getItem(LOCAL_UPDATED_KEY) || '') || 0;
-        const localEmpty = !hasAnyLocalBoards();
-        const cloudHasPlans = data.plans_by_date && Object.values(data.plans_by_date).some(a => Array.isArray(a) && a.length > 0);
-        const cloudHasArchives = Array.isArray(data.archived_boards) && data.archived_boards.length > 0;
 
-        // Case 2: Local has boards from laptop before connecting, while cloud row is empty -> push local up!
-        if (!forceOverwrite && !localEmpty && !cloudHasPlans && !cloudHasArchives) {
-          await pushToSupabase(true);
-          if (!silent) showToast('Migrated your local boards to Supabase!');
-          return true;
-        }
-
-        // Case 3: Pull cloud data onto this device (e.g., phone opening the page or newer cloud edit)
-        if (forceOverwrite || localEmpty || cloudUpdated > localUpdated) {
-          plansByDate = (data.plans_by_date && typeof data.plans_by_date === 'object') ? data.plans_by_date : {};
-          archivedBoards = Array.isArray(data.archived_boards) ? data.archived_boards : [];
+        // Case 3: Pull cloud data onto this device if forced, local is empty, or cloud is newer
+        if (forceOverwrite || localCards === 0 || cloudUpdated > localUpdated) {
+          plansByDate = cloudPlans;
+          archivedBoards = cloudArchives;
           if (Array.isArray(data.classroom_rules) && data.classroom_rules.length) {
             classroomRules = data.classroom_rules;
           }
@@ -1979,22 +2008,23 @@
           renderClassroomRules();
           renderBoard();
           renderArchives();
-          if (!silent) showToast('Synced latest boards from Supabase!');
+          if (!silent) showToast(`Downloaded ${cloudCards} cards from Supabase!`);
         }
 
+        const finalCards = countTotalCards(plansByDate);
         const timeStr = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
         setSyncBadge(
           'ok',
-          '☁️ Synced',
-          `Connected to Supabase (${cfg.teamId}) • Up to date (${timeStr}).`
+          `☁️ Synced (${finalCards})`,
+          `Connected to Supabase (${cfg.teamId}) • ${finalCards} total cards & ${archivedBoards.length} archives up to date (${timeStr}).`
         );
         return true;
       } catch (err) {
         console.warn('Pull error', err);
         setSyncBadge(
           'warn',
-          '☁️ Sync Issue',
-          `Sync error: ${err.message}. Check your URL/Key and coach_practice_sync table.`
+          '☁️ Sync Error',
+          `Supabase error: ${err.message}. Check your SQL table coach_practice_sync.`
         );
         if (!silent) showToast('Pull failed: ' + err.message);
         return false;
@@ -2009,18 +2039,21 @@
       clearTimeout(syncPushTimer);
       syncPushTimer = setTimeout(() => {
         pushToSupabase(true);
-      }, 650);
+      }, 600);
     }
 
-    // Re-sync automatically when switching back to the tab on phone or laptop
+    // Re-sync automatically when switching tabs or every 15s while open
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && !isSyncingNow) {
-        const cfg = getSupabaseConfig();
-        if (cfg.url && cfg.anonKey) {
-          pullFromSupabase({ silent: true });
-        }
+        pullFromSupabase({ silent: true });
       }
     });
+
+    setInterval(() => {
+      if (document.visibilityState === 'visible' && !isSyncingNow && !syncPushTimer) {
+        pullFromSupabase({ silent: true });
+      }
+    }, 15000);
 
     // Sync Modal Handlers
     const syncModal = document.getElementById('syncModal');
@@ -2082,6 +2115,16 @@
         supabaseClient = null;
       }
       await pullFromSupabase({ forceOverwrite: true, silent: false });
+    });
+
+    document.getElementById('copyBackupJsonBtn').addEventListener('click', async () => {
+      const payload = JSON.stringify({ plansByDate, archivedBoards, classroomRules }, null, 2);
+      try {
+        await navigator.clipboard.writeText(payload);
+        showToast('Copied full backup JSON to clipboard!');
+      } catch (_) {
+        prompt('Copy your practice board backup JSON:', payload);
+      }
     });
 
     // Theme handling
@@ -3282,11 +3325,11 @@
 
       const savedAnchorsVis = localStorage.getItem(ANCHORS_VISIBLE_KEY);
       setAnchorsVisibility(savedAnchorsVis !== '0');
+      refreshDateDropdownLabels();
       renderClassroomRules();
       renderArchives();
       setActiveDate(currentDate);
 
-      // Connect & sync with Supabase if configured (automatically uploads existing local boards on first connect)
       await pullFromSupabase({ silent: true });
 
       try {
