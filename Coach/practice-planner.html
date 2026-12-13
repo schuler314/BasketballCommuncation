@@ -1257,6 +1257,25 @@
       border-color: var(--accent-orange);
     }
 
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      margin-top: 4px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-orange);
+      cursor: pointer;
+    }
+
     .quick-chips {
       display: flex;
       flex-wrap: wrap;
@@ -1497,7 +1516,7 @@
       <div class="panel-header">
         <div>
           <h2>Practice Plan for <span id="boardDateHeading">Mon, Dec 7, 2026</span></h2>
-          <p>Drag <strong>&#10495;</strong> into or out of vertical blocks, collapse cards during practice, and archive finished boards.</p>
+          <p>Drag <strong>&#10495;</strong> into or out of vertical blocks, copy leftover cards/blocks to next week, and archive finished boards.</p>
         </div>
         <div class="board-toolbar-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-sm" id="collapseAllBtn" title="Collapse or expand all cards on the board">
@@ -1508,6 +1527,9 @@
           </button>
           <button type="button" class="btn btn-primary btn-sm" id="goToLibraryBtn">
             + Add from Library
+          </button>
+          <button type="button" class="btn btn-sm" id="copyPlanToDateBtn" title="Copy this entire practice plan to another date">
+            📅 Copy Plan to Date
           </button>
           <button type="button" class="btn btn-green btn-sm" id="openArchiveModalBtn">
             📦 Archive Board
@@ -1641,6 +1663,48 @@
     </div>
   </div>
 
+  <!-- COPY CARD / GROUP / PLAN TO ANOTHER DATE MODAL -->
+  <div class="modal-backdrop" id="copyToDateModal" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="copyModalTitle">📅 Copy to Another Date</h3>
+        <button type="button" class="btn btn-icon" id="closeCopyModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="modal-sub" id="copyModalSubtitle">Roll over extra drills, blocks, or your entire plan onto another practice date.</p>
+
+      <div class="sync-status-box" id="copyItemPreviewBox"></div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="copyTargetDateSelect">Scheduled Practice Date</label>
+          <select id="copyTargetDateSelect"></select>
+        </div>
+
+        <div class="form-field">
+          <label for="copyTargetCustomDate">Or Pick Any Calendar Date</label>
+          <input type="date" id="copyTargetCustomDate" />
+        </div>
+      </div>
+
+      <div class="meta-text" id="copyTargetStatusText" style="margin-bottom: 10px;"></div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="copySwitchDateCheckbox" />
+        <span>Switch my active board to the target date after copying</span>
+      </label>
+
+      <div class="modal-actions">
+        <button type="button" class="btn" id="cancelCopyModalBtn">Cancel</button>
+        <button type="button" class="btn btn-blue" id="copyReplaceBtn" title="Clear target date first, then copy">
+          🔄 Replace Target Date
+        </button>
+        <button type="button" class="btn btn-primary" id="copyAppendBtn" title="Add to the bottom of target date's existing cards">
+          ➕ Append to Date
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ARCHIVE BOARD MODAL -->
   <div class="modal-backdrop" id="archiveModal" role="dialog" aria-modal="true" aria-labelledby="archiveModalTitle">
     <div class="modal-dialog">
@@ -1741,6 +1805,7 @@
     let archivedBoards = loadJsonStorage(ARCHIVES_KEY, []);
     let classroomRules = loadRules();
     let targetGroupForAdd = null;
+    let copyPayloadState = null;
 
     let supabaseClient = null;
     let syncPushTimer = null;
@@ -1787,10 +1852,6 @@
     function countTotalCards(plansObj) {
       if (!plansObj || typeof plansObj !== 'object') return 0;
       return Object.values(plansObj).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0);
-    }
-
-    function hasAnyLocalBoards() {
-      return countTotalCards(plansByDate) > 0 || archivedBoards.length > 0;
     }
 
     function persistAllLocal(skipCloudPush) {
@@ -1853,7 +1914,7 @@
       toast.textContent = msg;
       toast.classList.add('show');
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => toast.classList.remove('show'), 2500);
+      showToast._timer = setTimeout(() => toast.classList.remove('show'), 2600);
     }
 
     // SUPABASE CLOUD SYNC ENGINE
@@ -1965,7 +2026,6 @@
 
         const localCards = countTotalCards(plansByDate);
 
-        // Case 1: Cloud row doesn't exist yet -> only push if this device actually has boards (never push empty from phone!)
         if (!data) {
           if (localCards > 0 || archivedBoards.length > 0) {
             await pushToSupabase(true);
@@ -1984,7 +2044,6 @@
         const cloudArchives = Array.isArray(data.archived_boards) ? data.archived_boards : [];
         const cloudCards = countTotalCards(cloudPlans);
 
-        // Case 2: This device has local boards, while cloud has 0 boards -> push local boards up!
         if (!forceOverwrite && localCards > 0 && cloudCards === 0 && cloudArchives.length === 0) {
           await pushToSupabase(true);
           if (!silent) showToast(`Uploaded ${localCards} local cards to Supabase!`);
@@ -1994,7 +2053,6 @@
         const cloudUpdated = Date.parse(data.updated_at || '') || 0;
         const localUpdated = Date.parse(localStorage.getItem(LOCAL_UPDATED_KEY) || '') || 0;
 
-        // Case 3: Pull cloud data onto this device if forced, local is empty, or cloud is newer
         if (forceOverwrite || localCards === 0 || cloudUpdated > localUpdated) {
           plansByDate = cloudPlans;
           archivedBoards = cloudArchives;
@@ -2042,7 +2100,6 @@
       }, 600);
     }
 
-    // Re-sync automatically when switching tabs or every 15s while open
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && !isSyncingNow) {
         pullFromSupabase({ silent: true });
@@ -2465,6 +2522,9 @@
                   </button>
                 `}
                 <button type="button" class="btn btn-xs" onclick="duplicateCard(${idx})">Duplicate</button>
+                <button type="button" class="btn btn-xs" title="Copy this card to another practice date" onclick="openCopyToDateModal('card', ${idx})">
+                  📅 Copy to Date
+                </button>
                 <button type="button" class="btn btn-xs" onclick="toggleCardCollapse(${idx})">Collapse</button>
               </div>
               <button type="button" class="btn btn-danger btn-xs" onclick="removeCard(${idx})">Remove</button>
@@ -2526,6 +2586,9 @@
                 </div>
 
                 <div class="group-controls">
+                  <button type="button" class="btn btn-xs" title="Copy this entire block to another practice date" onclick="openCopyToDateModal('group', '${safeGid}')">
+                    📅 Copy Block
+                  </button>
                   <button type="button" class="btn btn-xs" title="Move entire block up" ${segIdx === 0 ? 'disabled' : ''} onclick="moveGroupBlock('${safeGid}', -1)">
                     Block &uarr;
                   </button>
@@ -2557,6 +2620,203 @@
 
       attachPointerDragHandlers();
     }
+
+    // COPY CARD / GROUP / ENTIRE PLAN TO ANOTHER DATE LOGIC
+    const copyToDateModal = document.getElementById('copyToDateModal');
+    const copyTargetDateSelect = document.getElementById('copyTargetDateSelect');
+    const copyTargetCustomDate = document.getElementById('copyTargetCustomDate');
+
+    function getDefaultNextDate(fromIso) {
+      const opts = Array.from(dateSelect.options).map(o => o.value);
+      const currentIdx = opts.indexOf(fromIso);
+      if (currentIdx >= 0 && currentIdx + 1 < opts.length) {
+        return opts[currentIdx + 1];
+      }
+      const nextScheduled = opts.find(v => v !== fromIso);
+      if (nextScheduled) return nextScheduled;
+
+      const parts = String(fromIso || '').split('-');
+      if (parts.length === 3) {
+        const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]) + 7);
+        const yyyy = dt.getFullYear();
+        const mm = String(dt.getMonth() + 1).padStart(2, '0');
+        const dd = String(dt.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+      return fromIso;
+    }
+
+    function populateCopyTargetSelect(selectedIso) {
+      copyTargetDateSelect.innerHTML = Array.from(dateSelect.options).map(opt => {
+        const base = opt.getAttribute('data-base-label') || opt.textContent;
+        const cnt = Array.isArray(plansByDate[opt.value]) ? plansByDate[opt.value].length : 0;
+        const isSame = opt.value === currentDate;
+        const suffix = isSame
+          ? ' (Current Day)'
+          : (cnt > 0 ? ` (${cnt} ${cnt === 1 ? 'card' : 'cards'})` : '');
+        return `<option value="${escapeHtml(opt.value)}">${escapeHtml(base + suffix)}</option>`;
+      }).join('');
+
+      const hasOpt = Array.from(copyTargetDateSelect.options).some(o => o.value === selectedIso);
+      if (hasOpt) {
+        copyTargetDateSelect.value = selectedIso;
+      }
+      copyTargetCustomDate.value = selectedIso;
+      updateCopyTargetStatus();
+    }
+
+    function updateCopyTargetStatus() {
+      const targetIso = copyTargetCustomDate.value;
+      const existing = Array.isArray(plansByDate[targetIso]) ? plansByDate[targetIso] : [];
+      const existingMin = existing.reduce((sum, item) => sum + (Number(item.duration_min) || 0), 0);
+      const statusEl = document.getElementById('copyTargetStatusText');
+      const replaceBtn = document.getElementById('copyReplaceBtn');
+
+      if (!targetIso) {
+        statusEl.textContent = 'Select a destination date above.';
+        replaceBtn.disabled = true;
+        return;
+      }
+
+      const label = formatDisplayDate(targetIso);
+      if (targetIso === currentDate) {
+        statusEl.textContent = `⚠️ ${label} is your currently active date (${existing.length} cards, ${existingMin} min).`;
+      } else if (existing.length === 0) {
+        statusEl.textContent = `✅ ${label} is currently empty (0 cards scheduled).`;
+      } else {
+        statusEl.textContent = `📋 ${label} currently has ${existing.length} ${existing.length === 1 ? 'card' : 'cards'} (${existingMin} min).`;
+      }
+
+      replaceBtn.disabled = existing.length === 0 || targetIso === currentDate;
+    }
+
+    copyTargetDateSelect.addEventListener('change', (e) => {
+      copyTargetCustomDate.value = e.target.value;
+      updateCopyTargetStatus();
+    });
+
+    copyTargetCustomDate.addEventListener('change', (e) => {
+      const val = e.target.value;
+      const matchingOpt = Array.from(copyTargetDateSelect.options).find(o => o.value === val);
+      if (matchingOpt) {
+        copyTargetDateSelect.value = val;
+      }
+      updateCopyTargetStatus();
+    });
+
+    window.openCopyToDateModal = function(scope, ref) {
+      const plan = getCurrentPlan();
+      let itemsToCopy = [];
+      let modalTitle = '📅 Copy to Another Date';
+      let previewHtml = '';
+
+      if (scope === 'card') {
+        const card = plan[ref];
+        if (!card) return;
+        itemsToCopy = [card];
+        modalTitle = '📅 Copy Card to Another Date';
+        previewHtml = `<strong>Card:</strong> ${escapeHtml(card.title || 'Custom Activity')} (${Number(card.duration_min) || 0} min)`;
+      } else if (scope === 'group') {
+        const groupCards = plan.filter(c => c.groupId === ref);
+        if (!groupCards.length) return;
+        const gName = groupCards[0].groupName || 'Skill Block';
+        const gMin = groupCards.reduce((sum, c) => sum + (Number(c.duration_min) || 0), 0);
+        itemsToCopy = groupCards;
+        modalTitle = '📅 Copy Block to Another Date';
+        previewHtml = `<strong>Vertical Block:</strong> ${escapeHtml(gName)} (${groupCards.length} ${groupCards.length === 1 ? 'card' : 'cards'} • ${gMin} min)<br><span class="meta-text">${groupCards.map(c => escapeHtml(c.title || 'Activity')).join(' &rarr; ')}</span>`;
+      } else if (scope === 'plan') {
+        if (!plan.length) {
+          showToast('Add at least one card before copying the plan');
+          return;
+        }
+        const totalMin = plan.reduce((sum, c) => sum + (Number(c.duration_min) || 0), 0);
+        itemsToCopy = plan;
+        modalTitle = '📅 Copy Entire Practice Plan';
+        previewHtml = `<strong>Source Plan:</strong> ${escapeHtml(formatDisplayDate(currentDate))} (${plan.length} ${plan.length === 1 ? 'card' : 'cards'} • ${totalMin} min total)`;
+      } else {
+        return;
+      }
+
+      copyPayloadState = { scope, items: itemsToCopy };
+      document.getElementById('copyModalTitle').textContent = modalTitle;
+      document.getElementById('copyItemPreviewBox').innerHTML = previewHtml;
+      document.getElementById('copySwitchDateCheckbox').checked = false;
+
+      const defaultTarget = getDefaultNextDate(currentDate);
+      populateCopyTargetSelect(defaultTarget);
+      copyToDateModal.classList.add('open');
+    };
+
+    function closeCopyToDateModal() {
+      copyToDateModal.classList.remove('open');
+      copyPayloadState = null;
+    }
+
+    document.getElementById('copyPlanToDateBtn').addEventListener('click', () => openCopyToDateModal('plan', null));
+    document.getElementById('closeCopyModalBtn').addEventListener('click', closeCopyToDateModal);
+    document.getElementById('cancelCopyModalBtn').addEventListener('click', closeCopyToDateModal);
+    copyToDateModal.addEventListener('click', (e) => {
+      if (e.target === copyToDateModal) closeCopyToDateModal();
+    });
+
+    function executeCopyToDate(mode) {
+      if (!copyPayloadState || !Array.isArray(copyPayloadState.items) || !copyPayloadState.items.length) return;
+      const targetIso = copyTargetCustomDate.value;
+      if (!targetIso) {
+        showToast('Please select a target date');
+        return;
+      }
+
+      if (mode === 'replace' && targetIso === currentDate) {
+        showToast('Cannot replace the same date you are copying from');
+        return;
+      }
+
+      const { scope, items } = copyPayloadState;
+      const groupIdMap = {};
+
+      const clonedCards = items.map(orig => {
+        const clone = JSON.parse(JSON.stringify(orig));
+        clone.uid = 'copy-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+
+        if (scope === 'card') {
+          delete clone.groupId;
+          delete clone.groupName;
+        } else if (clone.groupId) {
+          if (!groupIdMap[clone.groupId]) {
+            groupIdMap[clone.groupId] = 'grp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5);
+          }
+          clone.groupId = groupIdMap[clone.groupId];
+        }
+        return clone;
+      });
+
+      if (!Array.isArray(plansByDate[targetIso]) || mode === 'replace') {
+        plansByDate[targetIso] = [];
+      }
+
+      plansByDate[targetIso].push(...clonedCards);
+
+      const shouldSwitch = document.getElementById('copySwitchDateCheckbox').checked;
+      const targetLabel = formatDisplayDate(targetIso);
+      const countText = clonedCards.length === 1
+        ? `"${clonedCards[0].title || 'Card'}"`
+        : `${clonedCards.length} cards`;
+
+      persistAllLocal();
+      closeCopyToDateModal();
+
+      if (shouldSwitch) {
+        setActiveDate(targetIso);
+      } else {
+        renderBoard();
+      }
+
+      showToast(`${mode === 'replace' ? 'Replaced' : 'Copied'} ${countText} to ${targetLabel}`);
+    }
+
+    document.getElementById('copyAppendBtn').addEventListener('click', () => executeCopyToDate('append'));
+    document.getElementById('copyReplaceBtn').addEventListener('click', () => executeCopyToDate('replace'));
 
     // ARCHIVE BOARDS LOGIC
     const archiveModal = document.getElementById('archiveModal');
@@ -3182,6 +3442,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (customModal.classList.contains('open')) closeCustomModal();
+        if (copyToDateModal.classList.contains('open')) closeCopyToDateModal();
         if (archiveModal.classList.contains('open')) closeArchiveModal();
         if (syncModal.classList.contains('open')) closeSyncModal();
       }
