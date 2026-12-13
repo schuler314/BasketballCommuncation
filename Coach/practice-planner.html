@@ -1516,7 +1516,7 @@
       <div class="panel-header">
         <div>
           <h2>Practice Plan for <span id="boardDateHeading">Mon, Dec 7, 2026</span></h2>
-          <p>Drag <strong>&#10495;</strong> into or out of vertical blocks, copy leftover cards/blocks to next week, and archive finished boards.</p>
+          <p>Drag <strong>&#10495;</strong> into or out of vertical blocks, edit any card on the board, copy leftover cards/blocks to next week, and archive finished boards.</p>
         </div>
         <div class="board-toolbar-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-sm" id="collapseAllBtn" title="Collapse or expand all cards on the board">
@@ -1611,11 +1611,11 @@
             <label for="customTagInput">Category / Tag (optional)</label>
             <input type="text" id="customTagInput" placeholder="e.g., Teach, Drill, Game, Devotion" />
             <div class="quick-chips">
-              <button type="button" class="chip-btn" data-tag="Teach">Teach</button>
-              <button type="button" class="chip-btn" data-tag="Drill">Drill</button>
-              <button type="button" class="chip-btn" data-tag="Game">Game</button>
-              <button type="button" class="chip-btn" data-tag="Warm-Up">Warm-Up</button>
-              <button type="button" class="chip-btn" data-tag="Devotion">Devotion</button>
+              <button type="button" class="chip-btn custom-chip" data-tag="Teach">Teach</button>
+              <button type="button" class="chip-btn custom-chip" data-tag="Drill">Drill</button>
+              <button type="button" class="chip-btn custom-chip" data-tag="Game">Game</button>
+              <button type="button" class="chip-btn custom-chip" data-tag="Warm-Up">Warm-Up</button>
+              <button type="button" class="chip-btn custom-chip" data-tag="Devotion">Devotion</button>
             </div>
           </div>
 
@@ -1630,9 +1630,16 @@
           </div>
         </div>
 
-        <div class="form-field">
-          <label for="customDurationInput">Duration in Minutes (optional)</label>
-          <input type="number" id="customDurationInput" min="0" max="60" placeholder="5" />
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="customDurationInput">Duration in Minutes (optional)</label>
+            <input type="number" id="customDurationInput" min="0" max="60" placeholder="5" />
+          </div>
+
+          <div class="form-field">
+            <label for="customEquipmentInput">Equipment (optional)</label>
+            <input type="text" id="customEquipmentInput" placeholder="e.g., 1 ball per player, 4 cones" />
+          </div>
         </div>
 
         <div class="form-field">
@@ -1658,6 +1665,90 @@
         <div class="modal-actions">
           <button type="button" class="btn" id="cancelCustomModalBtn">Cancel</button>
           <button type="submit" class="btn btn-primary">Add Card to Board</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT ANY CARD ON BOARD MODAL -->
+  <div class="modal-backdrop" id="editCardModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="editModalTitle">✏️ Edit Practice Card</h3>
+        <button type="button" class="btn btn-icon" id="closeEditModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="modal-sub" id="editModalSubtitle">Customize any field on this card for your practice plan.</p>
+
+      <form id="editCardForm" novalidate>
+        <div class="form-field">
+          <label for="editTitleInput">Card Title</label>
+          <input type="text" id="editTitleInput" placeholder="Card title..." />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="editTagInput">Category / Level Badge</label>
+            <input type="text" id="editTagInput" placeholder="e.g., Level 1 • Teach, Drill, Game" />
+            <div class="quick-chips">
+              <button type="button" class="chip-btn edit-chip" data-tag="Teach">Teach</button>
+              <button type="button" class="chip-btn edit-chip" data-tag="Drill">Drill</button>
+              <button type="button" class="chip-btn edit-chip" data-tag="Game">Game</button>
+              <button type="button" class="chip-btn edit-chip" data-tag="Warm-Up">Warm-Up</button>
+              <button type="button" class="chip-btn edit-chip" data-tag="Devotion">Devotion</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="editBigIdeaSelect">Big Idea Theme</label>
+            <select id="editBigIdeaSelect">
+              <option value="">None</option>
+              <option value="Create Space">1. Create Space</option>
+              <option value="Smart Shooting">2. Smart Shooting</option>
+              <option value="Guard With Your Feet">3. Guard With Your Feet</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="editDurationInput">Duration (Minutes)</label>
+            <input type="number" id="editDurationInput" min="0" max="60" />
+          </div>
+
+          <div class="form-field">
+            <label for="editEquipmentInput">Equipment</label>
+            <input type="text" id="editEquipmentInput" placeholder="e.g., 1 ball per player, 4 cones" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="editSetupInput">Setup / Quick Description</label>
+          <textarea id="editSetupInput" rows="2" placeholder="Court setup, groups, or main focus..."></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="editStepsInput">Steps / Talking Points (one per line)</label>
+          <textarea id="editStepsInput" rows="4" placeholder="1. Line up on baseline&#10;2. Demonstrate shooting pocket &amp; strong hands"></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="editCueInput">Coach Cue / Key Verse</label>
+          <input type="text" id="editCueInput" placeholder="e.g., Shooting elbow over knee, strong hands!" />
+        </div>
+
+        <div class="form-field">
+          <label for="editYoutubeInput">Video Demo URL (optional)</label>
+          <input type="url" id="editYoutubeInput" placeholder="https://www.youtube.com/..." />
+        </div>
+
+        <div class="form-field">
+          <label for="editNotesInput">Your Coach Notes</label>
+          <textarea id="editNotesInput" rows="2" placeholder="Player groupings, reminders, equipment tweaks..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn" id="cancelEditModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
         </div>
       </form>
     </div>
@@ -1806,6 +1897,8 @@
     let classroomRules = loadRules();
     let targetGroupForAdd = null;
     let copyPayloadState = null;
+    let editingCardIndex = null;
+    let editingInitialBadge = '';
 
     let supabaseClient = null;
     let syncPushTimer = null;
@@ -2419,14 +2512,19 @@
       collapseBtn.textContent = allCollapsed ? 'Expand All' : 'Collapse All';
     }
 
+    function getCardBadgeText(item) {
+      if (item.isCustom) {
+        return item.customTag || 'Custom Card';
+      }
+      return `${item.level_label || 'Drill'}${item.practice_window ? ' • ' + item.practice_window : ''}`;
+    }
+
     function renderSingleCardHtml(item, idx, totalCount, isInsideGroup) {
       const steps = Array.isArray(item.steps) ? item.steps : [];
       const hasDetails = steps.length > 0 || Boolean(item.coaching_cue) || Boolean(item.youtube_url);
       const isCustom = Boolean(item.isCustom);
       const isCollapsed = Boolean(item.collapsed);
-      const badgeText = isCustom
-        ? (item.customTag || 'Custom Card')
-        : `${item.level_label || 'Drill'}${item.practice_window ? ' • ' + item.practice_window : ''}`;
+      const badgeText = getCardBadgeText(item);
 
       return `
         <article class="drill-card ${isCustom ? 'custom-card' : 'library-card-on-board'} ${isCollapsed ? 'is-collapsed' : ''}" data-index="${idx}">
@@ -2462,6 +2560,7 @@
                 onchange="updateCardDuration(${idx}, this.value)"
               />
               <span class="meta-text" style="margin-right:4px;">min</span>
+              <button type="button" class="btn btn-icon" title="Edit this card" onclick="openEditCardModal(${idx})">&#9998;</button>
               <button type="button" class="btn btn-icon" title="Move Up" ${idx === 0 ? 'disabled' : ''} onclick="moveCard(${idx}, -1)">&uarr;</button>
               <button type="button" class="btn btn-icon" title="Move Down" ${idx === totalCount - 1 ? 'disabled' : ''} onclick="moveCard(${idx}, 1)">&darr;</button>
               <button type="button" class="btn btn-icon" title="${isCollapsed ? 'Expand card' : 'Collapse card'}" onclick="toggleCardCollapse(${idx})">
@@ -2507,6 +2606,9 @@
 
             <div class="card-footer-actions">
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-blue btn-xs" title="Edit title, badge, duration, setup, steps, or cue" onclick="openEditCardModal(${idx})">
+                  ✏️ Edit
+                </button>
                 ${!isInsideGroup && idx > 0 ? `
                   <button type="button" class="btn btn-xs" title="Join this card with the card or block above it" onclick="groupWithAbove(${idx})">
                     🔗 Group w/ Above
@@ -2620,6 +2722,105 @@
 
       attachPointerDragHandlers();
     }
+
+    // EDIT ANY CARD ON BOARD LOGIC
+    const editCardModal = document.getElementById('editCardModal');
+    const editCardForm = document.getElementById('editCardForm');
+
+    window.openEditCardModal = function(idx) {
+      const plan = getCurrentPlan();
+      const item = plan[idx];
+      if (!item) return;
+
+      editingCardIndex = idx;
+      editingInitialBadge = getCardBadgeText(item);
+
+      document.getElementById('editModalTitle').textContent = `✏️ Edit Card #${idx + 1}`;
+      document.getElementById('editModalSubtitle').textContent = item.isCustom
+        ? 'Edit any detail on this custom practice card.'
+        : 'Customize this library drill/game for your team without changing the original library template.';
+
+      document.getElementById('editTitleInput').value = item.title || '';
+      document.getElementById('editTagInput').value = editingInitialBadge;
+      document.getElementById('editBigIdeaSelect').value = item.bigIdea || '';
+      document.getElementById('editDurationInput').value = Number(item.duration_min) || 0;
+      document.getElementById('editEquipmentInput').value = item.equipment || '';
+      document.getElementById('editSetupInput').value = item.setup || '';
+      document.getElementById('editStepsInput').value = Array.isArray(item.steps) ? item.steps.join('\n') : '';
+      document.getElementById('editCueInput').value = item.coaching_cue || '';
+      document.getElementById('editYoutubeInput').value = item.youtube_url || '';
+      document.getElementById('editNotesInput').value = item.notes || '';
+
+      editCardModal.classList.add('open');
+      setTimeout(() => document.getElementById('editTitleInput').focus(), 40);
+    };
+
+    function closeEditCardModal() {
+      editCardModal.classList.remove('open');
+      editingCardIndex = null;
+      editingInitialBadge = '';
+    }
+
+    document.getElementById('closeEditModalBtn').addEventListener('click', closeEditCardModal);
+    document.getElementById('cancelEditModalBtn').addEventListener('click', closeEditCardModal);
+    editCardModal.addEventListener('click', (e) => {
+      if (e.target === editCardModal) closeEditCardModal();
+    });
+
+    document.querySelectorAll('.edit-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('editTagInput').value = btn.getAttribute('data-tag');
+      });
+    });
+
+    editCardForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (editingCardIndex === null) return;
+
+      const plan = getCurrentPlan();
+      const item = plan[editingCardIndex];
+      if (!item) {
+        closeEditCardModal();
+        return;
+      }
+
+      const rawTitle = document.getElementById('editTitleInput').value.trim();
+      const rawTag = document.getElementById('editTagInput').value.trim();
+      const rawBigIdea = document.getElementById('editBigIdeaSelect').value;
+      const rawDur = document.getElementById('editDurationInput').value.trim();
+      const rawEquip = document.getElementById('editEquipmentInput').value.trim();
+      const rawSetup = document.getElementById('editSetupInput').value.trim();
+      const rawSteps = document.getElementById('editStepsInput').value.trim();
+      const rawCue = document.getElementById('editCueInput').value.trim();
+      const rawYoutube = document.getElementById('editYoutubeInput').value.trim();
+      const rawNotes = document.getElementById('editNotesInput').value.trim();
+
+      const parsedSteps = rawSteps
+        ? rawSteps.split(/\r?\n/).map(line => line.replace(/^\d+[\.\)]\s*/, '').trim()).filter(Boolean)
+        : [];
+
+      item.title = rawTitle || 'Custom Activity';
+      item.bigIdea = rawBigIdea;
+      item.duration_min = rawDur === '' ? 0 : Math.max(0, Number(rawDur) || 0);
+      item.equipment = rawEquip;
+      item.setup = rawSetup;
+      item.steps = parsedSteps;
+      item.coaching_cue = rawCue;
+      item.youtube_url = rawYoutube;
+      item.notes = rawNotes;
+
+      if (item.isCustom) {
+        item.customTag = rawTag || 'Custom';
+      } else if (rawTag !== editingInitialBadge) {
+        item.level_label = rawTag || 'Drill';
+        item.practice_window = '';
+      }
+
+      persistAllLocal();
+      renderBoard();
+      closeEditCardModal();
+      showToast(`Saved changes to "${item.title}"`);
+    });
 
     // COPY CARD / GROUP / ENTIRE PLAN TO ANOTHER DATE LOGIC
     const copyToDateModal = document.getElementById('copyToDateModal');
@@ -3442,13 +3643,14 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (customModal.classList.contains('open')) closeCustomModal();
+        if (editCardModal.classList.contains('open')) closeEditCardModal();
         if (copyToDateModal.classList.contains('open')) closeCopyToDateModal();
         if (archiveModal.classList.contains('open')) closeArchiveModal();
         if (syncModal.classList.contains('open')) closeSyncModal();
       }
     });
 
-    document.querySelectorAll('.chip-btn').forEach(btn => {
+    document.querySelectorAll('.custom-chip').forEach(btn => {
       btn.addEventListener('click', () => {
         document.getElementById('customTagInput').value = btn.getAttribute('data-tag');
       });
@@ -3460,6 +3662,7 @@
       const rawTag = document.getElementById('customTagInput').value.trim();
       const rawBigIdea = document.getElementById('customBigIdeaSelect').value;
       const rawDur = document.getElementById('customDurationInput').value.trim();
+      const rawEquip = document.getElementById('customEquipmentInput').value.trim();
       const rawSetup = document.getElementById('customSetupInput').value.trim();
       const rawSteps = document.getElementById('customStepsInput').value.trim();
       const rawCue = document.getElementById('customCueInput').value.trim();
@@ -3477,6 +3680,7 @@
         customTag: rawTag || 'Custom',
         bigIdea: rawBigIdea,
         duration_min: rawDur === '' ? 5 : Math.max(0, Number(rawDur) || 0),
+        equipment: rawEquip,
         setup: rawSetup,
         steps: parsedSteps,
         coaching_cue: rawCue,
