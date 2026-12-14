@@ -1515,7 +1515,7 @@
     <section id="boardView" class="panel">
       <div class="panel-header">
         <div>
-          <h2>Practice Plan for <span id="boardDateHeading">Mon, Dec 7, 2026</span></h2>
+          <h2>Practice Plan for <span id="boardDateHeading">Mon, Dec 14, 2026</span></h2>
           <p>Drag <strong>&#10495;</strong> into or out of vertical blocks, edit any card on the board, copy leftover cards/blocks to next week, and archive finished boards.</p>
         </div>
         <div class="board-toolbar-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1561,7 +1561,7 @@
       <div class="panel-header">
         <div>
           <h2>📦 Archived Practice Boards</h2>
-          <p>Review what your team practiced last week, check your post-practice notes, or copy any past plan to <strong id="archiveTargetDateText">Mon, Dec 7, 2026</strong>.</p>
+          <p>Review what your team practiced last week, check your post-practice notes, or copy any past plan to <strong id="archiveTargetDateText">Mon, Dec 14, 2026</strong>.</p>
         </div>
         <button type="button" class="btn btn-sm" id="backFromArchivesBtn">&larr; Back to Practice Board</button>
       </div>
@@ -1574,7 +1574,7 @@
       <div class="panel-header">
         <div>
           <h2>12 Skill &amp; Game Categories (Scaffolded Levels 1–4)</h2>
-          <p>Select a category and progression level, then add drills or games directly to <strong id="libTargetDateText">Mon, Dec 7, 2026</strong>.</p>
+          <p>Select a category and progression level, then add drills or games directly to <strong id="libTargetDateText">Mon, Dec 14, 2026</strong>.</p>
         </div>
         <button type="button" class="btn btn-sm" id="backToBoardBtn">&larr; Back to Practice Board</button>
       </div>
@@ -1891,10 +1891,11 @@
     let drillsData = { levels: [], categories: [] };
     let selectedCategoryId = 'ball-handling';
     let selectedLevel = 0;
-    let currentDate = '2026-12-07';
     let plansByDate = loadPlansWithLegacyFallback();
     let archivedBoards = loadJsonStorage(ARCHIVES_KEY, []);
     let classroomRules = loadRules();
+    let currentDate = getDefaultBoardDate();
+    let userManuallySelectedDate = false;
     let targetGroupForAdd = null;
     let copyPayloadState = null;
     let editingCardIndex = null;
@@ -1903,6 +1904,31 @@
     let supabaseClient = null;
     let syncPushTimer = null;
     let isSyncingNow = false;
+
+    function getTodayLocalIso() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function getDefaultBoardDate() {
+      const todayIso = getTodayLocalIso();
+      const select = document.getElementById('practiceDateSelect');
+      const optionDates = select
+        ? Array.from(select.options).map(o => o.value).filter(Boolean)
+        : [];
+      const customDatesWithCards = Object.keys(plansByDate || {}).filter(
+        d => /^\d{4}-\d{2}-\d{2}$/.test(d) && Array.isArray(plansByDate[d]) && plansByDate[d].length > 0
+      );
+
+      const allDates = Array.from(new Set([...optionDates, ...customDatesWithCards])).sort();
+      if (allDates.length === 0) return todayIso;
+
+      const upcomingOrToday = allDates.find(d => d >= todayIso);
+      return upcomingOrToday || allDates[allDates.length - 1];
+    }
 
     function loadJsonStorage(key, fallback) {
       try {
@@ -1990,7 +2016,33 @@
       return dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
     }
 
+    function ensureDateOptionExists(isoDate) {
+      if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return;
+      const select = document.getElementById('practiceDateSelect');
+      const existing = Array.from(select.options).find(o => o.value === isoDate);
+      if (existing) return;
+
+      const opt = document.createElement('option');
+      opt.value = isoDate;
+      const baseLabel = formatDisplayDate(isoDate);
+      opt.setAttribute('data-base-label', baseLabel);
+      opt.textContent = baseLabel;
+
+      const insertBeforeOpt = Array.from(select.options).find(o => o.value > isoDate);
+      if (insertBeforeOpt) {
+        select.insertBefore(opt, insertBeforeOpt);
+      } else {
+        select.appendChild(opt);
+      }
+    }
+
     function refreshDateDropdownLabels() {
+      Object.keys(plansByDate || {}).forEach(d => {
+        if (Array.isArray(plansByDate[d]) && plansByDate[d].length > 0) {
+          ensureDateOptionExists(d);
+        }
+      });
+
       const select = document.getElementById('practiceDateSelect');
       Array.from(select.options).forEach(opt => {
         if (!opt.getAttribute('data-base-label')) {
@@ -2435,10 +2487,10 @@
       if (!isoDate) return;
       currentDate = isoDate;
       customDateInput.value = isoDate;
-      const matchingOpt = Array.from(dateSelect.options).find(o => o.value === isoDate);
-      if (matchingOpt) {
-        dateSelect.value = isoDate;
-      }
+      ensureDateOptionExists(isoDate);
+      refreshDateDropdownLabels();
+      dateSelect.value = isoDate;
+
       const label = formatDisplayDate(isoDate);
       document.getElementById('boardDateHeading').textContent = label;
       document.getElementById('libTargetDateText').textContent = label;
@@ -2446,8 +2498,14 @@
       renderBoard();
     }
 
-    dateSelect.addEventListener('change', (e) => setActiveDate(e.target.value));
-    customDateInput.addEventListener('change', (e) => setActiveDate(e.target.value));
+    dateSelect.addEventListener('change', (e) => {
+      userManuallySelectedDate = true;
+      setActiveDate(e.target.value);
+    });
+    customDateInput.addEventListener('change', (e) => {
+      userManuallySelectedDate = true;
+      setActiveDate(e.target.value);
+    });
 
     // Segment contiguous grouped cards vs. standalone cards
     function buildBoardSegments(plan) {
@@ -3008,6 +3066,7 @@
       closeCopyToDateModal();
 
       if (shouldSwitch) {
+        userManuallySelectedDate = true;
         setActiveDate(targetIso);
       } else {
         renderBoard();
@@ -3793,9 +3852,18 @@
       refreshDateDropdownLabels();
       renderClassroomRules();
       renderArchives();
+
+      currentDate = getDefaultBoardDate();
       setActiveDate(currentDate);
 
       await pullFromSupabase({ silent: true });
+
+      if (!userManuallySelectedDate) {
+        const updatedDefault = getDefaultBoardDate();
+        if (updatedDefault !== currentDate) {
+          setActiveDate(updatedDefault);
+        }
+      }
 
       try {
         const res = await fetch('./practice-drills.json', { cache: 'no-store' });
